@@ -17,6 +17,7 @@
   --radius:12px; --radius-sm:8px;
   --shadow:0 1px 2px rgba(20,22,28,.06), 0 2px 10px rgba(20,22,28,.05);
   --font-scale:1;
+  --accent:#b5790a; --accent-ink:#ffffff; --accent-soft:#fdf0d9;
   color-scheme:light;
 }
 body.theme-dark{
@@ -27,6 +28,7 @@ body.theme-dark{
   --warn:#ffcf66; --warn-bg:#3a2f0e;
   --chip-bg:#232733; --focus-ring:#9db1ff;
   --shadow:0 1px 2px rgba(0,0,0,.4), 0 2px 14px rgba(0,0,0,.35);
+  --accent:#f0a93c; --accent-ink:#1a1206; --accent-soft:#3a2c10;
   color-scheme:dark;
 }
 *{box-sizing:border-box;}
@@ -122,6 +124,17 @@ p.subtle{color:var(--text-muted); margin:0 0 14px; font-size:.92rem;}
   background:var(--bg-elev); border:1px solid var(--border); border-radius:var(--radius);
   padding:14px; margin-bottom:14px; box-shadow:var(--shadow);
 }
+.breadcrumb{display:flex; flex-wrap:wrap; align-items:center; gap:4px; font-size:.78rem; color:var(--text-muted); margin-bottom:8px;}
+.breadcrumb .bc-item{white-space:nowrap;}
+.breadcrumb .bc-sep{color:var(--border); font-weight:700;}
+.breadcrumb .bc-item:last-child{color:var(--text); font-weight:600;}
+.answerkey-row{font-size:.86rem; margin:4px 0 2px; color:var(--text-muted);}
+.answerkey-row b{color:var(--text); font-weight:800;}
+.solution-label{font-weight:800; font-size:.78rem; text-transform:uppercase; letter-spacing:.03em; color:var(--text-muted); margin-bottom:4px;}
+.feedback{display:flex; align-items:center; gap:8px;}
+.feedback-icon{display:inline-flex; width:20px; height:20px; align-items:center; justify-content:center; border-radius:5px; font-size:.78rem; font-weight:800; flex:0 0 auto;}
+.feedback.ok .feedback-icon{background:var(--ok); color:#fff;}
+.feedback.bad .feedback-icon{background:var(--bad); color:#fff;}
 .qmeta{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:8px;}
 .meta-chip{
   background:var(--chip-bg); color:var(--text-muted); font-size:.72rem; font-weight:700;
@@ -145,16 +158,22 @@ p.subtle{color:var(--text-muted); margin:0 0 14px; font-size:.92rem;}
 .cdn-note{font-size:.7rem; color:var(--text-muted); margin-top:2px;}
 .options{display:flex; flex-direction:column; gap:8px; margin-bottom:10px;}
 .opt-btn{
-  display:flex; align-items:flex-start; gap:10px; text-align:left;
+  display:flex; align-items:center; gap:10px; text-align:left; justify-content:space-between;
   border:1.5px solid var(--border); background:var(--bg); color:var(--text);
   padding:10px 12px; border-radius:var(--radius-sm); cursor:pointer; font-size:.92rem;
   width:100%;
 }
+.opt-btn-main{display:flex; align-items:center; gap:10px; flex:1; min-width:0;}
 .opt-btn:hover:not(:disabled){border-color:var(--primary);}
 .opt-letter{
-  flex:0 0 auto; width:26px; height:26px; border-radius:50%; background:var(--chip-bg); color:var(--text-muted);
+  flex:0 0 auto; width:26px; height:26px; border-radius:7px; background:var(--chip-bg); color:var(--text-muted);
   display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.82rem;
 }
+.opt-letter.ico-correct{background:var(--ok); color:#fff;}
+.opt-letter.ico-wrong{background:var(--bad); color:#fff;}
+.opt-tag{flex:0 0 auto; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.02em; white-space:nowrap;}
+.opt-tag.tag-correct{color:var(--ok);}
+.opt-tag.tag-wrong{color:var(--bad);}
 .opt-body{flex:1; padding-top:2px;}
 .opt-btn.correct{border-color:var(--ok); background:var(--ok-bg);}
 .opt-btn.correct .opt-letter{background:var(--ok); color:#fff;}
@@ -213,6 +232,10 @@ p.subtle{color:var(--text-muted); margin:0 0 14px; font-size:.92rem;}
 .clock{font-weight:800; font-size:1.1rem; padding:6px 12px; border-radius:var(--radius-sm); background:var(--chip-bg);}
 .clock.warn{background:var(--bad-bg); color:var(--bad);}
 .clock.paused{background:var(--warn-bg); color:var(--warn);}
+.pace-chip{font-size:.8rem; font-weight:700; padding:6px 12px; border-radius:var(--radius-sm); background:var(--accent-soft); color:var(--accent);}
+.matrix-header{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;}
+.matrix-header .mh-title{font-weight:800; font-size:.76rem; text-transform:uppercase; letter-spacing:.04em; color:var(--text-muted);}
+.matrix-header .mh-count{font-size:.78rem; color:var(--text-muted); font-weight:600;}
 .palette{display:grid; grid-template-columns:repeat(auto-fill,minmax(36px,1fr)); gap:6px; background:var(--bg-elev); border:1px solid var(--border); border-radius:var(--radius); padding:10px;}
 .p-btn{
   width:100%; aspect-ratio:1; border:1px solid var(--border); background:var(--bg); color:var(--text);
@@ -220,7 +243,8 @@ p.subtle{color:var(--text-muted); margin:0 0 14px; font-size:.92rem;}
 }
 .p-btn.answered{background:var(--ok-bg); border-color:var(--ok); color:var(--ok);}
 .p-btn.review{background:var(--warn-bg); border-color:var(--warn); color:var(--warn);}
-.p-btn.current{outline:2px solid var(--primary);}
+.p-btn.visited{border-color:var(--primary); color:var(--primary);}
+.p-btn.current{outline:2px solid var(--accent); outline-offset:1px;}
 .legend{display:flex; flex-wrap:wrap; gap:8px; font-size:.72rem; color:var(--text-muted); margin-top:8px;}
 .legend span{display:flex; align-items:center; gap:4px;}
 .legend i{width:10px; height:10px; border-radius:3px; display:inline-block;}
@@ -388,6 +412,7 @@ footer.app-footer{text-align:center; color:var(--text-muted); font-size:.78rem; 
     <div class="run-main">
       <div class="run-topbar">
         <div id="e-pos" class="subtle"></div>
+        <div id="e-pace" class="pace-chip" hidden></div>
         <div id="e-clock" class="clock">No time limit</div>
       </div>
       <div id="timer-banner" class="banner" hidden></div>
@@ -401,10 +426,12 @@ footer.app-footer{text-align:center; color:var(--text-muted); font-size:.78rem; 
       </div>
     </div>
     <div class="run-side">
+      <div id="matrix-header" class="matrix-header"></div>
       <div class="palette" id="e-grid" role="group" aria-label="Question palette"></div>
       <div class="legend">
         <span><i style="background:var(--ok-bg);border:1px solid var(--ok);"></i> Answered</span>
         <span><i style="background:var(--warn-bg);border:1px solid var(--warn);"></i> Marked</span>
+        <span><i style="background:var(--primary-soft);border:1px solid var(--primary);"></i> Visited</span>
         <span><i style="background:var(--bg);border:1px solid var(--border);"></i> Unanswered</span>
       </div>
     </div>
@@ -363912,7 +363939,6 @@ footer.app-footer{text-align:center; color:var(--text-muted); font-size:.78rem; 
 ],
 "count": 17259
 }</script>
-<script src="images/map.js" onerror="void 0"></script>
 <script>
 
 "use strict";
@@ -364219,6 +364245,18 @@ function hasReviewFlag(q) {
   for (var i = 0; i < q.flags.length; i++) if (REVIEW_FLAGS.indexOf(q.flags[i]) !== -1) return true;
   return false;
 }
+/* ---------------- breadcrumb: subject / exam / test (deepest topic data the dataset has) ---------------- */
+function breadcrumbNode(q) {
+  if (!q) return null;
+  var parts = [q.subject, q.exam_folder, q.test].filter(Boolean);
+  if (!parts.length) return null;
+  var wrap = el("div", { class: "breadcrumb" });
+  parts.forEach(function (p, i) {
+    if (i > 0) wrap.appendChild(el("span", { class: "bc-sep", "aria-hidden": "true" }, ["\u203a"]));
+    wrap.appendChild(el("span", { class: "bc-item" }, [p]));
+  });
+  return wrap;
+}
 
 /* ---------------- backup export / import with schema validation (bug #2) ---------------- */
 function buildBackupPayload() {
@@ -364424,16 +364462,26 @@ function updatePermalinkHash(id) {
 function buildOptionRow(id, q, letter, mode, selectedLetter) {
   // mode: "practice" (clickable, instant feedback), "readonly" (review, show correct/selected)
   var answered = mode === "practice" ? !!(progress[id] && progress[id].answered) : true;
-  var btnAttrs = { class: "opt-btn", "data-letter": letter, "aria-label": "Option " + letter };
-  var btn = el("button", btnAttrs, [
-    el("span", { class: "opt-letter", "aria-hidden": "true" }, [letter]),
+  var sel = mode === "practice" ? (progress[id] && progress[id].selected) : selectedLetter;
+  var isCorrect = letter === q.answer;
+  var isSelectedWrong = answered && letter === sel && letter !== q.answer;
+  var iconContent = letter;
+  var iconClass = "opt-letter";
+  if (answered && isCorrect) { iconContent = "\u2713"; iconClass += " ico-correct"; }
+  else if (isSelectedWrong) { iconContent = "\u2717"; iconClass += " ico-wrong"; }
+  var mainChildren = [
+    el("span", { class: iconClass, "aria-hidden": "true" }, [iconContent]),
     el("span", { class: "opt-body" }, [q[letter] || ""])
-  ]);
+  ];
+  var btnChildren = [el("div", { class: "opt-btn-main" }, mainChildren)];
+  if (answered && isCorrect) btnChildren.push(el("span", { class: "opt-tag tag-correct" }, ["Correct answer"]));
+  else if (isSelectedWrong) btnChildren.push(el("span", { class: "opt-tag tag-wrong" }, ["Your answer"]));
+  var btnAttrs = { class: "opt-btn", "data-letter": letter, "aria-label": "Option " + letter };
+  var btn = el("button", btnAttrs, btnChildren);
   if (answered) {
     btn.disabled = true;
-    if (letter === q.answer) btn.classList.add("correct");
-    var sel = mode === "practice" ? (progress[id] && progress[id].selected) : selectedLetter;
-    if (letter === sel && letter !== q.answer) btn.classList.add("incorrect");
+    if (isCorrect) btn.classList.add("correct");
+    if (isSelectedWrong) btn.classList.add("incorrect");
     else if (letter === sel) btn.classList.add("selected");
   }
   if (mode === "practice" && !answered) {
@@ -364448,52 +364496,6 @@ function reviewBadgeNode(q) {
   return el("span", { class: "review-badge", title: note }, ["\u26A0\uFE0F Answer key under review"]);
 }
 
-/* ---------------- explanation body: text and/or explanation images ---------------- */
-function appendExplanationBody(expl, q, emptyMsg) {
-  var hasText = !!(q.explanation && String(q.explanation).trim());
-  var embedded = q.images_b64 || [];
-  var external = buildCdnImages(q);
-  if (hasText) expl.appendChild(el("div", {}, [q.explanation]));
-  if (embedded.length) {
-    var w = el("div", { class: "img-wrap" });
-    embedded.forEach(function (src) { w.appendChild(el("img", { src: src, alt: "explanation image", loading: "lazy" })); });
-    expl.appendChild(w);
-  }
-  if (external) expl.appendChild(external);
-  if (!hasText && !embedded.length && !external) expl.appendChild(el("div", {}, [emptyMsg]));
-}
-
-/* ---------------- external explanation images: local folder first, internet as fallback ---------------- */
-function buildCdnImages(q) {
-  var list = q.images_cdn || [];
-  if (!list.length) return null;
-  var map = (typeof window !== "undefined" && window.PYQ_IMAGE_MAP) || {};
-  var wrap = el("div", { class: "img-wrap cdn" });
-  list.forEach(function (url) {
-    var fig = el("div", { class: "cdn-fig" });
-    var local = Object.prototype.hasOwnProperty.call(map, url) ? map[url] : null;
-    var img = el("img", { src: local || url, alt: "explanation image", loading: "lazy" });
-    var note = el("div", { class: "cdn-note" }, [local ? "" : "Needs internet to load \u2014 hosted externally"]);
-    if (local) note.style.display = "none";
-    var triedRemote = !local;
-    img.addEventListener("error", function () {
-      if (!triedRemote) {            // local file missing -> try the internet copy once
-        triedRemote = true;
-        note.textContent = "Needs internet to load \u2014 hosted externally";
-        note.style.display = "";
-        img.src = url;
-      } else {
-        note.textContent = "Image not available (offline or link expired)";
-        note.style.display = "";
-      }
-    });
-    fig.appendChild(img);
-    fig.appendChild(note);
-    wrap.appendChild(fig);
-  });
-  return wrap;
-}
-
 function renderQuestionCard(id, opts) {
   opts = opts || {};
   var q = getQ(id);
@@ -364501,10 +364503,11 @@ function renderQuestionCard(id, opts) {
   var p = ensureProg(id);
   var card = el("div", { class: "qcard", id: "qcard-" + id, "data-id": id, tabindex: "-1" });
 
+  var crumb = breadcrumbNode(q);
+  if (crumb) card.appendChild(crumb);
+
   var metaRow = el("div", { class: "qmeta" }, [
-    el("span", { class: "meta-chip" }, [q.exam_folder || "Unknown exam"]),
-    el("span", { class: "meta-chip" }, [(q.test || "Unknown test") + " \u00b7 Q" + (q.no != null ? q.no : "?")]),
-    el("span", { class: "meta-chip subj" }, [q.subject || "Unknown subject"])
+    el("span", { class: "meta-chip" }, ["Q" + (q.no != null ? q.no : "?")])
   ]);
   var rb = reviewBadgeNode(q);
   if (rb) metaRow.appendChild(rb);
@@ -364515,6 +364518,22 @@ function renderQuestionCard(id, opts) {
 
   card.appendChild(el("div", { class: "qtext" }, [q.question || "(question text missing)"]));
 
+  var imgs = q.images_b64 || [];
+  if (imgs.length) {
+    var imgWrap = el("div", { class: "img-wrap" });
+    imgs.forEach(function (src) { imgWrap.appendChild(el("img", { src: src, alt: "question image", loading: "lazy" })); });
+    card.appendChild(imgWrap);
+  }
+  if ((q.images_cdn || []).length) {
+    var cdnWrap = el("div", { class: "img-wrap cdn" });
+    q.images_cdn.forEach(function (src) {
+      var fig = el("div", { class: "cdn-fig" });
+      fig.appendChild(el("img", { src: src, alt: "question image (requires internet)", loading: "lazy" }));
+      fig.appendChild(el("div", { class: "cdn-note" }, ["Needs internet to load \u2014 hosted externally"]));
+      cdnWrap.appendChild(fig);
+    });
+    card.appendChild(cdnWrap);
+  }
 
   var optsWrap = el("div", { class: "options" });
   ["A", "B", "C", "D"].forEach(function (letter) {
@@ -364524,12 +364543,15 @@ function renderQuestionCard(id, opts) {
   card.appendChild(optsWrap);
 
   if (p.answered) {
-    var fb = el("div", { class: "feedback " + (p.correct ? "ok" : "bad") },
-      [p.correct ? "\u2705 Correct!" : ("\u274C Incorrect \u2014 marked answer is " + q.answer + ") " + (q[q.answer] || ""))]);
+    var fb = el("div", { class: "feedback " + (p.correct ? "ok" : "bad") }, [
+      el("span", { class: "feedback-icon", "aria-hidden": "true" }, [p.correct ? "\u2713" : "\u2717"]),
+      el("span", {}, [p.correct ? "Correct" : "Incorrect"])
+    ]);
     card.appendChild(fb);
+    card.appendChild(el("div", { class: "answerkey-row" }, ["Official answer key: ", el("b", {}, [q.answer || "\u2014"])]));
     var expl = el("div", { class: "explanation" });
-    expl.appendChild(el("div", { class: "explanation-label" }, ["Explanation"]));
-    appendExplanationBody(expl, q, "(No explanation provided for this question.)");
+    expl.appendChild(el("div", { class: "solution-label" }, ["Solution:"]));
+    expl.appendChild(el("div", {}, [q.explanation || "(No explanation provided for this question.)"]));
     card.appendChild(expl);
     if (q.audit_note) card.appendChild(el("div", { class: "audit-callout" }, ["\u26A0\uFE0F Audit note: " + q.audit_note]));
   }
@@ -364698,7 +364720,8 @@ window.addEventListener("hashchange", handleDeepLink);
 /* ============================= MOCK TESTS PAGE ============================= */
 var exam = {
   ids: [], answers: {}, marked: {}, scheme: "none", timerMins: 0, remaining: 0,
-  timerHandle: null, active: false, paused: false, pos: 0
+  timerHandle: null, active: false, paused: false, pos: 0,
+  visited: {}, questionStartTs: null, paceHandle: null
 };
 
 function updatePoolNote() {
@@ -364722,7 +364745,7 @@ on($("#e-start"), "click", function () {
   var count = Math.max(1, Math.min(pool.length, parseInt(($("#e-count") && $("#e-count").value) || "25", 10) || 25));
   if (!pool.length) { toast("No questions match these filters."); return; }
   exam.ids = pool.slice(0, count);
-  exam.answers = {}; exam.marked = {};
+  exam.answers = {}; exam.marked = {}; exam.visited = {};
   exam.scheme = ($("#e-scheme") && $("#e-scheme").value) || "none";
   exam.timerMins = Math.max(0, parseInt(($("#e-timer") && $("#e-timer").value) || "0", 10) || 0);
   exam.remaining = exam.timerMins * 60;
@@ -364733,6 +364756,7 @@ on($("#e-start"), "click", function () {
   renderExamGrid();
   renderExamQuestion(0);
   startExamTimer();
+  startPaceTracker();
 });
 
 function clockText(secs) {
@@ -364778,20 +364802,55 @@ function handleExamVisibility() {
 }
 document.addEventListener("visibilitychange", handleExamVisibility);
 
+/* ---------------- pace tracker: seconds spent on current question vs recommended pace ---------------- */
+function recommendedPaceSeconds() {
+  if (!exam.ids.length) return 90;
+  if (exam.timerMins) return Math.max(1, Math.round((exam.timerMins * 60) / exam.ids.length));
+  return 90; // sensible default when the test has no time limit
+}
+function updatePaceDisplay() {
+  var paceEl = $("#e-pace");
+  if (!paceEl) return;
+  if (!exam.active || exam.questionStartTs == null) { paceEl.hidden = true; return; }
+  paceEl.hidden = false;
+  var elapsed = canTimerTick() ? Math.max(0, Math.round((Date.now() - exam.questionStartTs) / 1000)) : 0;
+  var target = recommendedPaceSeconds();
+  paceEl.textContent = "Pace: " + elapsed + "s / " + target + "s";
+  paceEl.classList.toggle("warn", elapsed > target);
+}
+function startPaceTracker() {
+  clearInterval(exam.paceHandle);
+  exam.paceHandle = setInterval(updatePaceDisplay, 1000);
+  updatePaceDisplay();
+}
+function stopPaceTracker() {
+  clearInterval(exam.paceHandle);
+  var paceEl = $("#e-pace");
+  if (paceEl) paceEl.hidden = true;
+}
+
 var examGridIds = [];
 function renderExamGrid() {
   var grid = $("#e-grid");
   if (!grid) return;
   grid.innerHTML = "";
   examGridIds = exam.ids;
+  var answeredCount = 0;
   exam.ids.forEach(function (id, idx) {
     var cls = "p-btn";
-    if (exam.answers[id]) cls += " answered";
+    if (exam.answers[id]) { cls += " answered"; answeredCount++; }
     if (exam.marked[id]) cls += " review";
+    else if (!exam.answers[id] && exam.visited[id]) cls += " visited";
     var btn = el("button", { class: cls, "aria-label": "Go to question " + (idx + 1) }, [String(idx + 1)]);
     on(btn, "click", function () { renderExamQuestion(idx); });
     grid.appendChild(btn);
   });
+  var header = $("#matrix-header");
+  if (header) {
+    header.innerHTML = "";
+    header.appendChild(el("span", { class: "mh-title" }, ["Question Matrix"]));
+    header.appendChild(el("span", { class: "mh-count" }, [answeredCount + "/" + exam.ids.length + " Answered"]));
+  }
 }
 function renderExamQuestion(idx) {
   exam.pos = idx;
@@ -364801,12 +364860,19 @@ function renderExamQuestion(idx) {
   if (!wrap) return;
   wrap.innerHTML = "";
   if (!q) { wrap.appendChild(el("div", {}, ["This question could not be loaded."])); return; }
+  exam.visited[id] = true;
+  exam.questionStartTs = Date.now();
+  var crumb = breadcrumbNode(q);
+  if (crumb) wrap.appendChild(crumb);
   wrap.appendChild(el("div", { class: "qmeta" }, [
-    el("span", { class: "meta-chip" }, [q.exam_folder || "Unknown exam"]),
-    el("span", { class: "meta-chip" }, [(q.test || "Unknown test") + " \u00b7 Q" + (q.no != null ? q.no : "?")]),
-    el("span", { class: "meta-chip subj" }, [q.subject || "Unknown subject"])
+    el("span", { class: "meta-chip" }, ["Q" + (q.no != null ? q.no : "?")])
   ]));
   wrap.appendChild(el("div", { class: "qtext" }, [q.question || "(question text missing)"]));
+  if ((q.images_b64 || []).length) {
+    var imgWrap = el("div", { class: "img-wrap" });
+    q.images_b64.forEach(function (src) { imgWrap.appendChild(el("img", { src: src, alt: "question image" })); });
+    wrap.appendChild(imgWrap);
+  }
   var optsWrap = el("div", { class: "options" });
   ["A", "B", "C", "D"].forEach(function (letter) {
     if (q[letter] === undefined || q[letter] === null || q[letter] === "") return;
@@ -364844,6 +364910,7 @@ function submitExam() {
   clearInterval(exam.timerHandle);
   exam.active = false;
   handleExamVisibility();
+  stopPaceTracker();
   var perSubject = {};
   var correct = 0, wrong = 0, unanswered = 0, score = 0;
   var wrongIds = [];
@@ -364881,10 +364948,11 @@ function submitExam() {
   var retryBtn = el("button", { class: "btn primary" }, ["Retry wrong only (" + wrongIds.length + ")"]);
   retryBtn.disabled = !wrongIds.length;
   on(retryBtn, "click", function () {
-    exam.ids = wrongIds; exam.answers = {}; exam.marked = {};
+    exam.ids = wrongIds; exam.answers = {}; exam.marked = {}; exam.visited = {};
     exam.remaining = exam.timerMins * 60; exam.active = true;
     res.hidden = true; if ($("#e-run")) $("#e-run").hidden = false;
     renderExamGrid(); renderExamQuestion(0); startExamTimer();
+    startPaceTracker();
   });
   btnRow.appendChild(retryBtn);
   var backBtn = el("button", { class: "btn" }, ["New mock test setup"]);
@@ -364921,10 +364989,10 @@ function renderExamReview(container) {
     if (!q) { container.appendChild(el("div", { class: "audit-card" }, ["Question " + (idx + 1) + " could not be loaded."])); return; }
     var sel = exam.answers[id];
     var card = el("div", { class: "audit-card" });
+    var crumb = breadcrumbNode(q);
+    if (crumb) card.appendChild(crumb);
     var meta = el("div", { class: "qmeta" }, [
-      el("span", { class: "meta-chip" }, ["Q" + (idx + 1)]),
-      el("span", { class: "meta-chip" }, [q.exam_folder || ""]),
-      el("span", { class: "meta-chip subj" }, [q.subject || ""])
+      el("span", { class: "meta-chip" }, ["Q" + (idx + 1)])
     ]);
     var rb = reviewBadgeNode(q);
     if (rb) meta.appendChild(rb);
@@ -364936,10 +365004,22 @@ function renderExamReview(container) {
       optsWrap.appendChild(buildOptionRow(id, q, letter, "readonly", sel));
     });
     card.appendChild(optsWrap);
-    if (!sel) card.appendChild(el("div", { class: "feedback bad" }, ["Not answered \u2014 marked answer is " + q.answer + ") " + (q[q.answer] || "")]));
+    if (!sel) {
+      card.appendChild(el("div", { class: "feedback bad" }, [
+        el("span", { class: "feedback-icon", "aria-hidden": "true" }, ["\u2717"]),
+        el("span", {}, ["Not answered"])
+      ]));
+    } else {
+      var wasCorrect = sel === q.answer;
+      card.appendChild(el("div", { class: "feedback " + (wasCorrect ? "ok" : "bad") }, [
+        el("span", { class: "feedback-icon", "aria-hidden": "true" }, [wasCorrect ? "\u2713" : "\u2717"]),
+        el("span", {}, [wasCorrect ? "Correct" : "Incorrect"])
+      ]));
+    }
+    card.appendChild(el("div", { class: "answerkey-row" }, ["Official answer key: ", el("b", {}, [q.answer || "\u2014"])]));
     var expl = el("div", { class: "explanation" });
-    expl.appendChild(el("div", { class: "explanation-label" }, ["Explanation"]));
-    appendExplanationBody(expl, q, "(No explanation provided.)");
+    expl.appendChild(el("div", { class: "solution-label" }, ["Solution:"]));
+    expl.appendChild(el("div", {}, [q.explanation || "(No explanation provided.)"]));
     card.appendChild(expl);
     if (q.audit_note) card.appendChild(el("div", { class: "audit-callout" }, ["\u26A0\uFE0F Audit note: " + q.audit_note]));
     container.appendChild(card);
@@ -365092,9 +365172,10 @@ function renderAuditCard(id) {
   var base = PYQ_BY_ID[id];
   var q = getQ(id);
   var card = el("div", { class: "audit-card" });
+  var crumb = breadcrumbNode(q);
+  if (crumb) card.appendChild(crumb);
   var meta = el("div", { class: "qmeta" }, [
-    el("span", { class: "meta-chip" }, [q.exam_folder || ""]),
-    el("span", { class: "meta-chip" }, [(q.test || "") + " \u00b7 Q" + (q.no != null ? q.no : "?")])
+    el("span", { class: "meta-chip" }, ["Q" + (q.no != null ? q.no : "?")])
   ]);
   q.flags.forEach(function (fl) { meta.appendChild(el("span", { class: "flag-badge" }, [fl.replace(/_/g, " ")])); });
   card.appendChild(meta);
