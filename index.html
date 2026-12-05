@@ -363939,6 +363939,8 @@ footer.app-footer{text-align:center; color:var(--text-muted); font-size:.78rem; 
 ],
 "count": 17259
 }</script>
+<script src="images/map.js" onerror="void 0"></script>
+
 <script>
 
 "use strict";
@@ -364495,6 +364497,25 @@ function reviewBadgeNode(q) {
   var note = q.audit_note ? q.audit_note : "This question's answer key or explanation did not pass an automated consistency check.";
   return el("span", { class: "review-badge", title: note }, ["\u26A0\uFE0F Answer key under review"]);
 }
+/* ---------------- explanation images: local images/ folder first, internet as fallback ---------------- */
+function buildExplanationImages(q) {
+  var hasB64 = (q.images_b64 || []).length;
+  var hasCdn = (q.images_cdn || []).length;
+  if (!hasB64 && !hasCdn) return null;
+  var wrap = el("div", { class: "img-wrap" });
+  (q.images_b64 || []).forEach(function (src) {
+    wrap.appendChild(el("img", { src: src, alt: "explanation image", loading: "lazy" }));
+  });
+  var map = (typeof window !== "undefined" && window.PYQ_IMAGE_MAP) || {};
+  (q.images_cdn || []).forEach(function (url) {
+    var fig = el("div", { class: "cdn-fig" });
+    var local = Object.prototype.hasOwnProperty.call(map, url) ? map[url] : null;
+    fig.appendChild(el("img", { src: local || url, alt: "explanation image", loading: "lazy" }));
+    if (!local) fig.appendChild(el("div", { class: "cdn-note" }, ["Needs internet to load \u2014 hosted externally"]));
+    wrap.appendChild(fig);
+  });
+  return wrap;
+}
 
 function renderQuestionCard(id, opts) {
   opts = opts || {};
@@ -364518,22 +364539,8 @@ function renderQuestionCard(id, opts) {
 
   card.appendChild(el("div", { class: "qtext" }, [q.question || "(question text missing)"]));
 
-  var imgs = q.images_b64 || [];
-  if (imgs.length) {
-    var imgWrap = el("div", { class: "img-wrap" });
-    imgs.forEach(function (src) { imgWrap.appendChild(el("img", { src: src, alt: "question image", loading: "lazy" })); });
-    card.appendChild(imgWrap);
-  }
-  if ((q.images_cdn || []).length) {
-    var cdnWrap = el("div", { class: "img-wrap cdn" });
-    q.images_cdn.forEach(function (src) {
-      var fig = el("div", { class: "cdn-fig" });
-      fig.appendChild(el("img", { src: src, alt: "question image (requires internet)", loading: "lazy" }));
-      fig.appendChild(el("div", { class: "cdn-note" }, ["Needs internet to load \u2014 hosted externally"]));
-      cdnWrap.appendChild(fig);
-    });
-    card.appendChild(cdnWrap);
-  }
+  // Images are answer-explanation visuals, not question diagrams -- they render
+  // further down, inside the post-answer block below, not here before the options.
 
   var optsWrap = el("div", { class: "options" });
   ["A", "B", "C", "D"].forEach(function (letter) {
@@ -364548,6 +364555,8 @@ function renderQuestionCard(id, opts) {
       el("span", {}, [p.correct ? "Correct" : "Incorrect"])
     ]);
     card.appendChild(fb);
+    var imgsNode = buildExplanationImages(q);
+    if (imgsNode) card.appendChild(imgsNode);
     card.appendChild(el("div", { class: "answerkey-row" }, ["Official answer key: ", el("b", {}, [q.answer || "\u2014"])]));
     var expl = el("div", { class: "explanation" });
     expl.appendChild(el("div", { class: "solution-label" }, ["Solution:"]));
@@ -364868,11 +364877,8 @@ function renderExamQuestion(idx) {
     el("span", { class: "meta-chip" }, ["Q" + (q.no != null ? q.no : "?")])
   ]));
   wrap.appendChild(el("div", { class: "qtext" }, [q.question || "(question text missing)"]));
-  if ((q.images_b64 || []).length) {
-    var imgWrap = el("div", { class: "img-wrap" });
-    q.images_b64.forEach(function (src) { imgWrap.appendChild(el("img", { src: src, alt: "question image" })); });
-    wrap.appendChild(imgWrap);
-  }
+  // Explanation images are withheld entirely during a live Mock Test -- the
+  // correct answer isn't revealed yet, so they only appear in Review after submit.
   var optsWrap = el("div", { class: "options" });
   ["A", "B", "C", "D"].forEach(function (letter) {
     if (q[letter] === undefined || q[letter] === null || q[letter] === "") return;
@@ -365016,6 +365022,8 @@ function renderExamReview(container) {
         el("span", {}, [wasCorrect ? "Correct" : "Incorrect"])
       ]));
     }
+    var imgsNode2 = buildExplanationImages(q);
+    if (imgsNode2) card.appendChild(imgsNode2);
     card.appendChild(el("div", { class: "answerkey-row" }, ["Official answer key: ", el("b", {}, [q.answer || "\u2014"])]));
     var expl = el("div", { class: "explanation" });
     expl.appendChild(el("div", { class: "solution-label" }, ["Solution:"]));
