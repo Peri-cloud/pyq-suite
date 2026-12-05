@@ -364574,7 +364574,13 @@ function renderQuestionCard(id, opts) {
   var noteBtn = el("button", { class: "btn sm" }, ["\uD83D\uDCDD Note"]);
   actions.appendChild(noteBtn);
 
-  var flagBtn = el("button", { class: "btn sm" }, ["\uD83D\uDEA9 Flag error"]);
+  var searchBtn = el("button", { class: "btn sm" }, ["\uD83D\uDD0D Google search"]);
+  on(searchBtn, "click", function () {
+    openExternal("https://www.google.com/search?q=" + encodeURIComponent(q.question || ""));
+  });
+  actions.appendChild(searchBtn);
+
+  var flagBtn = el("button", { class: "btn sm" }, ["\u2753 Report a mistake"]);
   actions.appendChild(flagBtn);
 
   var permaBtn = el("button", { class: "btn sm" }, ["\uD83D\uDD17 Copy link"]);
