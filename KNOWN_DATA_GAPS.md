@@ -1,0 +1,27 @@
+# Known data gaps: questions with missing text/options and no image to fall back on
+
+23 rows found when building the new CI check (19 Dec 2026). These are pre-existing, not caused by anything merged today. Most of these questions cannot be answered or studied as-is. This needs either re-fetching the original source, or removing the row.
+
+- id 4519 | DSSSB (DELHI) PHARMACIST / DSSSB PHARMACIST- 2025 (SHIFT- I) #24 | flags: ['MISSING_DATA'] | Q: '' | A-D: '3' '10' '1' '5'
+- id 5381 | CGHS PHARMACIST / CGHS HYDERABAD - 2018 #76 | flags: ['MISSING_DATA'] | Q: 'Consider the following statements to be true and decide which of the conclusions' | A-D: 'Either conclusion I or II follows' 'Both conclusions I and II follows' 'Only conclusion It follows' ''
+- id 10451 | RAJASTHAN PHARMACIST / RAJASTHAN PHARMACIST- 2012 (Part-II) #21 | flags: ['MISSING_DATA'] | Q: '' | A-D: 'Increasing the binder concentrations' 'Increasing the punch dwell time' 'Increasing the disintegrating agent' 'Pre-compression'
+- id 17321 | GPAT / GPAT 2026 #63 | flags: [] | Q: 'Beckmann rearrangement converts' | A-D: 'Oxime → amide' 'Aldehyde → ketone' 'Acid → amide' ''
+- id 18044 | GPAT / GPAT 2021 #36 | flags: [] | Q: '' | A-D: '(P)-(III), (Q)-(V), (R)-(I), (S)-(II)' '(P)-(I), (Q)-(II), (R)-(V),(S)-(III)' '(P)-(IV), (Q)-(I), (R)-(V), (S)-(II)' '(P)-(II), (Q)-(III), (R)-(IV), (S)-(I)'
+- id 18048 | GPAT / GPAT 2021 #40 | flags: [] | Q: '' | A-D: '(P)-(I), (Q)-(II), (R)-(III), (S)-(IV)' '(P)-(II), (Q)-(IV), (R)-(III), (S)-(I)' '(P)-(IV), (Q)-(II), (R)-(III), (S)-(I)' '(P)-(III), (Q)-(I), (R)-(II), (S)-(IV)'
+- id 18071 | GPAT / GPAT 2021 #63 | flags: [] | Q: '' | A-D: '(P)-(II), (Q)-(I), (R)-(IV), (S)-(III)' '(P)-(IV), (Q)-(III) (R)-(II), (S)-(I)' '(P)-(I), (Q)-(II), (R)-(III), (S)-(IV)' '(P)-(II), (Q)-(III), (R)-(IV), (S)-(I)'
+- id 19738 | GATE / GATE 2007 #60 | flags: [] | Q: '' | A-D: 'P-4, Q-1, R-2, S-3' 'P-3, Q-2, R-1, S-4' 'P-2, Q-3, R-4, S-1' 'P-1, Q-4, R-3, S-2'
+- id 19740 | GATE / GATE 2007 #62 | flags: [] | Q: '' | A-D: 'P-1, Q-4, R-3, S-2' 'P-4, Q-1, R-2, S-3' 'P-2, Q-3, R-4, S-1' 'P-3, Q-2, R-1, S-4'
+- id 19742 | GATE / GATE 2007 #64 | flags: [] | Q: '' | A-D: 'P-2, Q-4, R-1, S-3' 'P-1, Q-4, R-3, S-2' 'P-3, Q-2, R-1, S-4' 'P-4, Q-3, R-2, S-1'
+- id 19743 | GATE / GATE 2007 #65 | flags: [] | Q: '' | A-D: 'P-1, Q-2, R-4, S-3' 'P-3, Q-4, R-1, S-2' 'P-4, Q-1, R-2, S-3' 'P-4, Q-3, R-2, S-1'
+- id 19746 | GATE / GATE 2007 #68 | flags: [] | Q: '' | A-D: 'P-2, Q-1, R-4, S-3' 'P-3, Q-1, R-4, S-2' 'P-1, Q-3, R-2, S-4' 'P-4, Q-1, R-2, S-3'
+- id 19821 | GATE / GATE 2006 #58 | flags: [] | Q: '' | A-D: 'P-2, Q-1,R-3, S-4' 'P-4, Q-3,R-2, S-1' 'P-3, Q-4,R-1, S-2' 'P-1, Q-2,R-4, S-3'
+- id 19822 | GATE / GATE 2006 #59 | flags: [] | Q: '' | A-D: 'P-1, Q-3,R-4, S-2' 'P-2, Q-4,R-1, S-3' 'P-1, Q-2,R-3, S-4' 'P-3, Q-4,R-2, S-1'
+- id 19823 | GATE / GATE 2006 #60 | flags: [] | Q: '' | A-D: 'P-1, Q-4,R-3, S-2' 'P-2, Q-3,R-1, S-4' 'P-3, Q-4,R-2, S-1' 'P-4, Q-3,R-1, S-2'
+- id 19825 | GATE / GATE 2006 #62 | flags: [] | Q: '' | A-D: 'P-1, Q-2, R-3, S-4' 'P-2, Q-1, R-3, S-4' 'P-3, Q-4, R-2, S-1' 'P-4, Q-3, R-1, S-2'
+- id 19828 | GATE / GATE 2006 #65 | flags: [] | Q: '' | A-D: 'P-2, Q-1, R-3, S-4' 'P-2, Q-3, R-4, S-1' 'P-4, Q-1, R-2, S-3' 'P-4, Q-3, R-1, S-2'
+- id 19829 | GATE / GATE 2006 #66 | flags: [] | Q: '' | A-D: 'P-4, Q-3, R-1, S-2' 'P-4, Q-3, R-2, S-1' 'P-3, Q-2, R-1, S-4' 'P-2, Q-3, R-4, S-1'
+- id 19832 | GATE / GATE 2006 #69 | flags: [] | Q: '' | A-D: 'P-3, Q-1, R-2, S-4' 'P-1, Q-3, R-2, S-4' 'P-1, Q-4, R-2, S-3' 'P-2, Q-4, R-3, S-1'
+- id 19851 | GATE / GATE 2005 #3 | flags: [] | Q: '' | A-D: 'P -1, Q-4, R-2, S-3' 'P -4, Q-3, R-1, S-2' 'P -3, Q-1, R-4, S-2' 'P -2, Q-4, R-3, S-1'
+- id 19923 | GATE / GATE 2005 #75 | flags: [] | Q: '' | A-D: 'P -1, Q-2, R-4, S-3' 'P -4, Q-1, R-3, S-2' 'P -3, Q-1, R-2, S-4' 'P -2, Q-3, R-4, S-1'
+- id 20044 | GATE / GATE 2003 #21 | flags: [] | Q: '' | A-D: 'P-4, Q-2, R-3, S-1' 'P-3, Q-1, R-4, S-2' 'P-1, Q-3, R-2, S-4' 'P-2, Q-4, R-3, S-1'
+- id 20113 | GATE / GATE 2003 #90 | flags: [] | Q: '' | A-D: '2-P, Q-1, 3-R, 4-S' '3-P, 2-Q, 1-R, 4-S' '4-P, 3-Q, 2-R, 1-S' '1-P, 2-Q, 3-R, 4-S'
