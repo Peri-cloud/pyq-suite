@@ -55,5 +55,23 @@ while ((m = re.exec(rest))) {
 const htmlIds = new Set([...rest.matchAll(/\sid="([^"]+)"/g)].map(x => x[1]));
 for (const x of new Set([...rest.matchAll(/\$\(["']#([\w-]+)["']\)/g)].map(x => x[1]))) if (!htmlIds.has(x)) fail('missing element #' + x);
 for (const f of ['manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png']) if (!fs.existsSync(f)) fail('missing file ' + f);
+
+// ---- syllabus tab data (added with the Syllabus feature)
+{
+  const sa = h.indexOf('id="pyq-syllabus-json">'); 
+  if (sa < 0) fail('syllabus data block missing (run tools/tag_syllabus.py then tools/apply_syllabus_tab.py)');
+  else {
+    const s0 = sa + 'id="pyq-syllabus-json">'.length; let sd;
+    try { sd = JSON.parse(h.slice(s0, h.indexOf('</script>', s0))); } catch (e) { fail('syllabus JSON does not parse: ' + e.message); }
+    if (sd) {
+      const tids = new Set(sd.tags.topics.map(t => t[0])); let bad = 0, missing = 0;
+      for (const [id, v] of Object.entries(sd.tags.tags)) { if (!ids.has(Number(id)) || !tids.has(v.split(':')[0])) bad++; }
+      for (const r of data) if (!sd.tags.tags[r.id]) missing++;
+      if (bad) fail('syllabus tags reference unknown question/topic ids: ' + bad);
+      if (missing) fail('questions without a syllabus tag (re-run tools/tag_syllabus.py): ' + missing);
+      console.log('syllabus tags ok:', Object.keys(sd.tags.tags).length);
+    }
+  }
+}
 console.log('checks done, failures:', fails);
 process.exit(fails ? 1 : 0);

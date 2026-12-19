@@ -1,0 +1,313 @@
+{
+ "version": 1,
+ "note": "Exam patterns are taken from the user's syllabus files and a web check; confirm in the official notification before relying on them.",
+ "exams": {
+  "tnmrb": {
+   "name": "TN MRB Pharmacist",
+   "scheme": [
+    "Tamil Eligibility Test (SSLC standard): 1 hour, 50 marks (syllabus lists 100 questions; marks per question unconfirmed)",
+    "Pharmacy CBT (Diploma-in-Pharmacy standard): 2 hours, 100 MCQs, 100 marks, English",
+    "Reported cut-offs: Tamil 40%, Pharmacy 30%; no negative marking. Verify in the notification."
+   ],
+   "tamil_units": [
+    [
+     "I",
+     "இலக்கணம் (Grammar)",
+     25
+    ],
+    [
+     "II",
+     "சொல்லகராதி (Vocabulary)",
+     15
+    ],
+    [
+     "III",
+     "எழுதும் திறன் (Writing skill)",
+     15
+    ],
+    [
+     "IV",
+     "கலைச் சொற்கள் (Technical terms)",
+     10
+    ],
+    [
+     "V",
+     "வாசித்தல் – புரிந்து கொள்ளும் திறன் (Reading comprehension)",
+     15
+    ],
+    [
+     "VI",
+     "எளிய மொழிபெயர்ப்பு (Simple translation)",
+     5
+    ],
+    [
+     "VII",
+     "இலக்கியம், தமிழ் அறிஞர்களும், தமிழ்த்தொண்டும் (Literature & scholars)",
+     15
+    ]
+   ],
+   "subjects": [
+    "Pharmaceutics",
+    "Pharmaceutical Chemistry",
+    "Pharmacognosy",
+    "Human Anatomy & Physiology",
+    "Social Pharmacy",
+    "Pharmacology",
+    "Community Pharmacy & Management",
+    "Biochemistry & Clinical Pathology",
+    "Pharmacotherapeutics",
+    "Hospital & Clinical Pharmacy",
+    "Pharmacy Law & Ethics"
+   ]
+  },
+  "nit": {
+   "name": "NIT Pharmacist (Trichy 2026 pattern, used as blueprint for Puducherry 2027)",
+   "scheme": [
+    "Screening test: MCQs, 90 min, 75 marks. Part A (about 30): aptitude/reasoning, GK, English. Part B (about 45): secondary-level science + UG pharmacology.",
+    "Skill test: qualifying, 45 min (15 practical areas).",
+    "Main written test: objective + subjective, 120 min, 100 marks (34 subjects).",
+    "NIT Puducherry's own 2027 notice is not yet confirmed."
+   ],
+   "screening_subjects": [
+    "Screening A: General English",
+    "Screening A: Reasoning & Aptitude",
+    "Screening A: GK, Polity & Current Affairs",
+    "Screening B: General Science (secondary level)"
+   ],
+   "skill": [
+    "Prescription reading – identify correct prescription",
+    "Display and storage of medicines & various injection/vaccine/drugs in the pharmacy",
+    "Emergency tray and their uses",
+    "CPR and first aid demonstration",
+    "Supply chain & inventory control of pharmaceuticals",
+    "Drugs distribution",
+    "Application of computer in hospital pharmacy practice",
+    "Biomedical waste management",
+    "Nutrition and health",
+    "Laws related to drugs and pharmacy profession",
+    "Pharmaceutical ethics",
+    "Clinical laboratory tests",
+    "Drug interactions",
+    "Microbiology and common microorganisms",
+    "Preventive healthcare"
+   ],
+   "written": [
+    {
+     "name": "Pharmaceutics",
+     "maps": [
+      "Pharmaceutics"
+     ]
+    },
+    {
+     "name": "Pharmaceutical & Organic/Inorganic Chemistry",
+     "maps": [
+      "Pharmaceutical Chemistry"
+     ]
+    },
+    {
+     "name": "Pharmacognosy",
+     "maps": [
+      "Pharmacognosy"
+     ]
+    },
+    {
+     "name": "Biochemistry & Clinical Pathology",
+     "maps": [
+      "Biochemistry & Clinical Pathology"
+     ]
+    },
+    {
+     "name": "Human Anatomy & Physiology",
+     "maps": [
+      "Human Anatomy & Physiology"
+     ]
+    },
+    {
+     "name": "Health Education & Community Pharmacy",
+     "maps": [
+      "Community Pharmacy & Management",
+      "Social Pharmacy"
+     ]
+    },
+    {
+     "name": "Pharmacology & Toxicology",
+     "maps": [
+      "Pharmacology"
+     ]
+    },
+    {
+     "name": "Pharmaceutical Jurisprudence",
+     "maps": [
+      "Pharmacy Law & Ethics"
+     ]
+    },
+    {
+     "name": "Drug Store and Business Management",
+     "maps": [
+      "Hospital & Clinical Pharmacy",
+      "Community Pharmacy & Management"
+     ]
+    },
+    {
+     "name": "Hospital & Clinical Pharmacy with Therapeutics",
+     "maps": [
+      "Hospital & Clinical Pharmacy",
+      "Pharmacotherapeutics"
+     ]
+    },
+    {
+     "name": "Pathophysiology",
+     "maps": [
+      "Pharmacotherapeutics"
+     ]
+    },
+    {
+     "name": "Pharmacology",
+     "maps": [
+      "Pharmacology"
+     ]
+    },
+    {
+     "name": "Pharmacognosy",
+     "maps": [
+      "Pharmacognosy"
+     ]
+    },
+    {
+     "name": "Dispensing and Hospital Pharmacy",
+     "maps": [
+      "Community Pharmacy & Management",
+      "Hospital & Clinical Pharmacy"
+     ]
+    },
+    {
+     "name": "Pharmaceutical Engineering & Analysis",
+     "maps": [
+      "Pharmaceutical Engineering, Industrial Pharmacy & QA",
+      "Instrumental & analytical methods"
+     ]
+    },
+    {
+     "name": "Basic Principles of Biotechnology & Microbiology",
+     "maps": [
+      "Biotechnology & microbiology",
+      "Social Pharmacy"
+     ]
+    },
+    {
+     "name": "Phytochemistry",
+     "maps": [
+      "Pharmacognosy"
+     ]
+    },
+    {
+     "name": "Inventory of pharmaceuticals and stock handling",
+     "maps": [
+      "Hospital & Clinical Pharmacy"
+     ]
+    },
+    {
+     "name": "Computer application in pharmacy",
+     "maps": [
+      "Computer applications in pharmacy"
+     ]
+    },
+    {
+     "name": "Environmental science",
+     "maps": [
+      "Social Pharmacy"
+     ]
+    },
+    {
+     "name": "Industrial pharmacy",
+     "maps": [
+      "Pharmaceutical Engineering, Industrial Pharmacy & QA",
+      "Pharmaceutics"
+     ]
+    },
+    {
+     "name": "Herbal drug technology",
+     "maps": [
+      "Pharmacognosy",
+      "Cosmetics, herbal technology & nutraceuticals"
+     ]
+    },
+    {
+     "name": "Biopharmaceutics and pharmacokinetics",
+     "maps": [
+      "Biopharmaceutics & Pharmacokinetics"
+     ]
+    },
+    {
+     "name": "Pharmaceutical quality assurance",
+     "maps": [
+      "Pharmaceutical Engineering, Industrial Pharmacy & QA"
+     ]
+    },
+    {
+     "name": "Instrumental methods of analysis",
+     "maps": [
+      "Instrumental & analytical methods"
+     ]
+    },
+    {
+     "name": "Novel drug delivery system",
+     "maps": [
+      "Pharmaceutics"
+     ]
+    },
+    {
+     "name": "Biostatistics and research methodology",
+     "maps": [
+      "Biostatistics & research methodology"
+     ]
+    },
+    {
+     "name": "Social and preventive pharmacy",
+     "maps": [
+      "Social Pharmacy"
+     ]
+    },
+    {
+     "name": "Pharma marketing management",
+     "maps": [
+      "Pharmacovigilance, regulatory science & marketing"
+     ]
+    },
+    {
+     "name": "Pharmaceutical regulatory science",
+     "maps": [
+      "Pharmacovigilance, regulatory science & marketing",
+      "Pharmacy Law & Ethics"
+     ]
+    },
+    {
+     "name": "Pharmaco vigilance",
+     "maps": [
+      "Pharmacovigilance, regulatory science & marketing",
+      "Hospital & Clinical Pharmacy"
+     ]
+    },
+    {
+     "name": "Cosmetic science",
+     "maps": [
+      "Cosmetics, herbal technology & nutraceuticals"
+     ]
+    },
+    {
+     "name": "Pharmacological screening methods",
+     "maps": [
+      "Pharmacology"
+     ]
+    },
+    {
+     "name": "Dietary supplements and nutraceuticals",
+     "maps": [
+      "Cosmetics, herbal technology & nutraceuticals",
+      "Social Pharmacy"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,35 @@
+name: Syllabus refresh (tags + optional free-tier AI pass)
+on:
+  workflow_dispatch:
+    inputs:
+      ai_limit:
+        description: "Questions to send to the free-tier AI (0 = skip AI)"
+        default: "0"
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: AI refinement (needs repo secret GEMINI_API_KEY)
+        if: ${{ inputs.ai_limit != '0' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/ai_refine_tags.py --limit "${{ inputs.ai_limit }}"
+      - name: Re-tag, re-inject tab, run checks
+        run: |
+          python3 tools/tag_syllabus.py
+          python3 tools/apply_syllabus_tab.py
+          node tests/check.js
+      - uses: peter-evans/create-pull-request@v6
+        with:
+          branch: syllabus-refresh
+          title: "Syllabus tags refresh"
+          body: "Automatic tags are a first pass. Review syllabus/ANALYSIS.md and spot-check AI tags before merging."
+          commit-message: "Refresh syllabus tags"
