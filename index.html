@@ -355,6 +355,11 @@ p.subtle{color:var(--text-muted); margin:0 0 14px; font-size:.92rem;}
 .ex-variants-wrap{border:2px dashed var(--accent);}
 .ex-var-item{background:var(--bg-elev-2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:8px 10px; margin:6px 0;}
 .ex-var-item summary{cursor:pointer; font-weight:600; font-size:.84rem;}
+.ex-subtabs{margin:6px 0 12px;}
+.ex-pb-card{background:var(--bg-elev-2); border:1px solid var(--border); border-left:3px solid var(--primary); border-radius:var(--radius-sm); padding:9px 11px; margin:7px 0;}
+.ex-pb-card.conflict{border-left-color:var(--bad);}
+.ex-pb-line{font-size:.81rem; margin:3px 0; line-height:1.4;}
+.ex-search-in{width:100%; padding:8px 10px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg); color:var(--text); margin:4px 0 8px;}
 
 /* ---------- telemetry & spaced retest (Phase 5) ---------- */
 .tel-cal-row,.tel-err-chips{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;}
@@ -1194,7 +1199,7 @@ function renderExaminerPage() {
   if (!root) return;
   if (window.PYQ_EXAMINER_LAB) {
     examinerLoadState = "loaded";
-    window.PYQ_EXAMINER_LAB.mount(root, { el: el, on: on });
+    window.PYQ_EXAMINER_LAB.mount(root, { el: el, on: on, launchCustomDrill: launchCustomDrill });
     return;
   }
   if (examinerLoadState === "unavailable") {
