@@ -363,6 +363,24 @@ p.subtle{color:var(--text-muted); margin:0 0 14px; font-size:.92rem;}
 .tel-chip.bad{background:var(--bad-bg); color:var(--bad);}
 .tel-err-wrap{overflow-x:auto;}
 
+/* ---------- written & skill lab (Phase 6) ---------- */
+.ws-topbar{display:flex; gap:10px; flex-wrap:wrap; align-items:center; background:var(--bg-elev); border:1px solid var(--border); border-radius:var(--radius); padding:10px 12px; margin:10px 0;}
+.ws-topbar select{flex:1 1 260px; padding:7px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg); color:var(--text);}
+.ws-warn{background:var(--warn-bg); color:var(--warn); border:1px solid var(--warn); border-radius:var(--radius-sm); padding:9px 12px; font-size:.83rem; font-weight:600; margin:8px 0;}
+.ws-card{background:var(--bg-elev); border:1px solid var(--border); border-radius:var(--radius); padding:14px; margin:12px 0;}
+.ws-card.ws-isolated{border-left:4px solid var(--accent);}
+.ws-card-head{display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;}
+.ws-badge{display:inline-block; font-size:.69rem; font-weight:700; padding:2px 7px; border-radius:99px; background:var(--chip-bg); color:var(--text-muted); margin-left:4px;}
+.ws-badge.practice{background:var(--warn-bg); color:var(--warn); border:1px solid var(--warn);}
+.ws-cmd-box{background:var(--accent-soft); border-radius:var(--radius-sm); padding:7px 10px; font-size:.8rem; margin:6px 0;}
+.ws-cmd-pill{display:inline-block; font-weight:800; font-size:.72rem; text-transform:uppercase; padding:1px 6px; border-radius:4px; background:var(--accent); color:#fff;}
+.ws-lbl{display:block; font-size:.75rem; font-weight:700; color:var(--text-muted); margin:6px 0 3px;}
+.ws-ta{width:100%; padding:8px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg); color:var(--text); font-family:inherit;}
+.ws-score-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-top:6px;}
+.ws-score-grid input{width:100%; padding:7px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg); color:var(--text);}
+.ws-model{background:var(--bg-elev-2); border-radius:var(--radius-sm); padding:8px 10px; margin-top:8px; font-size:.83rem;}
+.ws-model summary{cursor:pointer; font-weight:700;}
+
 /* ---------- guide/faq ---------- */
 .guide-box{background:var(--bg-elev); border:1px solid var(--border); border-radius:var(--radius); padding:16px; margin-top:28px;}
 .faq-item{border-bottom:1px solid var(--border); padding:10px 0;}
@@ -447,6 +465,7 @@ footer.app-footer{text-align:center; color:var(--text-muted); font-size:.78rem; 
     <button class="nav-btn" data-page="progress">Progress</button>
     <button class="nav-btn" data-page="audit">Audit</button>
     <button class="nav-btn" data-page="examiner">Examiner Lab</button>
+    <button class="nav-btn" data-page="written">Written &amp; Skill</button>
     <button class="nav-btn" data-page="syllabus">Syllabus</button>
   </nav>
   <div class="top-actions">
@@ -654,6 +673,13 @@ footer.app-footer{text-align:center; color:var(--text-muted); font-size:.78rem; 
   <h1 id="examiner-h1">Examiner Intelligence Lab</h1>
   <p class="subtle">Descriptive format taxonomy (18 formats), multi-paper transformation clusters, provenance-gated A/B/C/D distributions (excl. PHARMATEST.IN and flagged/conflicting keys), and strictly isolated AI practice variants.</p>
   <div id="ex-root"></div>
+</section>
+
+<!-- ============ WRITTEN & SKILL LAB PAGE ============ -->
+<section id="page-written" class="page" aria-labelledby="written-h1" hidden>
+  <h1 id="written-h1">Written-Answer &amp; Practical Skill-Test Lab</h1>
+  <p class="subtle">Configurable descriptive writing workbench and practical skill checklists. Strict exam-profile isolation keeps the NIT Puducherry 2027 blueprint (<code>40&times;1 / 5&times;2 / 4&times;5 / 3&times;10</code>, <code>user_supplied_unverified</code>) separate from MCQ-only exams.</p>
+  <div id="ws-root"></div>
 </section>
 
 <!--SYL-PAGE--><section id="page-syllabus" class="page" hidden aria-labelledby="syl-h1">
@@ -876,7 +902,7 @@ function toCSV(rows, headers) {
 var LS = {
   progress: "pyq_progress_v2", fixes: "pyq_fixes_v2", history: "pyq_history_v2",
   prefs: "pyq_prefs_v2", notes: "pyq_notes_v2", userFlags: "pyq_userflags_v2", streaks: "pyq_streaks_v2",
-  auditTriage: "pyq_audit_triage_v1", telemetry: "pyq_telemetry_v1"
+  auditTriage: "pyq_audit_triage_v1", telemetry: "pyq_telemetry_v1", written: "pyq_written_v1"
 };
 
 function isPlainObject(v) { return v !== null && typeof v === "object" && !Array.isArray(v); }
@@ -888,6 +914,7 @@ var notes = sanitizeNotes(Store.get(LS.notes, {}));
 var userFlags = sanitizeUserFlags(Store.get(LS.userFlags, {}));
 var auditTriage = sanitizeAuditTriage(Store.get(LS.auditTriage, {}));
 var telemetry = sanitizeTelemetryState(Store.get(LS.telemetry, null));
+var writtenState = sanitizeWrittenLocalState(Store.get(LS.written, null));
 var prefs = Object.assign({ theme: null, fontScale: 1, autoAdvance: false }, sanitizePrefs(Store.get(LS.prefs, {})));
 var streaks = Object.assign({ streak: 0, bestStreak: 0 }, sanitizeStreaks(Store.get(LS.streaks, {})));
 
@@ -1000,6 +1027,14 @@ function sanitizeTelemetryState(obj) {
   return { v: 1, stage: "controlled", profile_id: "tnmrb_pharmacist", attempts: [], retest_queue: {} };
 }
 function saveTelemetry() { Store.set(LS.telemetry, telemetry); }
+function sanitizeWrittenLocalState(obj) {
+  if (window.PYQ_WRITTEN_SKILL_LAB && typeof window.PYQ_WRITTEN_SKILL_LAB.sanitizeWrittenState === "function") {
+    return window.PYQ_WRITTEN_SKILL_LAB.sanitizeWrittenState(obj);
+  }
+  if (isPlainObject(obj) && isPlainObject(obj.responses) && isPlainObject(obj.skill_checks)) return obj;
+  return { v: 1, responses: {}, skill_checks: {} };
+}
+function saveWritten() { Store.set(LS.written, writtenState); }
 function savePrefs() { Store.set(LS.prefs, prefs); }
 function saveStreaks() { Store.set(LS.streaks, streaks); }
 
@@ -1039,7 +1074,7 @@ function buildBackupPayload() {
     schema: "pyq-backup-v2",
     exportedAt: new Date().toISOString(),
     progress: progress, fixes: fixes, history: quizHistory, notes: notes,
-    userFlags: userFlags, auditTriage: auditTriage, telemetry: telemetry, prefs: prefs, streaks: streaks
+    userFlags: userFlags, auditTriage: auditTriage, telemetry: telemetry, written: writtenState, prefs: prefs, streaks: streaks
   };
 }
 function validateBackupShape(obj) {
@@ -1054,6 +1089,7 @@ function validateBackupShape(obj) {
   if (obj.userFlags !== undefined && !isPlainObject(obj.userFlags)) errors.push('"userFlags" must be an object.');
   if (obj.auditTriage !== undefined && !isPlainObject(obj.auditTriage)) errors.push('"auditTriage" must be an object.');
   if (obj.telemetry !== undefined && !isPlainObject(obj.telemetry)) errors.push('"telemetry" must be an object.');
+  if (obj.written !== undefined && !isPlainObject(obj.written)) errors.push('"written" must be an object.');
   if (obj.streaks !== undefined && !isPlainObject(obj.streaks)) errors.push('"streaks" must be an object.');
   return errors;
 }
@@ -1067,9 +1103,10 @@ function importBackup(obj) {
   userFlags = sanitizeUserFlags(obj.userFlags || {});
   auditTriage = sanitizeAuditTriage(obj.auditTriage || {});
   telemetry = sanitizeTelemetryState(obj.telemetry !== undefined ? obj.telemetry : null);
+  writtenState = sanitizeWrittenLocalState(obj.written !== undefined ? obj.written : null);
   prefs = Object.assign({ theme: null, fontScale: 1, autoAdvance: false }, sanitizePrefs(obj.prefs || {}));
   streaks = Object.assign({ streak: 0, bestStreak: 0 }, sanitizeStreaks(obj.streaks || {}));
-  saveProgress(); saveFixes(); saveHistory(); saveNotes(); saveUserFlags(); saveAuditTriage(); saveTelemetry(); savePrefs(); saveStreaks();
+  saveProgress(); saveFixes(); saveHistory(); saveNotes(); saveUserFlags(); saveAuditTriage(); saveTelemetry(); saveWritten(); savePrefs(); saveStreaks();
   return { ok: true, errors: [] };
 }
 
@@ -1100,7 +1137,33 @@ try {
 applyTheme();
 
 /* ---------------- nav / page switching ---------------- */
-var PAGES = ["practice", "mock", "progress", "audit", "examiner"];
+var PAGES = ["practice", "mock", "progress", "audit", "examiner", "written"];
+var writtenLoadState = "idle";
+function renderWrittenPage() {
+  var root = $("#ws-root");
+  if (!root) return;
+  if (window.PYQ_WRITTEN_SKILL_LAB) {
+    writtenLoadState = "loaded";
+    window.PYQ_WRITTEN_SKILL_LAB.mount(root, {
+      el: el, on: on, toast: toast,
+      getState: function () { return writtenState; },
+      setState: function (s) { writtenState = s; saveWritten(); }
+    });
+    return;
+  }
+  if (writtenLoadState === "unavailable") {
+    root.innerHTML = "";
+    root.appendChild(el("div", { class: "ws-warn" }, ["Could not load js/written_skill_lab.js (standalone mode)."]));
+    return;
+  }
+  if (writtenLoadState === "loading") return;
+  writtenLoadState = "loading";
+  root.textContent = "Loading Written & Skill Lab\u2026";
+  loadOptionalScript("js/written_skill_lab.js", function (ok) {
+    writtenLoadState = (ok && window.PYQ_WRITTEN_SKILL_LAB) ? "loaded" : "unavailable";
+    if (currentPage === "written") renderWrittenPage();
+  });
+}
 var examinerLoadState = "idle";
 function renderExaminerPage() {
   var root = $("#ex-root");
@@ -1137,6 +1200,7 @@ function showPage(name) {
   if (name === "progress") renderProgressPage();
   if (name === "audit") renderAuditPage();
   if (name === "examiner") renderExaminerPage();
+  if (name === "written") renderWrittenPage();
   handleExamVisibility();
 }
 var currentPage = "practice";
