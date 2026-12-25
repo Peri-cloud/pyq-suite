@@ -85,8 +85,33 @@ check(labSrc.includes('launchCustomDrill'), 'examiner_lab.js wires drill buttons
 check(labSrc.includes('2. How Questions Are Framed') && labSrc.includes('3. Trap Words & Option Rules') && labSrc.includes('4. Elimination Playbook'), 'examiner_lab.js renders all 5 sub-tabs');
 check(html.includes('launchCustomDrill: launchCustomDrill'), 'index.html passes launchCustomDrill into PYQ_EXAMINER_LAB.mount');
 const sw = fs.readFileSync('sw.js', 'utf8');
-check(sw.includes('pyqsuite-lab-v4'), 'sw.js cache bumped to pyqsuite-lab-v4');
+check(/pyqsuite-lab-v([4-9]|\d{2,})/.test(sw), 'sw.js cache bumped to pyqsuite-lab-v5 or newer');
+check(sw.includes('pyqsuite-lab-v5'), 'sw.js cache bumped to pyqsuite-lab-v5');
 check(sw.includes("'data/examiner_playbook.js'"), 'sw.js precaches data/examiner_playbook.js');
+
+// 7. Match-the-Following Lab schema, parsed matrix count, math & zero-contamination checks
+const mtf = pb.match_the_following;
+check(mtf && typeof mtf === 'object', 'examiner_playbook has match_the_following object');
+if (mtf) {
+  check(mtf.denominator === 20812, `mtf denominator === 20812 (got ${mtf.denominator})`);
+  check(mtf.excluded_practice_sets === 8801, `mtf excluded_practice_sets === 8801 (got ${mtf.excluded_practice_sets})`);
+  check(mtf.parsed_matrix_count >= 250, `mtf parsed_matrix_count >= 250 (got ${mtf.parsed_matrix_count})`);
+  check(mtf.total_mtf >= mtf.parsed_matrix_count, 'total_mtf >= parsed_matrix_count');
+  const em = mtf.elimination_math || {};
+  check(typeof em.golden_column_pct === 'number' && em.golden_column_pct >= 0 && em.golden_column_pct <= 100, 'golden_column_pct valid');
+  check(typeof em.one_anchor_solves_100_pct === 'number' && em.one_anchor_solves_100_pct >= 0, 'one_anchor_solves_100_pct valid');
+  check(typeof em.two_anchors_solve_100_pct === 'number' && em.two_anchors_solve_100_pct >= 0, 'two_anchors_solve_100_pct valid');
+  check(typeof em.avg_wrong_eliminated_by_1_pair === 'number' && em.avg_wrong_eliminated_by_1_pair > 0 && em.avg_wrong_eliminated_by_1_pair <= 3, 'avg_wrong_eliminated_by_1_pair in (0, 3]');
+  check(Array.isArray(mtf.tackle_steps) && mtf.tackle_steps.length === 5, 'mtf has 5 tackle steps');
+  check(Array.isArray(mtf.trap_breakdown) && mtf.trap_breakdown.length === 4, 'mtf has 4 trap breakdown cards');
+  check(Array.isArray(mtf.notation_formats) && mtf.notation_formats.length >= 3, 'mtf has >=3 notation formats');
+  check(Array.isArray(mtf.topic_archetypes) && mtf.topic_archetypes.length === 7, 'mtf has 7 topic archetypes');
+  for (const eb of mtf.exam_breakdown || []) checkIdList(`mtf_exam:${eb.exam}`, eb.drill_ids);
+  for (const tb of mtf.trap_breakdown || []) checkIdList(`mtf_trap:${tb.id}`, tb.drill_ids);
+  for (const ta of mtf.topic_archetypes || []) checkIdList(`mtf_arch:${ta.id}`, ta.drill_ids);
+  console.log(`mtf summary: total=${mtf.total_mtf} | parsed=${mtf.parsed_matrix_count} | golden=${em.golden_column_pct}% | 1anc=${em.one_anchor_solves_100_pct}% | 2anc=${em.two_anchors_solve_100_pct}% | avg1elim=${em.avg_wrong_eliminated_by_1_pair}/3`);
+}
+check(labSrc.includes('6. Match-the-Following Lab') && labSrc.includes('renderMatchTab'), 'examiner_lab.js renders 6th Match-the-Following Lab tab');
 
 console.log(`playbook summary: total_drill_ids_checked=${totalIdsChecked} | bad=${badIds} | pracLeak=${pracLeak} | aiLeak=${aiLeak}`);
 console.log('examiner playbook checks done, failures:', fails);
