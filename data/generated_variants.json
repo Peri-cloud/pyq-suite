@@ -1,0 +1,177 @@
+{
+  "schema": "pyq-generated-variants-v1",
+  "badge": "AI-GENERATED PRACTICE VARIANT — NOT A PYQ",
+  "note": "Strictly isolated synthetic practice items linked to real parent PYQs. NEVER pooled into #pyq-data-json, historical PYQ counts, frequency trends, or A/B/C/D option-position statistics.",
+  "variants": [
+    {
+      "variant_id": "VAR-001",
+      "parent_question_id": 449,
+      "parent_exam_ref": "RAILWAY(RRB) PHARMACIST / RAILWAY PHARMACIST- 2019 (SHIFT-I) #50",
+      "record_type": "ai_generated_variant",
+      "transformation_type": "recall_to_vignette",
+      "question": "A 34-year-old adult with chronic bronchial asthma develops acute wheezing 45 minutes after taking aspirin for headache. Which pathway shift best explains this reaction?",
+      "options": {
+        "A": "Increased prostaglandin E2 causing bronchodilation",
+        "B": "Shunting of arachidonic acid toward cysteinyl leukotrienes via 5-lipoxygenase",
+        "C": "Blockade of H1 histamine receptors in airway smooth muscle",
+        "D": "Direct stimulation of beta-2 adrenergic receptors"
+      },
+      "proposed_answer": "B",
+      "rationale": "COX-1 inhibition by aspirin diverts arachidonic acid into the 5-lipoxygenase pathway, elevating leukotrienes (LTC4, LTD4, LTE4) that trigger bronchospasm.",
+      "verification_status": "ai_generated_unverified"
+    },
+    {
+      "variant_id": "VAR-002",
+      "parent_question_id": 544,
+      "parent_exam_ref": "RAILWAY(RRB) PHARMACIST / RAILWAY PHARMACIST- 2019 (SHIFT-II) #45",
+      "record_type": "ai_generated_variant",
+      "transformation_type": "drug_class_substitution",
+      "question": "Which ophthalmic mydriatic dilates the pupil via alpha-1 adrenergic stimulation WITHOUT causing cycloplegia?",
+      "options": {
+        "A": "Atropine sulphate",
+        "B": "Homatropine",
+        "C": "Phenylephrine",
+        "D": "Cyclopentolate"
+      },
+      "proposed_answer": "C",
+      "rationale": "Phenylephrine contracts radial dilator muscle via alpha-1 receptors, producing mydriasis while sparing ciliary muscle accommodation (no cycloplegia).",
+      "verification_status": "ai_generated_unverified"
+    },
+    {
+      "variant_id": "VAR-003",
+      "parent_question_id": 640,
+      "parent_exam_ref": "RAILWAY(RRB) PHARMACIST / RAILWAY PHARMACIST- 2025 (SHIFT-I) #41",
+      "record_type": "ai_generated_variant",
+      "transformation_type": "negation_swap",
+      "question": "Which branch of pharmacology is concerned with 'what the body does to the drug' (absorption, distribution, metabolism, excretion)?",
+      "options": {
+        "A": "Pharmacodynamics",
+        "B": "Pharmacokinetics",
+        "C": "Pharmacovigilance",
+        "D": "Pharmacogenetics"
+      },
+      "proposed_answer": "B",
+      "rationale": "Reverses the parent recall cue: Body → Drug = Pharmacokinetics (ADME); Drug → Body = Pharmacodynamics.",
+      "verification_status": "ai_generated_unverified"
+    },
+    {
+      "variant_id": "VAR-004",
+      "parent_question_id": 1420,
+      "parent_exam_ref": "AIIMS PHARMACIST / AIIMS RAIPUR- 2023 #71",
+      "record_type": "ai_generated_variant",
+      "transformation_type": "negation_swap",
+      "question": "All of the following are clinical advantages of thiopental sodium during IV induction EXCEPT:",
+      "options": {
+        "A": "Very rapid onset within one arm-brain circulation time",
+        "B": "Non-explosive and non-irritant to airways",
+        "C": "Maintains strong myocardial contractility in shock",
+        "D": "Smooth loss of consciousness"
+      },
+      "proposed_answer": "C",
+      "rationale": "Thiopental depresses myocardial contractility and causes vasodilation/hypotension; it does NOT preserve contractility in shock.",
+      "verification_status": "ai_generated_unverified"
+    },
+    {
+      "variant_id": "VAR-005",
+      "parent_question_id": 1566,
+      "parent_exam_ref": "AIIMS PHARMACIST / AIIMS CRE-3- 2025 #19",
+      "record_type": "ai_generated_variant",
+      "transformation_type": "drug_class_substitution",
+      "question": "Co-prescription of ramipril with which agent carries the highest risk of clinically significant hyperkalemia requiring strict serum potassium monitoring?",
+      "options": {
+        "A": "Furosemide",
+        "B": "Chlorthalidone",
+        "C": "Amiloride",
+        "D": "Nicorandil"
+      },
+      "proposed_answer": "C",
+      "rationale": "Amiloride is a potassium-sparing diuretic (ENaC blocker) that stacks K+ retention risk on top of ACE inhibitor-induced hypoaldosteronism.",
+      "verification_status": "ai_generated_unverified"
+    },
+    {
+      "variant_id": "VAR-006",
+      "parent_question_id": 1617,
+      "parent_exam_ref": "MP (MADHYA PRADESH) PHARMACIST / MP PHARMACIST- 2017 (Part-I) #1",
+      "record_type": "ai_generated_variant",
+      "transformation_type": "unit_value_change",
+      "question": "Using the BSA rule (Child Dose = [BSA / 1.73] × Adult Dose), estimate the approximate dose for a child with BSA 0.865 m² if the adult dose is 200 mg.",
+      "options": {
+        "A": "50 mg",
+        "B": "75 mg",
+        "C": "100 mg",
+        "D": "150 mg"
+      },
+      "proposed_answer": "C",
+      "rationale": "0.865 / 1.73 = 0.50 exactly; 0.50 × 200 mg = 100 mg.",
+      "verification_status": "ai_generated_unverified"
+    },
+    {
+      "variant_id": "VAR-007",
+      "parent_question_id": 2137,
+      "parent_exam_ref": "MP (MADHYA PRADESH) PHARMACIST / BMHRC PHARMACIST- 2023 #46",
+      "record_type": "ai_generated_variant",
+      "transformation_type": "drug_class_substitution",
+      "question": "Why is neostigmine preferred over physostigmine for symptomatic maintenance of myasthenia gravis?",
+      "options": {
+        "A": "Neostigmine is a tertiary amine that readily crosses the blood-brain barrier",
+        "B": "Neostigmine is a quaternary amine that acts peripherally without significant CNS entry",
+        "C": "Neostigmine irreversibly phosphorylates acetylcholinesterase",
+        "D": "Neostigmine blocks nicotinic NM receptors at the motor end plate"
+      },
+      "proposed_answer": "B",
+      "rationale": "Myasthenia gravis affects peripheral NMJ nicotinic receptors; quaternary carbamates avoid central cholinergic toxicity.",
+      "verification_status": "ai_generated_unverified"
+    },
+    {
+      "variant_id": "VAR-008",
+      "parent_question_id": 2320,
+      "parent_exam_ref": "MP (MADHYA PRADESH) PHARMACIST / MP PHARMACIST 2025 (FEB) #49",
+      "record_type": "ai_generated_variant",
+      "transformation_type": "recall_to_vignette",
+      "question": "A trauma patient in hemorrhagic shock (BP 78/46 mmHg) requires rapid-sequence induction. Which IV induction agent should be AVOIDED because it causes marked vasodilation and hypotension?",
+      "options": {
+        "A": "Ketamine",
+        "B": "Etomidate",
+        "C": "Propofol",
+        "D": "None of the above"
+      },
+      "proposed_answer": "C",
+      "rationale": "Propofol drops systemic vascular resistance and blood pressure significantly; ketamine and etomidate are more hemodynamically stable.",
+      "verification_status": "ai_generated_unverified"
+    },
+    {
+      "variant_id": "VAR-009",
+      "parent_question_id": 2351,
+      "parent_exam_ref": "MP (MADHYA PRADESH) PHARMACIST / MP PHARMACIST 2025 (FEB) #80",
+      "record_type": "ai_generated_variant",
+      "transformation_type": "unit_value_change",
+      "question": "How many grams of sodium chloride are required to prepare 500 mL of a 0.9% w/v normal saline solution?",
+      "options": {
+        "A": "0.9 g",
+        "B": "4.5 g",
+        "C": "9.0 g",
+        "D": "45 g"
+      },
+      "proposed_answer": "B",
+      "rationale": "0.9 g / 100 mL × 500 mL = 4.5 g (option A forgets scaling; option C assumes 1,000 mL).",
+      "verification_status": "ai_generated_unverified"
+    },
+    {
+      "variant_id": "VAR-010",
+      "parent_question_id": 6427,
+      "parent_exam_ref": "NCL PHARMACIST / NCL PHARMACIST- 2020 #34",
+      "record_type": "ai_generated_variant",
+      "transformation_type": "recall_to_vignette",
+      "question": "A patient with stage 4 chronic kidney disease (eGFR 22 mL/min) requires a tetracycline-class antibiotic. Which agent requires NO renal dose adjustment due to predominantly fecal/biliary elimination?",
+      "options": {
+        "A": "Tetracycline",
+        "B": "Oxytetracycline",
+        "C": "Demeclocycline",
+        "D": "Doxycycline"
+      },
+      "proposed_answer": "D",
+      "rationale": "Doxycycline is largely excreted via the GI tract rather than renally, avoiding accumulation and catabolic azotemia in CKD.",
+      "verification_status": "ai_generated_unverified"
+    }
+  ]
+}
