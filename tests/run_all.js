@@ -21,6 +21,7 @@ const steps = [
   ['tests/test_phase7_release.js', [path.join('tests', 'test_phase7_release.js')]],
   ['tests/test_audit_source_upgrade.js', [path.join('tests', 'test_audit_source_upgrade.js')]],
   ['tests/test_examiner_playbook.js', [path.join('tests', 'test_examiner_playbook.js')]],
+  ['tests/test_auto_hint_ladder.js', [path.join('tests', 'test_auto_hint_ladder.js')]],
 ];
 
 let failed = 0;

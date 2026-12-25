@@ -184,6 +184,252 @@
     return box;
   }
 
+  /* ---- Phase: Auto-Hint Ladder (pure, ES5, zero-leak, <1 ms/card) ---- */
+  var AUTO_INN_STEMS = [
+    { stem: "-azole", rx: /\w+azole\b/i, cls: "4-Class Look-Alike Trap (antifungals / nitroimidazoles / PPIs / antithyroid or anthelmintic)" },
+    { stem: "-cillin", rx: /\w+cillin\b/i, cls: "Penicillins (β-lactam cell-wall inhibitors)" },
+    { stem: "-olol", rx: /\w+olol\b/i, cls: "Beta-adrenergic blockers (check β1-selective vs non-selective)" },
+    { stem: "-caine", rx: /\w+caine\b/i, cls: "Local anesthetics (ester 1 'i' vs amide 2 'i's)" },
+    { stem: "-pril", rx: /\w+pril\b/i, cls: "ACE inhibitors (check prodrug vs active, cough/K+/pregnancy)" },
+    { stem: "-pam/-lam", rx: /\w+(?:pam|lam)\b/i, cls: "Benzodiazepines (GABA-A modulators; check LOT liver safety)" },
+    { stem: "-tidine", rx: /\w+tidine\b/i, cls: "H2-receptor antagonists (check CYP-inhibiting member)" },
+    { stem: "-dipine", rx: /\w+dipine\b/i, cls: "Dihydropyridine CCBs (vascular-selective)" },
+    { stem: "-vir", rx: /\w+vir\b/i, cls: "Antivirals (check sub-stem: -ciclovir/-navir/-tegravir)" },
+    { stem: "-floxacin", rx: /\w+floxacin\b/i, cls: "Fluoroquinolones (DNA gyrase/topoisomerase; cation chelation)" },
+    { stem: "-statin", rx: /\w+statin\b/i, cls: "HMG-CoA reductase inhibitors (watch non-HMG-CoA polyene look-alikes!)" },
+    { stem: "-prazole", rx: /\w+prazole\b/i, cls: "Proton pump inhibitors (H+/K+-ATPase; check CYP2C19)" },
+    { stem: "-sartan", rx: /\w+sartan\b/i, cls: "Angiotensin II receptor blockers (ARBs)" },
+    { stem: "-mab", rx: /\w+mab\b/i, cls: "Monoclonal antibodies (-omab/-ximab/-zumab/-umab)" }
+  ];
+
+  var AUTO_MTF_PAIR_RE = /(?:^|[,;&\s]|and\s+)(?:\(?\s*(P|Q|R|S|T|IV|III|II|I|V|iv|iii|ii|i|v|[1-5]|[A-Ea-e])\s*\)?)\s*(?:[-\u2013\u2014:=]\s*|\(\s*|\[\s*|\s+\(\s*)(?:\(\s*|\[\s*)?(IV|III|II|I|V|iv|iii|ii|i|v|[1-5]|[A-Za-z]{1,2})(?:\s*[\)\]])?/g;
+  var AUTO_MTF_POS_RE = /\(\s*(IV|III|II|I|V|iv|iii|ii|i|v|[1-5]|[A-Ea-e])\s*\)/g;
+  var AUTO_MTF_POS_FULL = /^(?:\s*\(\s*(?:IV|III|II|I|V|iv|iii|ii|i|v|[1-5]|[A-Ea-e])\s*\)\s*[,; ]*){3,5}$/;
+
+  function escapeRx(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function parseMtfOptionES5(text) {
+    var raw = String(text || "").trim();
+    if (!raw || raw.length > 85) return null;
+    var cleaned = raw.replace(/^\([a-dA-D]\)\s*/, "").replace(/[\u2013\u2014]/g, "-").replace(/;/g, ",");
+    if (AUTO_MTF_POS_FULL.test(cleaned)) {
+      var toks = [], pm;
+      AUTO_MTF_POS_RE.lastIndex = 0;
+      while ((pm = AUTO_MTF_POS_RE.exec(cleaned)) !== null) toks.push(pm[1].toUpperCase());
+      if (toks.length >= 3 && toks.length <= 5) {
+        var outP = {};
+        for (var i = 0; i < toks.length; i++) outP[String(i + 1)] = toks[i];
+        return outP;
+      }
+    }
+    if (/^(?:iv|iii|ii|i|v|[1-5])\s*,\s*B\s*[-:=]/i.test(cleaned)) cleaned = "A-" + cleaned;
+    var pairs = {}, count = 0, m;
+    AUTO_MTF_PAIR_RE.lastIndex = 0;
+    while ((m = AUTO_MTF_PAIR_RE.exec(cleaned)) !== null) {
+      var k = m[1].toUpperCase();
+      if (!pairs[k]) count++;
+      pairs[k] = m[2].toUpperCase();
+    }
+    return (count >= 3 && count <= 5) ? pairs : null;
+  }
+
+  function analyzeMtfMatrix(q) {
+    var letters = ["A", "B", "C", "D"];
+    var mats = [], i, keyStr = null;
+    for (i = 0; i < 4; i++) {
+      var p = parseMtfOptionES5(q[letters[i]]);
+      if (!p) return null;
+      var ks = Object.keys(p).sort().join(",");
+      if (keyStr === null) keyStr = ks;
+      else if (ks !== keyStr) return null;
+      mats.push(p);
+    }
+    var keys = keyStr.split(",");
+    var goldenKeys = [];
+    var allVals = {};
+    for (i = 0; i < keys.length; i++) {
+      var k = keys[i], seenV = {}, uniq = 0;
+      for (var j = 0; j < 4; j++) {
+        var v = mats[j][k];
+        if (!seenV[v]) { seenV[v] = 1; uniq++; }
+        allVals[v] = 1;
+      }
+      if (uniq === 4) goldenKeys.push(k);
+    }
+    var asym = Object.keys(allVals).length > keys.length;
+    var hasSwapTwin = false;
+    for (var a = 0; a < 4 && !hasSwapTwin; a++) {
+      for (var b = a + 1; b < 4 && !hasSwapTwin; b++) {
+        var diffs = [];
+        for (var d = 0; d < keys.length; d++) {
+          if (mats[a][keys[d]] !== mats[b][keys[d]]) diffs.push(keys[d]);
+        }
+        if (diffs.length === 2 && mats[a][diffs[0]] === mats[b][diffs[1]] && mats[a][diffs[1]] === mats[b][diffs[0]]) {
+          hasSwapTwin = true;
+        }
+      }
+    }
+    return { keys: keys, goldenKeys: goldenKeys, asym: asym, hasSwapTwin: hasSwapTwin };
+  }
+
+  function redactAnswer(text, q) {
+    var s = String(text || "").replace(/\s+/g, " ").trim();
+    if (!s) return "";
+    // Remove explicit letter/option announcements
+    s = s.replace(/\b(?:correct\s+)?(?:answer|ans\.?|option|key)\s*(?:is|:|-|=)?\s*\(?[A-D]\)?(?:\b|[).:])/gi, "[___]");
+    s = s.replace(/\boption\s*\(?[A-D]\)?/gi, "option [___]");
+    // Redact exact winning option text (>= 4 chars) case-insensitively
+    var ans = q && q.answer;
+    var winText = (ans && q[ans]) ? String(q[ans]).trim() : "";
+    if (winText.length >= 4) {
+      var rx = new RegExp(escapeRx(winText), "gi");
+      s = s.replace(rx, "[___]");
+      // Also redact stripped version without trailing period/parens
+      var stripped = winText.replace(/[.,;:)(\]]+$/g, "").trim();
+      if (stripped.length >= 4 && stripped !== winText) {
+        s = s.replace(new RegExp(escapeRx(stripped), "gi"), "[___]");
+      }
+    }
+    return s;
+  }
+
+  function buildAutoHintLadder(q) {
+    q = q || {};
+    var stem = String(q.question || "").trim();
+    var optList = [String(q.A || ""), String(q.B || ""), String(q.C || ""), String(q.D || "")];
+    var optsJoined = optList.join(" ");
+    var flags = Array.isArray(q.flags) ? q.flags : [];
+
+    // --- Step 1: Stem & Framing Trap Cue ---
+    var s1Parts = [];
+    var mtfInfo = analyzeMtfMatrix(q);
+    if (mtfInfo) {
+      if (mtfInfo.goldenKeys.length) {
+        s1Parts.push("Golden Column found on row [" + mtfInfo.goldenKeys[0] + "] — all 4 options disagree on [" + mtfInfo.goldenKeys[0] + "]. Solve ONLY [" + mtfInfo.goldenKeys[0] + "] first to lock the answer.");
+      } else {
+        s1Parts.push("Match-the-Following matrix detected (" + mtfInfo.keys.join(", ") + ") — scan options vertically to eliminate 2–3 codes with one anchor pair.");
+      }
+      if (mtfInfo.asym) s1Parts.push("Column II has extra decoys (4\u00d75 asymmetric) — leftover matching fails; verify pairs explicitly.");
+      if (mtfInfo.hasSwapTwin) s1Parts.push("Two options form a Swap-Pair near-twin (differ on 2 swapped items) — break the tie on those exact 2 rows.");
+    }
+    if (/\b(NOT|EXCEPT|INCORRECT|FALSE|UNTRUE|MISMATCHED|NOT\s+CORRECTLY\s+MATCHED|INCORRECTLY\s+MATCHED)\b/.test(stem)) {
+      s1Parts.push("Negative inversion stem — mark the 3 TRUE options first and strike them out; the lone survivor is your answer.");
+    }
+    if (/(assertion[\s\[:\-].*reason[\s\[:\-]|statement\s*(?:i|1)\b.*statement\s*(?:ii|2)\b)/is.test(stem)) {
+      s1Parts.push("Evaluate Assertion/Statement I truth first, then Reason/II independently, then test the 'because' link. Re-read exact A/B/C/D wording (some exams swap standard codes).");
+    }
+    var unitMatches = stem.match(/\b\d+(?:\.\d+)?\s*(?:mg\/kg|mg|gm?|grams?|mL|ml|L|kg|mcg|\u00b5g|m\u00b2|m2|%\s*w\/v|%\s*v\/v)\b/gi);
+    if (unitMatches && unitMatches.length) {
+      var uUniq = [], uSeen = {};
+      for (var ui = 0; ui < unitMatches.length; ui++) {
+        var u = unitMatches[ui].trim();
+        if (!uSeen[u.toLowerCase()]) { uSeen[u.toLowerCase()] = 1; uUniq.push(u); }
+      }
+      s1Parts.push("Calculation / unit cues detected (" + uUniq.slice(0, 5).join(", ") + "). Normalize all units (g \u2194 mg, L \u2194 mL) before computing.");
+    }
+    var constraints = [];
+    if (/\bpregnant|pregnancy|lactat/i.test(stem)) constraints.push("pregnancy/lactation");
+    if (/\bpediatric|child|infant|neonat/i.test(stem)) constraints.push("pediatric");
+    if (/\brenal|kidney|gfr\b/i.test(stem)) constraints.push("renal");
+    if (/\bhepatic|liver|cirrhosis/i.test(stem)) constraints.push("hepatic");
+    if (/\bantidote|poisoning|overdose/i.test(stem)) constraints.push("antidote/poisoning");
+    if (/\bdrug\s+of\s+choice|first[- ]?line|most\s+appropriate/i.test(stem)) constraints.push("drug of choice/first-line");
+    if (/\bcontraindicat|caution|avoid/i.test(stem)) constraints.push("contraindication/caution");
+    if (/\bschedule\s+[a-z0-9]{1,3}|form\s+\d|act\b|rules?\b|ndps\b/i.test(stem)) constraints.push("law/schedule/act");
+    if (constraints.length) {
+      s1Parts.push("Key constraint(s) found: " + constraints.join(", ") + " — veto any option violating them.");
+    }
+    if (!s1Parts.length) {
+      var subj = q.subject || "Pharmacy";
+      var demand = /\b(mechanism|inhibits?|blocks?|receptor|enzyme)\b/i.test(stem)
+        ? "mechanism/principle"
+        : (/\b(class|belongs?|derivative|category|family)\b/i.test(stem) ? "classification" : "direct recall");
+      s1Parts.push("Subject: " + subj + " · Stem demand looks like " + demand + ". Identify the core subject concept before reading options.");
+    }
+    var step1 = s1Parts.join(" ");
+
+    // --- Step 2: Option & INN Drug-Stem Scanner ---
+    var s2Parts = [];
+    var stemHits = [], stemCounts = {};
+    for (var si = 0; si < AUTO_INN_STEMS.length; si++) {
+      var stDef = AUTO_INN_STEMS[si];
+      var cnt = 0;
+      for (var oi = 0; oi < 4; oi++) if (stDef.rx.test(optList[oi])) cnt++;
+      if (cnt > 0) {
+        stemHits.push(stDef.stem + " (" + cnt + " opt" + (cnt > 1 ? "s" : "") + ": " + stDef.cls + ")");
+        stemCounts[stDef.stem] = cnt;
+      }
+    }
+    if (stemHits.length) {
+      s2Parts.push("INN drug stem(s) in options: " + stemHits.slice(0, 3).join("; ") + ".");
+      for (var sk in stemCounts) {
+        if (stemCounts.hasOwnProperty(sk) && stemCounts[sk] === 3) {
+          s2Parts.push("Odd-one-out cue: 3 options share '" + sk + "' while 1 differs — check whether the stem asks for a class member or an exception.");
+          break;
+        }
+      }
+    }
+    if (/\ball\s+(?:of\s+)?the\s+above\b/i.test(optsJoined)) {
+      s2Parts.push("Catch-all ('all listed') option present — verify at least 2 options independently (1 false eliminates it).");
+    }
+    if (/\bnone\s+(?:of\s+)?the\s+above\b/i.test(optsJoined)) {
+      s2Parts.push("Exclusion ('none listed') option present — verify all 3 others first (historically keyed in only 4.4% of clean PYQs; never guess it out of uncertainty).");
+    }
+    if (/\bboth\s+(?:(?:a|i|1)\s*(?:and|&)\s*(?:b|ii|2)|b\s*(?:and|&)\s*c)\b/i.test(optsJoined)) {
+      s2Parts.push("Paired-choice ('both') option present — test each paired item independently as T/F.");
+    }
+    // Detect unit-scale differences across options (mg vs g vs mcg)
+    var hasMg = /\b\d+(?:\.\d+)?\s*mg\b/i.test(optsJoined);
+    var hasG = /\b\d+(?:\.\d+)?\s*(?:gm?|grams?)\b/i.test(optsJoined);
+    var hasMcg = /\b\d+(?:\.\d+)?\s*(?:mcg|\u00b5g|ug)\b/i.test(optsJoined);
+    if ((hasMg && hasG) || (hasMg && hasMcg) || (hasG && hasMcg)) {
+      s2Parts.push("Unit-scale trap: options mix mg / g / mcg (1000\u00d7 differences) — double-check decimal place and unit conversion.");
+    }
+    if (!s2Parts.length) {
+      s2Parts.push("Use the Strike toggle to eliminate 2 clearly unrelated options before making your final choice.");
+    }
+    var step2 = s2Parts.join(" ");
+
+    // --- Step 3: Redacted Concept Anchor ---
+    var s3Parts = [];
+    if (flags.indexOf("KEY_MISMATCH") !== -1) {
+      s3Parts.push("\u26A0\uFE0F Flagged KEY_MISMATCH \u2014 check primary textbook/key before trusting the scraped answer.");
+    }
+    var expRaw = String(q.explanation || "").trim();
+    if (expRaw) {
+      // Pick first substantive sentence (skip pure "Answer: B" headers)
+      var lines = expRaw.split(/[\n\r]+/).map(function (x) { return x.replace(/^[\s\u2022\-\*\u00b7q\u00a8]+/, "").trim(); }).filter(function (x) {
+        return x.length >= 18 && !/^(?:answer|ans|option|correct)\s*[:\-]?\s*[A-D]\.?$/i.test(x);
+      });
+      var cueSrc = lines.length ? lines[0] : expRaw;
+      // Take up to first sentence boundary if long
+      var sentEnd = cueSrc.search(/[.!?]\s/);
+      if (sentEnd >= 25 && sentEnd < 180) cueSrc = cueSrc.slice(0, sentEnd + 1);
+      if (cueSrc.length > 170) cueSrc = cueSrc.slice(0, 167) + "...";
+      var redacted = redactAnswer(cueSrc, q);
+      // Extra paranoia: ensure winning option (>=4 chars) never slips through after truncation
+      var winVal = (q.answer && q[q.answer]) ? String(q[q.answer]).trim() : "";
+      if (winVal.length >= 4 && redacted.toLowerCase().indexOf(winVal.toLowerCase()) !== -1) {
+        redacted = redacted.replace(new RegExp(escapeRx(winVal), "gi"), "[___]");
+      }
+      s3Parts.push("Concept anchor (redacted): " + redacted);
+    } else {
+      s3Parts.push("No source explanation on file. Recall core " + (q.subject || "pharmacy") + " principles matching the stem clues before committing.");
+    }
+    var step3 = s3Parts.join(" ");
+
+    // --- Step 4: Unlock & Verify ---
+    var step4 = "Commit your answer and confidence rating (High / Medium / Low) to unlock the 4-layer truth panel: Official/Scraped Key, Independently Verified status, Source Explanation, and Local Fix.";
+
+    return {
+      source: "auto_rule_based",
+      badge: "Auto-Coach \u00b7 Rule-Based",
+      steps: [step1, step2, step3, step4]
+    };
+  }
+
   function decorateCard(card, id, ctx) {
     if (!enabled || !card) return;
     var q = ctx.q;
@@ -199,7 +445,7 @@
     var metaRow = card.querySelector(".qmeta");
     if (metaRow) {
       metaRow.appendChild(el("span", { "class": "rc-badge" + (pilot ? " pilot" : "") }, [
-        pilot ? ("GUIDED PILOT · " + pilot.archetype.replace(/_/g, " ")) : "GUIDED COACH (fallback)"
+        pilot ? ("Curated Pilot \u00b7 " + pilot.archetype.replace(/_/g, " ")) : "Auto-Coach \u00b7 Rule-Based"
       ]));
       if (pilot && pilot.fact_check && pilot.fact_check.verification_status === "conflict") {
         metaRow.appendChild(el("span", { "class": "rc-badge conflict" }, ["KEY CONFLICT"]));
@@ -304,7 +550,7 @@
     /* Hint Ladder (progressive 4 steps, never forces early answer reveal) */
     if (pilot) {
       var hintBar = el("div", { "class": "rc-hint-bar" }, [
-        el("span", { "class": "subtle", style: "font-weight:700;" }, ["Hint ladder:"])
+        el("span", { "class": "subtle", style: "font-weight:700;" }, ["Hint ladder (Curated Pilot):"])
       ]);
       var steps = [
         [1, "1. Question Demand"],
@@ -342,9 +588,50 @@
         ]));
       }
     } else {
-      toolbar.appendChild(el("div", { "class": "rc-fallback-note" }, [
-        "Not yet audited for option-by-option elimination — Stem Lock, cue highlighting, strike-through, and confidence rating remain active."
-      ]));
+      var autoLadder = buildAutoHintLadder(q);
+      var aHintBar = el("div", { "class": "rc-hint-bar" }, [
+        el("span", { "class": "subtle", style: "font-weight:700;" }, ["Hint ladder:"]),
+        el("span", { "class": "rc-badge" }, [autoLadder.badge])
+      ]);
+      var aSteps = [
+        [1, "1. Framing Cue"],
+        [2, "2. Option & Stem Scan"],
+        [3, "3. Concept Anchor"],
+        [4, "4. Unlock & Verify"]
+      ];
+      aSteps.forEach(function (pair) {
+        var ahb = el("button", {
+          "class": "btn sm" + (st.hintStep >= pair[0] ? " primary" : ""),
+          type: "button"
+        }, [pair[1]]);
+        on(ahb, "click", function () {
+          st.hintStep = (st.hintStep === pair[0]) ? pair[0] - 1 : pair[0];
+          ctx.refreshCard(id);
+        });
+        aHintBar.appendChild(ahb);
+      });
+      toolbar.appendChild(aHintBar);
+
+      if (st.hintStep >= 1) {
+        toolbar.appendChild(el("div", { "class": "rc-hint-box" }, [
+          el("strong", {}, ["Hint 1 — Stem & Framing Trap: "]), autoLadder.steps[0]
+        ]));
+      }
+      if (st.hintStep >= 2) {
+        toolbar.appendChild(el("div", { "class": "rc-hint-box" }, [
+          el("strong", {}, ["Hint 2 — Option & INN Stem Scan: "]), autoLadder.steps[1]
+        ]));
+      }
+      if (st.hintStep >= 3) {
+        toolbar.appendChild(el("div", { "class": "rc-hint-box" }, [
+          el("strong", {}, ["Hint 3 — Redacted Concept Anchor: "]), autoLadder.steps[2]
+        ]));
+      }
+      if (st.hintStep >= 4) {
+        toolbar.appendChild(el("div", { "class": "rc-hint-box" }, [
+          el("strong", {}, ["Hint 4 — Commit & Verify: "]), autoLadder.steps[3]
+        ]));
+      }
     }
 
     if (optsWrap && optsWrap.parentNode === card) {
@@ -395,6 +682,7 @@
     hasPilot: function (id) { return !!pilotById[id]; },
     isLoaded: function () { return pilotLoadState === "loaded"; },
     ensurePilotLoaded: ensurePilotLoaded,
+    buildAutoHintLadder: buildAutoHintLadder,
     getTimingAndMeta: function (id) {
       var st = getCardState(id);
       if (st.solveStartTs) {
