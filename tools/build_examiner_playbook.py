@@ -302,9 +302,10 @@ def parse_mtf_option(text):
 def _pick_mtf_drills(rows, limit=25):
     clean_exp = [r["id"] for r in rows if is_clean_drillable(r) and (r.get("explanation") or "").strip()]
     clean_any = [r["id"] for r in rows if is_clean_drillable(r)]
+    non_km = [r["id"] for r in rows if "KEY_MISMATCH" not in (r.get("flags") or []) and r.get("answer") in ("A", "B", "C", "D")]
     any_hist = [r["id"] for r in rows]
     seen, out = set(), []
-    for bucket in (clean_exp, clean_any, any_hist):
+    for bucket in (clean_exp, clean_any, non_km, any_hist):
         for qid in bucket:
             if qid not in seen:
                 seen.add(qid)
@@ -312,6 +313,218 @@ def _pick_mtf_drills(rows, limit=25):
                 if len(out) >= limit:
                     return out
     return out
+
+
+# =============================================================================
+# Pharmacy Formulas, Dose Calculations & D&C Schedules Rapid-Drill Builder
+# =============================================================================
+FORMULA_FAMILIES = [
+    (
+        "pharmacokinetics",
+        "Pharmacokinetics (t\u00bd, Vd, Cl, LD, MD & Order)",
+        "t\u00bd = 0.693 / ke = (0.693 \u00d7 Vd) / Cl   |   LD = (Css \u00d7 Vd) / F   |   MD = (Css \u00d7 Cl \u00d7 \u03c4) / F",
+        "ke = elimination rate constant (h\u207b\u00b9), Vd = volume of distribution (L), Cl = clearance (L/h), F = bioavailability (fraction 0\u20131), \u03c4 = dosing interval (h). Zero-order: t\u00bd = C0 / (2k0) (dose-dependent); First-order: t\u00bd = 0.693 / k (constant).",
+        "Keep Vd & Cl units identical (L vs mL, h vs min)! For steady state, ~4\u20135 t\u00bd achieves >94\u201397% Css. Always use F as a decimal fraction (e.g., 50% = 0.5), never 50.",
+        re.compile(r"(half[- ]?life|t\s*1\s*/\s*2|t\u00bd|volume\s+of\s+distribution|\bvd\b|\bclearance\b|loading\s+dose|maintenance\s+dose|steady[- ]?state|first[- ]?order\s+kinetics|zero[- ]?order\s+kinetics|elimination\s+rate\s+constant|0\.693|bioavailability|\bauc\b|cmax|tmax)", re.I),
+    ),
+    (
+        "dose_conc_meq",
+        "Dose, Concentration, % w/v, mEq & Osmolarity",
+        "% w/v = g / 100 mL   |   1% = 10 mg/mL   |   mEq = (mg \u00d7 valence) / MW   |   mOsm/L = (g/L \u00d7 species) / MW \u00d7 1000",
+        "1:N ratio = 1 g in N mL (e.g., 1:1000 = 1 mg/mL). mg = weight in mg; MW = molecular/formula weight; valence = ionic charge (Na+=1, Ca2+=2). species = number of dissociated ions (NaCl=2, CaCl2=3, dextrose=1).",
+        "1000\u00d7 trap: g vs mg vs mcg! Remember 1:1000 lidocaine in 30 mL = 30 mg (NOT 30 g). For molarity vs normality: N = M \u00d7 equivalence factor (n-factor).",
+        re.compile(r"(%\s*w/v|%\s*v/v|%\s*w/w|\bmeq\b|milliequivalent|osmolarit|osmolalit|\bmosm\b|\bmolarity\b|\bnormality\b|1\s*:\s*1000|1\s*:\s*10000|1\s*:\s*500|\bmg/ml\b|\bmg/kg\b|\bdrip\s+rate\b|\binfusion\s+rate\b)", re.I),
+    ),
+    (
+        "dissolution_stability",
+        "Dissolution, Diffusion & Stability (Arrhenius / t90)",
+        "dm/dt = (D\u00b7A\u00b7(Cs\u2212C)) / h   |   J = \u2212D\u00b7(dC/dx)   |   k = A\u00b7e^(\u2212Ea/RT)   |   t90 = 0.105 / k  (1st-order)",
+        "Noyes\u2013Whitney: D = diffusion coeff., A = surface area, Cs = saturation solubility, h = diffusion layer thickness. Arrhenius: Ea = activation energy, R = 8.314 J/mol\u00b7K (or 1.987 cal/mol\u00b7K), T = Kelvin (\u00b0C + 273.15). Zero-order shelf-life: t90 = 0.1\u00b7C0 / k0.",
+        "Always convert temperature to Kelvin in Arrhenius! Match R units with Ea (cal vs J). Watch t90 (10% loss = 0.105/k) vs t50 (0.693/k) — never confuse them.",
+        re.compile(r"(noyes[- ]?whitney|fick.?s\s+(?:first\s+)?law|arrhenius|shelf[- ]?life|\bt90\b|\bt\s*90\b|activation\s+energy|dissolution\s+rate|rate\s+of\s+diffusion|accelerated\s+stability|higuchi|korsmeyer|zero[- ]?order\s+reaction)", re.I),
+    ),
+    (
+        "isotonicity",
+        "Isotonicity & Freezing Point Depression",
+        "Isotonic NaCl = 0.9% w/v   |   \u0394Tf (blood/tears) = \u22120.52\u00b0C   |   W = (0.52 \u2212 a) / b   |   V = w \u00d7 E \u00d7 111.1",
+        "a = \u0394Tf of 1% w/v drug \u00d7 conc (%); b = \u0394Tf of 1% w/v adjusting substance (NaCl = 0.576\u00b0C, boric acid = 0.29\u00b0C). E = NaCl equivalent (g NaCl producing same osmotic effect as 1 g drug). White\u2013Vincent: V = isotonic water volume (mL) for w g drug.",
+        "Do NOT forget the sign/constant: 0.52\u00b0C (NOT 0.052\u00b0C) and 111.1 (= 100 / 0.9). Watch osmotic vs isotonic (0.9% NaCl = 5% w/v dextrose \u2248 290\u2013308 mOsm/L).",
+        re.compile(r"(isotonic|hypertonic|hypotonic|freezing\s+point\s+depression|\b0\.52\b|white[- ]?vincent|sprowl|sodium\s+chloride\s+equivalent|\be[- ]?value\b|0\.9%\s*(?:w/v)?\s*nacl|cryoscopic|tonicity|hemolysis\s+method|boric\s+acid\s+equivalent)", re.I),
+    ),
+    (
+        "hlb_stokes",
+        "HLB, Emulsions & Stokes' Law",
+        "HLB (Griffin): Antifoam 1\u20133 | W/O 3\u20136 | Wetting 7\u20139 | O/W 8\u201316 | Detergent 13\u201315 | Solubilizer 15\u201318   |   v = d\u00b2(\u03c1s\u2212\u03c1l)g / 18\u03b7",
+        "HLBmix = fA\u00b7HLBA + fB\u00b7HLBB (f = weight fraction, fA+fB=1). Stokes: v = terminal sedimentation velocity, d = particle diameter (cm), \u03c1s/\u03c1l = particle/liquid density, g = gravity, \u03b7 = viscosity (poise). Also HLB = 20(1 \u2212 S/A) for esters.",
+        "In Stokes' law, diameter is SQUARED (halving d cuts sedimentation 4\u00d7!) and uses radius? If written with r: v = 2r\u00b2(\u03c1s\u2212\u03c1l)g / 9\u03b7 (never mix d and 9\u03b7!). On HLB, lower = lipophilic (Span), higher = hydrophilic (Tween).",
+        re.compile(r"(\bhlb\b|hydrophilic[- ]?lipophilic|stokes.?s?\s+law|griffin|sedimentation\s+(?:rate|velocity|volume)|creaming|flocculat|emulsifying\s+agent|w/o\s+emulsion|o/w\s+emulsion|\bspan\s*\d|\btween\s*\d|saponification\s+value)", re.I),
+    ),
+    (
+        "henderson_buffers",
+        "Henderson\u2013Hasselbalch & Buffers",
+        "Acid: pH = pKa + log([A\u207b]/[HA])   |   Base: pH = pKa + log([B]/[BH\u207a])   |   \u03b2 = 2.303\u00b7C\u00b7(Ka[H\u207a]) / (Ka+[H\u207a])\u00b2",
+        "When [Salt] = [Acid] (or [B] = [BH+]), log(1) = 0 \u2192 pH = pKa (50% ionized, max buffer capacity \u03b2max = 0.576\u00b7C). Van Slyke buffer capacity \u03b2 = \u0394B / \u0394pH.",
+        "Classic inversion trap: Weak ACID is unionized (lipid-soluble) in acidic pH (pH < pKa); weak BASE is unionized in alkaline pH (pH > pKa). Check whether pKa or pKb is given!",
+        re.compile(r"(henderson[- ]?hasselbalch|buffer\s+capacity|van\s+slyke|\bpka\b|\bpkb\b|buffer\s+equation|buffer\s+index|percent\s+ioniz|degree\s+of\s+ionization|unionized|ph\s+partition|pH\s*=\s*pKa)", re.I),
+    ),
+    (
+        "pediatric_doses",
+        "Pediatric Dose Rules (Young / Dilling / Clark / Fried / BSA)",
+        "Young: [Age(y)/(Age+12)]\u00d7AD | Dilling: [Age(y)/20]\u00d7AD | Clark: [Wt(lb)/150]\u00d7AD | Fried: [Age(mo)/150]\u00d7AD | BSA: [BSA(m\u00b2)/1.73]\u00d7AD",
+        "AD = Adult Dose; Young's rule = 1\u201312 yrs; Dilling's rule = 4\u201320 yrs; Fried's rule = infants (<1\u20132 yrs, age in MONTHS!); Clark's rule uses weight in POUNDS (1 kg \u2248 2.2 lb). Normal adult BSA = 1.73 m\u00b2.",
+        "Denominator & unit swaps! Young uses +12 (NOT 20), Clark uses 150 lb (NOT kg!), Fried uses MONTHS / 150 (NOT years!). Watch 1.73 m\u00b2 vs 1.75 m\u00b2.",
+        re.compile(r"(young.?s\s+rule|young.?s\s+formula|dilling.?s|clark.?s\s+rule|clark.?s\s+formula|fried.?s\s+rule|cowling.?s|bastedo|body\s+surface\s+area|\bbsa\b|pediatric\s+dose|child\s+dose|infant\s+dose|1\.73\s*m)", re.I),
+    ),
+    (
+        "alligation_proof",
+        "Alligation & Proof Spirit",
+        "Parts High = (Target \u2212 Low)   |   Parts Low = (High \u2212 Target)   |   Proof = (% v/v \u00d7 1.753) \u2212 100   (57.1% v/v = 100\u00b0 Proof)",
+        "Alligation alternate gives the ratio of stronger:weaker preparations to achieve a target strength (always High > Target > Low). Indian/British Proof Spirit = 57.1% v/v ethanol (49.28% w/w) = 100\u00b0 proof. Over-proof (OP) = above 57.1%; Under-proof (UP) = below 57.1%.",
+        "Check ratio order carefully (Stronger : Weaker, NOT swapped!). Convert % v/v to proof degrees using 1.753 (100/57.1). Note US proof differs (2 \u00d7 % v/v) \u2014 Indian exams use British 57.1% v/v!",
+        re.compile(r"(alligation|proof\s+spirit|over[- ]?proof|under[- ]?proof|57\.1\s*%|1\.753|allegation|90%\s+alcohol|dilut\w+.*alcohol|stronger.*weaker)", re.I),
+    ),
+]
+
+SCHEDULES_AND_ACTS = [
+    (
+        "schedule_c_c1",
+        "Schedule C & C1",
+        "Biological & Special Products",
+        "Schedule C: parenteral biological/immunological products (sera, vaccines, toxins, insulin, antibiotics for injection). Schedule C1: other special products (non-parenteral, e.g., liver extract, vitamins, hormones, digitalis).",
+        "Confusion trap: C = biological/special PARENTERALS (tested strictly for sterility); C1 = NON-parenteral special products. Do not confuse with Schedule O (disinfectants).",
+        re.compile(r"\bschedule\s*[- ]?c\s*1?\b", re.I),
+    ),
+    (
+        "schedule_g",
+        "Schedule G",
+        "Caution: Take Under Medical Supervision",
+        "Requires boxed red caution label: 'CAUTION: It is dangerous to take this preparation except under medical supervision.' Includes selected hypoglycemics, antihistamines, anticancer, and hormone preparations.",
+        "Compare G vs H carefully: G = 'under medical supervision' warning (no Rx-retention rule like H1/X); H = 'sold by retail on prescription of RMP only'.",
+        re.compile(r"\bschedule\s*[- ]?g\b", re.I),
+    ),
+    (
+        "schedule_h_h1",
+        "Schedule H & H1",
+        "Prescription-Only Drugs & Strict Antibiotic Register",
+        "Schedule H: sold by retail ONLY against prescription of a Registered Medical Practitioner (RMP) with 'NRx'/'Rx' red warning. Schedule H1 (2013 amendment): stricter list of 46 drugs (3rd/4th-gen antibiotics, anti-TB, habit-forming) requiring a SEPARATE register (patient, prescriber, drug, quantity) retained for 3 years.",
+        "TOP EXAM TRAP: H1 separate register = retained 3 YEARS; Schedule X duplicate Rx = retained 2 YEARS! Check label warning: 'Schedule H1 Prescription Drug \u2014 Caution' in red border.",
+        re.compile(r"\bschedule\s*[- ]?h\s*1?\b", re.I),
+    ),
+    (
+        "schedule_j",
+        "Schedule J",
+        "Incurable Diseases (No Claim Permitted)",
+        "Lists diseases and ailments (e.g., AIDS, cancer, diabetes, blindness, cataract, baldness, asthma — verify current Schedule J list) which a drug may NOT purport or claim to prevent, cure, or mitigate.",
+        "Don't confuse Schedule J (banned disease-cure claims under D&C Rules) with DMR Act 1954 (objectionable advertisements). Both restrict exaggerated claims.",
+        re.compile(r"\bschedule\s*[- ]?j\b", re.I),
+    ),
+    (
+        "schedule_m",
+        "Schedule M",
+        "GMP (Good Manufacturing Practices) Requirements",
+        "Specifies Good Manufacturing Practices (premises, plant, equipment, HVAC, water systems, quality control, documentation) for pharmaceutical manufacturing. Sub-schedules: M1 = Homeopathic, M2 = Cosmetics, M3 = Medical devices (legacy).",
+        "Easy swap: M = GMP for drugs; N = minimum equipment for running a PHARMACY (retail); Y = clinical trials. Watch Revised Schedule M updates for exam currency.",
+        re.compile(r"\bschedule\s*[- ]?m\s*[123]?\b", re.I),
+    ),
+    (
+        "schedule_n",
+        "Schedule N",
+        "Minimum Equipment for a Pharmacy",
+        "Lists minimum equipment, apparatus, reference books, and facilities required for the efficient running of a retail/compounding pharmacy.",
+        "Frequently swapped with Schedule M (manufacturing GMP) — memory hook: 'N = Neighbourhood Pharmacy equipment; M = Manufacturing GMP'.",
+        re.compile(r"\bschedule\s*[- ]?n\b", re.I),
+    ),
+    (
+        "schedule_o",
+        "Schedule O",
+        "Standards for Disinfectant Fluids",
+        "Prescribes standards and testing requirements (e.g., Rideal\u2013Walker coefficient, Chick\u2013Martin test) for black and white disinfectant fluids.",
+        "Link directly to RW coefficient! Do not confuse with Schedule F/F1 (blood banks/vaccines) or Schedule Q (cosmetic colours).",
+        re.compile(r"\bschedule\s*[- ]?o\b", re.I),
+    ),
+    (
+        "schedule_p",
+        "Schedule P",
+        "Life Period (Shelf-Life) & Storage Conditions",
+        "Specifies the life period (expiry duration in months/years) and required storage conditions (e.g., well-closed, light-resistant, cool 2\u20138\u00b0C) for listed drugs. Schedule P1 covers pack sizes.",
+        "Memory hook: 'P = Period (shelf-life) & P1 = Pack size'. Watch cold storage definitions (Cold = 2\u20138\u00b0C; Cool = 8\u201325\u00b0C; Room = 15\u201330\u00b0C).",
+        re.compile(r"\bschedule\s*[- ]?p\s*1?\b", re.I),
+    ),
+    (
+        "schedule_x",
+        "Schedule X",
+        "Psychotropic & Habit-Forming Drugs (Lock & Key)",
+        "Highest retail control in D&C Rules: red 'XRx' warning, stored under LOCK AND KEY separately, supplied ONLY against DUPLICATE prescription from RMP (retained by chemist for 2 YEARS), separate supply register.",
+        "Retention trap: Schedule X = 2 years (duplicate Rx); Schedule H1 = 3 years (separate register). Verify current gazette list before citing individual drug examples.",
+        re.compile(r"\bschedule\s*[- ]?x\b", re.I),
+    ),
+    (
+        "schedule_y",
+        "Schedule Y",
+        "Clinical Trials & New Drug Approval Requirements",
+        "Legacy D&C Rules schedule governing clinical trials (Phase I\u2013IV), animal toxicity, Ethics Committee, informed consent, and new-drug import/manufacture data (largely replaced/superseded operationally by New Drugs & Clinical Trials Rules 2019 — verify updates).",
+        "Older PYQs ask 'Schedule Y = Clinical Trials'; modern updates also test NDCT Rules 2019. Always check the question year context.",
+        re.compile(r"\bschedule\s*[- ]?y\b", re.I),
+    ),
+    (
+        "dc_forms",
+        "Forms 19\u201328",
+        "Key D&C Licence Application & Grant Forms",
+        "Form 19 = Application for retail/wholesale drug sale licence (non-C/C1/X). Form 20 = Retail licence (general); 20B = Wholesale licence (general). Form 21 = Retail (Sch C/C1); 21B = Wholesale (Sch C/C1). Form 24/25 = Mfg application/grant (non-C/C1); Form 28 = Mfg grant (Sch C/C1/X).",
+        "Classic letter trap: 'B' suffix = WHOLESALE (20B/21B); no 'B' = RETAIL (20/21). 20/21 = sale; 24/25/28 = manufacture. Restricted licence = 20A/21A.",
+        re.compile(r"\bform\s*(?:no\.?\s*)?(?:19|20[a-g]?|21[a-g]?|24[a-f]?|25[a-f]?|27|28[a-f]?)\b", re.I),
+    ),
+    (
+        "core_acts",
+        "Core Acts",
+        "Pharmacy Act 1948, D&C 1940, NDPS 1985, DMR 1954, MTP, DPCO",
+        "D&C Act 1940 (Rules 1945) — drug quality/import/mfg/sale; Pharmacy Act 1948 — PCI & pharmacy education/registration; DMR (Objectionable Ads) Act 1954 — magic remedies; NDPS Act 1985 — narcotic/psychotropic control; MTP Act 1971 (amended 2021); DPCO (price control under Essential Commodities Act 1955).",
+        "Year traps! D&C ACT = 1940 vs RULES = 1945; Pharmacy Act = 1948 (NOT 1940); DMT/M&TP Excise Act = 1955 vs DMR Magic Remedies = 1954; NDPS = 1985.",
+        re.compile(r"\b(pharmacy\s+act|drugs?\s+and\s+cosmetics\s+act|d\s*&\s*c\s+act|ndps\s+act|narcotic\s+drugs\s+and\s+psychotropic|magic\s+remedies|objectionable\s+advertisement|mtp\s+act|medical\s+termination\s+of\s+pregnancy|\bdpco\b|drug\s+price\s+control|essential\s+commodities)\b", re.I),
+    ),
+]
+
+
+def build_formula_schedule_sheet(hist):
+    N = len(hist)
+    formulas = []
+    for fid, title, eq, vars_txt, trap, rx in FORMULA_FAMILIES:
+        matches = [
+            r for r in hist
+            if rx.search((r.get("question") or "") + " " + (r.get("explanation") or "")[:240])
+        ]
+        formulas.append({
+            "id": fid,
+            "title": title,
+            "equation": eq,
+            "variables": vars_txt,
+            "unit_trap": trap,
+            "pyq_count": len(matches),
+            "drill_ids": _pick_mtf_drills(matches, 25),
+        })
+
+    schedules = []
+    for sid, code, title, key_rule, trap, rx in SCHEDULES_AND_ACTS:
+        matches = [
+            r for r in hist
+            if rx.search((r.get("question") or "") + " " + (r.get("explanation") or "")[:240])
+        ]
+        schedules.append({
+            "id": sid,
+            "code": code,
+            "title": title,
+            "key_rule": key_rule,
+            "exam_trap": trap,
+            "pyq_count": len(matches),
+            "drill_ids": _pick_mtf_drills(matches, 25),
+        })
+
+    return {
+        "denominator": N,
+        "excluded_practice_sets": 8801,
+        "formulas": formulas,
+        "schedules_and_acts": schedules,
+    }
 
 
 def build_match_the_following(hist):
@@ -693,9 +906,10 @@ def main():
         })
 
     match_the_following = build_match_the_following(hist)
+    formula_schedule_sheet = build_formula_schedule_sheet(hist)
 
     payload = {
-        "schema": "pyq-examiner-playbook-v2",
+        "schema": "pyq-examiner-playbook-v3",
         "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source_sha256": sha,
         "denominator": N,
@@ -710,6 +924,7 @@ def main():
         "elimination_methods": ELIMINATION_METHODS,
         "subject_cheat_cards": SUBJECT_CHEAT_CARDS,
         "match_the_following": match_the_following,
+        "formula_schedule_sheet": formula_schedule_sheet,
     }
 
     data_dir = os.path.join(ROOT, "data")
@@ -737,7 +952,11 @@ def main():
         "mtf_total": match_the_following["total_mtf"],
         "mtf_parsed": match_the_following["parsed_matrix_count"],
         "mtf_math": match_the_following["elimination_math"],
+        "formulas": len(formula_schedule_sheet["formulas"]),
+        "schedules_and_acts": len(formula_schedule_sheet["schedules_and_acts"]),
     })
+    print("formula_counts:", {f["id"]: f["pyq_count"] for f in formula_schedule_sheet["formulas"]})
+    print("schedule_counts:", {s["id"]: s["pyq_count"] for s in formula_schedule_sheet["schedules_and_acts"]})
 
 
 if __name__ == "__main__":
