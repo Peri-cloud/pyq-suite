@@ -931,7 +931,7 @@ function toCSV(rows, headers) {
 var LS = {
   progress: "pyq_progress_v2", fixes: "pyq_fixes_v2", history: "pyq_history_v2",
   prefs: "pyq_prefs_v2", notes: "pyq_notes_v2", userFlags: "pyq_userflags_v2", streaks: "pyq_streaks_v2",
-  auditTriage: "pyq_audit_triage_v1", telemetry: "pyq_telemetry_v1", written: "pyq_written_v1"
+  auditTriage: "pyq_audit_triage_v1", telemetry: "pyq_telemetry_v1", written: "pyq_written_v1", nitSim: "pyq_nit_sim_v1", lastBackupTs: "pyq_last_backup_ts_v1"
 };
 
 function isPlainObject(v) { return v !== null && typeof v === "object" && !Array.isArray(v); }
@@ -1098,12 +1098,23 @@ function breadcrumbNode(q) {
 }
 
 /* ---------------- backup export / import with schema validation (bug #2) ---------------- */
+function loadNitSimBackup() {
+  try {
+    var raw = localStorage.getItem(LS.nitSim);
+    if (!raw) return [];
+    var arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+function saveNitSimBackup(arr) {
+  try { if (Array.isArray(arr)) localStorage.setItem(LS.nitSim, JSON.stringify(arr.slice(0, 20))); } catch (e) {}
+}
 function buildBackupPayload() {
   return {
     schema: "pyq-backup-v2",
     exportedAt: new Date().toISOString(),
     progress: progress, fixes: fixes, history: quizHistory, notes: notes,
-    userFlags: userFlags, auditTriage: auditTriage, telemetry: telemetry, written: writtenState, prefs: prefs, streaks: streaks
+    userFlags: userFlags, auditTriage: auditTriage, telemetry: telemetry, written: writtenState, nit_sim: loadNitSimBackup(), prefs: prefs, streaks: streaks
   };
 }
 function validateBackupShape(obj) {
@@ -1119,6 +1130,7 @@ function validateBackupShape(obj) {
   if (obj.auditTriage !== undefined && !isPlainObject(obj.auditTriage)) errors.push('"auditTriage" must be an object.');
   if (obj.telemetry !== undefined && !isPlainObject(obj.telemetry)) errors.push('"telemetry" must be an object.');
   if (obj.written !== undefined && !isPlainObject(obj.written)) errors.push('"written" must be an object.');
+  if (obj.nit_sim !== undefined && !Array.isArray(obj.nit_sim)) errors.push('"nit_sim" must be an array.');
   if (obj.streaks !== undefined && !isPlainObject(obj.streaks)) errors.push('"streaks" must be an object.');
   return errors;
 }
@@ -1133,6 +1145,7 @@ function importBackup(obj) {
   auditTriage = sanitizeAuditTriage(obj.auditTriage || {});
   telemetry = sanitizeTelemetryState(obj.telemetry !== undefined ? obj.telemetry : null);
   writtenState = sanitizeWrittenLocalState(obj.written !== undefined ? obj.written : null);
+  if (Array.isArray(obj.nit_sim)) saveNitSimBackup(obj.nit_sim);
   prefs = Object.assign({ theme: null, fontScale: 1, autoAdvance: false }, sanitizePrefs(obj.prefs || {}));
   streaks = Object.assign({ streak: 0, bestStreak: 0 }, sanitizeStreaks(obj.streaks || {}));
   saveProgress(); saveFixes(); saveHistory(); saveNotes(); saveUserFlags(); saveAuditTriage(); saveTelemetry(); saveWritten(); savePrefs(); saveStreaks();
@@ -2245,6 +2258,8 @@ function renderProgressPage() {
     if (window.PYQ_TELEMETRY) {
       window.PYQ_TELEMETRY.renderProgressPanel(telRoot, {
         el: el, on: on, telemetry: telemetry,
+        allQuestions: PYQ_DATA, answeredCount: answeredIds.length,
+        exportBackup: exportBackupNow,
         launchCustomFilter: launchCustomDrill
       });
     } else {
@@ -2728,11 +2743,16 @@ on($("#a-export-csv"), "click", function () {
 on($("#backup-btn"), "click", function () { if ($("#backup-modal")) $("#backup-modal").hidden = false; });
 on($("#backup-close"), "click", function () { if ($("#backup-modal")) $("#backup-modal").hidden = true; });
 on($("#backup-modal"), "click", function (e) { if (e.target === $("#backup-modal")) $("#backup-modal").hidden = true; });
-on($("#backup-export"), "click", function () {
+function exportBackupNow() {
   var payload = buildBackupPayload();
   var ok = downloadBlob("pharmacist_pyq_backup_" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(payload, null, 2), "application/json");
-  if (ok) toast("Backup downloaded.");
-});
+  if (ok) {
+    try { localStorage.setItem(LS.lastBackupTs, String(Date.now())); } catch (e) {}
+    toast("Backup downloaded (pyq-backup-v2).");
+  }
+  return ok;
+}
+on($("#backup-export"), "click", function () { exportBackupNow(); });
 on($("#backup-import-file"), "change", function (e) {
   var file = e.target.files && e.target.files[0];
   var msgEl = $("#backup-import-msg");
