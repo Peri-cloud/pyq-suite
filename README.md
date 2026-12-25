@@ -4,7 +4,7 @@ A single-file, offline-first previous-year-question (PYQ) practice app for Pharm
 
 ## What's here
 
-- `index.html` - the entire app: question bank, UI, and logic in one self-contained file (~29 MB).
+- `index.html` - the entire app: question bank, UI, and logic in one self-contained file (~38.6 MB).
 - `images/` - local copies of explanation images that are otherwise hosted externally. The app
   works without this folder (it falls back to loading images over the internet), but having it
   locally means explanation images show up with no network dependency.
