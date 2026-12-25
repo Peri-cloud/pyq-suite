@@ -413,7 +413,276 @@ body.ux-comfort-ready #theme-toggle {
 .ux-toast.success { border-left-color: var(--ok); }
 .ux-toast.warn { border-left-color: var(--warn); background: var(--warn-bg); color: var(--warn); }
 
-/* ---------- 9. Strict Reduced Motion Compliance ---------- */
+/* ---------- 9. UX-2: Native Android Bottom Dock (< 768px) ---------- */
+.ux-jump-pill {
+  background: var(--bg-elev-2);
+  border: 1px solid var(--border);
+  padding: 0 9px;
+  gap: 3px;
+  font-size: 0.74rem;
+}
+
+.ux-bottom-dock {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  background: var(--bg-elev);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+  padding: 4px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  justify-content: space-around;
+  align-items: center;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ux-dock-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 56px;
+  min-height: 48px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: color 140ms ease, background-color 140ms ease, transform 120ms ease;
+}
+
+.ux-dock-btn:active { transform: scale(0.94); }
+.ux-dock-btn.active {
+  color: var(--primary);
+  background: var(--primary-soft);
+  font-weight: 700;
+}
+.ux-dock-ic { font-size: 1.05rem; line-height: 1.1; }
+.ux-dock-lbl { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.01em; }
+
+@media (max-width: 767px) {
+  .ux-bottom-dock { display: flex; }
+  body.ux-has-dock .topbar .nav { display: none; }
+  body.ux-has-dock {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+  .ux-toast-wrap {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* More Slide-Up Bottom Sheet */
+.ux-more-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9100;
+  background: rgba(15, 23, 42, 0.42);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ux-more-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ux-more-sheet {
+  width: 100%;
+  max-width: 520px;
+  background: var(--bg-elev);
+  color: var(--text);
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  padding: 14px 14px calc(18px + env(safe-area-inset-bottom, 0px));
+  transform: translateY(24px);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ux-more-backdrop.open .ux-more-sheet {
+  transform: translateY(0);
+}
+
+.ux-more-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.ux-more-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ux-more-item {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  min-height: 48px;
+  padding: 10px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 140ms ease;
+}
+
+.ux-more-item:active { transform: scale(0.97); }
+.ux-more-item:hover { background: var(--primary-soft); color: var(--primary); }
+
+/* ---------- 10. UX-2: Distraction-Free Focus Mode ---------- */
+.ux-focus-exit {
+  display: none;
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  right: 12px;
+  z-index: 9400;
+  border: 1px solid var(--primary);
+  background: var(--bg-elev);
+  color: var(--primary);
+  border-radius: 999px;
+  box-shadow: var(--shadow-md);
+  min-height: 36px;
+  padding: 6px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+html[data-focus="on"] .ux-focus-exit { display: inline-flex; align-items: center; }
+html[data-focus="on"] .topbar,
+html[data-focus="on"] .ux-bottom-dock,
+html[data-focus="on"] .filters,
+html[data-focus="on"] .filter-bar,
+html[data-focus="on"] .stats-bar,
+html[data-focus="on"] .page > h1 {
+  display: none !important;
+}
+html[data-focus="on"] body {
+  padding-bottom: 24px !important;
+}
+
+/* ---------- 11. UX-2: Quick Command Palette (Ctrl+K) ---------- */
+.ux-palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9600;
+  background: rgba(15, 23, 42, 0.48);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 64px 12px 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.ux-palette-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ux-palette-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 76vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elev);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transform: translateY(-8px) scale(0.985);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ux-palette-backdrop.open .ux-palette-modal {
+  transform: translateY(0) scale(1);
+}
+
+.ux-pal-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ux-pal-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.ux-pal-list {
+  overflow-y: auto;
+  padding: 6px;
+  max-height: calc(76vh - 58px);
+}
+
+.ux-pal-group {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 8px 10px 3px;
+}
+
+.ux-pal-item {
+  width: 100%;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  min-height: 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+.ux-pal-item.active,
+.ux-pal-item:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.ux-pal-lbl { font-size: 0.87rem; font-weight: 700; }
+.ux-pal-sub { font-size: 0.74rem; color: var(--text-muted); }
+.ux-pal-empty { padding: 18px; text-align: center; color: var(--text-muted); font-size: 0.85rem; }
+
+/* ---------- 12. Strict Reduced Motion Compliance ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -425,6 +694,10 @@ body.ux-comfort-ready #theme-toggle {
   }
   .opt-btn:active,
   .ux-pill:active,
+  .ux-dock-btn:active,
+  .ux-more-item:active,
+  .ux-more-sheet,
+  .ux-palette-modal,
   .eliminated,
   .rc-eliminated .opt-btn {
     transform: none !important;

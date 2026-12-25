@@ -1246,6 +1246,7 @@ function showPage(name) {
     if (active) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
   currentPage = name;
+  if (window.PYQ_UX && typeof window.PYQ_UX.syncActivePage === "function") window.PYQ_UX.syncActivePage(name);
   if (name === "progress") renderProgressPage();
   if (name === "audit") renderAuditPage();
   if (name === "examiner") renderExaminerPage();
@@ -2828,7 +2829,17 @@ function init() {
       toast("\u26A0\uFE0F This browser is blocking local storage (private/incognito mode or storage disabled). The app will still work, but nothing will be saved after you close this tab.", 6000);
     }
     clearStartupBanner();
-    if (window.PYQ_UX && typeof window.PYQ_UX.scheduleIdlePrewarm === "function") { window.PYQ_UX.scheduleIdlePrewarm(); }
+    if (window.PYQ_UX) {
+      if (typeof window.PYQ_UX.mountUxSuite === "function") {
+        window.PYQ_UX.mountUxSuite({
+          showPage: showPage,
+          exportBackup: exportBackupNow,
+          launchCustomDrill: launchCustomDrill,
+          getActivePage: function () { return currentPage; }
+        });
+      }
+      if (typeof window.PYQ_UX.scheduleIdlePrewarm === "function") window.PYQ_UX.scheduleIdlePrewarm();
+    }
   } catch (e) {
     showFatalStartupError((e && e.message) ? e.message : String(e));
   }
