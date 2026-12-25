@@ -3,26 +3,39 @@
  * 100% offline-first, zero external fonts/CDNs, GPU-composited animations only.
  * ========================================================================== */
 
-/* ---------- 1. Refined Surface & Color Tokens (Light / Dark / Sepia) ---------- */
+/* ---------- 1. Refined Surface & 4-Zone Semantic Tokens (Light / Dark / Sepia) ---------- */
 :root,
 html[data-theme="light"],
 html[data-theme="light"] body {
-  --bg: #f4f6fa;
+  --bg: #e9eef6;
   --bg-elev: #ffffff;
   --bg-elev-2: #edf0f7;
   --text: #141923;
   --text-muted: #525d70;
   --border: rgba(20, 25, 35, 0.11);
+  --card-border: rgba(15, 23, 42, 0.16);
+  --q-bg: #eef4ff;
+  --q-border: #1f4ed8;
+  --q-ink: #0f172a;
+  --opt-bg: #ffffff;
+  --opt-border: rgba(15, 23, 42, 0.18);
+  --opt-badge-bg: #e2e8f0;
+  --opt-badge-ink: #1e293b;
+  --expl-bg: #ecfdf5;
+  --expl-border: #0f766e;
+  --expl-ink: #134e4a;
   --primary: #1f4ed8;
   --primary-ink: #ffffff;
   --primary-soft: #e7eeff;
   --accent: #0f766e;
   --accent-ink: #ffffff;
   --accent-soft: #e3f5f3;
-  --ok: #157a3e;
-  --ok-bg: #e3f7ea;
-  --bad: #b3261e;
-  --bad-bg: #fdeceb;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-ink: #14532d;
+  --bad: #b91c1c;
+  --bad-bg: #fee2e2;
+  --bad-ink: #7f1d1d;
   --warn: #8a5a00;
   --warn-bg: #fff4d8;
   --chip-bg: #eceff6;
@@ -41,22 +54,35 @@ html[data-theme="light"] body {
 html[data-theme="dark"],
 html[data-theme="dark"] body,
 body.theme-dark {
-  --bg: #0f131a;
-  --bg-elev: #171d27;
+  --bg: #0a0e14;
+  --bg-elev: #151c27;
   --bg-elev-2: #202735;
   --text: #ecf0f6;
   --text-muted: #9da8bc;
   --border: rgba(236, 240, 246, 0.12);
+  --card-border: rgba(148, 163, 184, 0.22);
+  --q-bg: #1c283d;
+  --q-border: #60a5fa;
+  --q-ink: #f8fafc;
+  --opt-bg: #101620;
+  --opt-border: rgba(148, 163, 184, 0.24);
+  --opt-badge-bg: #263245;
+  --opt-badge-ink: #e2e8f0;
+  --expl-bg: #0f2629;
+  --expl-border: #2dd4bf;
+  --expl-ink: #d1fae5;
   --primary: #7ca0ff;
   --primary-ink: #0b1120;
   --primary-soft: rgba(124, 160, 255, 0.16);
   --accent: #38bdf8;
   --accent-ink: #082032;
   --accent-soft: rgba(56, 189, 248, 0.14);
-  --ok: #5fd68a;
-  --ok-bg: #153526;
-  --bad: #ff8a80;
-  --bad-bg: #3b1c1f;
+  --ok: #22c55e;
+  --ok-bg: #123322;
+  --ok-ink: #bbf7d0;
+  --bad: #f87171;
+  --bad-bg: #3b171b;
+  --bad-ink: #fecaca;
   --warn: #ffd166;
   --warn-bg: #3b2f0e;
   --chip-bg: #222a38;
@@ -70,22 +96,35 @@ body.theme-dark {
 /* Warm Sepia paper theme for zero eye-strain late-night study */
 html[data-theme="sepia"],
 html[data-theme="sepia"] body {
-  --bg: #f6f1e7;
-  --bg-elev: #fcf9f2;
+  --bg: #ebe2d0;
+  --bg-elev: #fdfaf3;
   --bg-elev-2: #ede4d3;
   --text: #2c241b;
   --text-muted: #6b5b49;
   --border: rgba(44, 36, 27, 0.13);
+  --card-border: rgba(68, 52, 34, 0.20);
+  --q-bg: #f3ead8;
+  --q-border: #0f766e;
+  --q-ink: #231b12;
+  --opt-bg: #fffdf8;
+  --opt-border: rgba(68, 52, 34, 0.22);
+  --opt-badge-bg: #e7dcc7;
+  --opt-badge-ink: #2c241b;
+  --expl-bg: #e7f3ef;
+  --expl-border: #0f766e;
+  --expl-ink: #134640;
   --primary: #0f766e;
   --primary-ink: #ffffff;
   --primary-soft: rgba(15, 118, 110, 0.12);
   --accent: #0f766e;
   --accent-ink: #ffffff;
   --accent-soft: rgba(15, 118, 110, 0.11);
-  --ok: #1b6b3a;
-  --ok-bg: #e2efe5;
-  --bad: #9f2a20;
-  --bad-bg: #f7e4e0;
+  --ok: #166534;
+  --ok-bg: #dcf0e1;
+  --ok-ink: #144726;
+  --bad: #991b1b;
+  --bad-bg: #f8ded9;
+  --bad-ink: #6e1515;
   --warn: #7c4d00;
   --warn-bg: #f6e7c4;
   --chip-bg: #ece3d1;
@@ -147,15 +186,146 @@ html[data-font="lg"] { --reading-size: 17.5px; }
   contain-intrinsic-size: auto 260px;
 }
 
-/* Layered elevation & crisp hairline borders */
-.qcard,
+/* Layered elevation & stronger card separation */
+.qcard {
+  border: 1.5px solid var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+}
+
 .ex-card,
 .ws-card,
 .stat-card,
 .an-kpi {
-  border-color: var(--border);
+  border-color: var(--card-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
+}
+
+/* ---------- 4b. 4-Zone Visual Hierarchy: Question / Options / Answer / Solution ---------- */
+/* Zone 1: Question Stem */
+.qtext {
+  background: var(--q-bg);
+  color: var(--q-ink);
+  border-left: 4px solid var(--q-border);
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: calc(var(--reading-size) + 1.5px);
+  margin: 10px 0 14px;
+}
+
+/* Zone 2: Answer Options */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.opt-btn {
+  background: var(--opt-bg);
+  border: 1.5px solid var(--opt-border);
+  color: var(--text);
+  font-weight: 450;
+  border-radius: 10px;
+}
+
+.opt-letter {
+  background: var(--opt-badge-bg);
+  color: var(--opt-badge-ink);
+  font-weight: 700;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.opt-btn:disabled:not(.correct):not(.incorrect) {
+  opacity: 0.62;
+}
+
+/* Zone 3: Correct / Wrong / Answer Key */
+.opt-btn.correct {
+  background: var(--ok-bg);
+  border: 2px solid var(--ok);
+  border-left: 5px solid var(--ok);
+  color: var(--ok-ink);
+  font-weight: 600;
+  opacity: 1;
+}
+
+.opt-letter.ico-correct {
+  background: var(--ok);
+  color: #ffffff;
+}
+
+.opt-tag.tag-correct {
+  background: var(--ok);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.opt-btn.incorrect {
+  background: var(--bad-bg);
+  border: 2px solid var(--bad);
+  border-left: 5px solid var(--bad);
+  color: var(--bad-ink);
+  font-weight: 600;
+  opacity: 1;
+}
+
+.opt-letter.ico-wrong {
+  background: var(--bad);
+  color: #ffffff;
+}
+
+.opt-tag.tag-wrong {
+  background: var(--bad);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.answerkey-row {
+  background: var(--ok-bg);
+  border: 1.5px solid var(--ok);
+  color: var(--ok-ink);
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 9px;
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.answerkey-row b {
+  color: inherit;
+}
+
+/* Zone 4: Solution & Explanation */
+.explanation {
+  background: var(--expl-bg);
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--expl-border);
+  color: var(--expl-ink);
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+.solution-label,
+.explanation-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--expl-border);
+  margin-bottom: 6px;
 }
 
 .topbar {

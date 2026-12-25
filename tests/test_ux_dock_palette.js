@@ -159,11 +159,11 @@ check(css.includes('data-focus="on"'), 'CSS defines html[data-focus="on"] rules'
 check(css.includes('.ux-palette-modal'), 'CSS defines .ux-palette-modal');
 check(css.includes('.ux-more-sheet'), 'CSS defines .ux-more-sheet');
 
-// 7. index.html wiring & sw.js v11
+// 7. index.html wiring & sw.js v11+
 check(html.includes('PYQ_UX.mountUxSuite'), 'index.html calls PYQ_UX.mountUxSuite');
 check(html.includes('PYQ_UX.syncActivePage'), 'showPage() calls PYQ_UX.syncActivePage');
 const sw = fs.readFileSync('sw.js', 'utf8');
-check(sw.includes('pyqsuite-lab-v11'), 'sw.js cache bumped to pyqsuite-lab-v11');
+check(/pyqsuite-lab-v(1[1-9]|[2-9]\d)/.test(sw), 'sw.js cache bumped to pyqsuite-lab-v11 or newer');
 
 console.log('ux-2 summary:', { dockButtons: dockBtns.length, moreCount: cfg.more.length, paletteChildren: byId['ux-palette-list'].children.length });
 console.log('ux dock & palette checks done, failures:', fails);
