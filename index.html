@@ -262,11 +262,35 @@ p.subtle{color:var(--text-muted); margin:0 0 14px; font-size:.92rem;}
 }
 
 /* ---------- audit page ---------- */
+.audit-summary{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px;}
+.audit-stat{background:var(--bg-elev); border:1px solid var(--border); border-radius:var(--radius-sm); padding:6px 10px; font-size:.78rem; color:var(--text-muted); cursor:pointer;}
+.audit-stat strong{color:var(--text); font-weight:800;}
+.audit-stat.sev-high{border-color:var(--bad);}
+.audit-stat.sev-high strong{color:var(--bad);}
+.audit-stat.sev-med{border-color:var(--warn);}
+.audit-stat.sev-med strong{color:var(--warn);}
+.audit-notice{background:var(--bg-elev-2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:8px 12px; font-size:.82rem; color:var(--text-muted); margin-bottom:10px;}
 .audit-card{background:var(--bg-elev); border:1px solid var(--border); border-radius:var(--radius); padding:14px; margin-bottom:12px;}
 .audit-opts{font-size:.86rem; color:var(--text-muted); margin:6px 0;}
+.audit-evidence{font-size:.79rem; background:var(--bg-elev-2); border-left:3px solid var(--border); padding:6px 9px; margin:6px 0; border-radius:4px;}
+.audit-evidence.sev-high{border-left-color:var(--bad);}
+.audit-evidence.sev-medium{border-left-color:var(--warn);}
+.audit-evidence-row{margin:2px 0; word-break:break-word;}
+.audit-userflag{font-size:.82rem; background:var(--warn-bg); color:var(--warn); border:1px solid var(--warn); border-radius:var(--radius-sm); padding:6px 10px; margin:6px 0;}
+.audit-triage-pill{display:inline-block; font-size:.7rem; font-weight:700; padding:2px 7px; border-radius:99px; background:var(--chip-bg); color:var(--text-muted); text-transform:uppercase; letter-spacing:.03em;}
+.audit-triage-pill.st-resolved,.audit-triage-pill.st-accepted{background:var(--ok-bg); color:var(--ok);}
+.audit-triage-pill.st-needs_evidence{background:var(--warn-bg); color:var(--warn);}
+.audit-triage-pill.st-false_positive{background:var(--accent-soft); color:var(--accent);}
+.audit-sev-pill{display:inline-block; font-size:.7rem; font-weight:700; padding:2px 7px; border-radius:99px; text-transform:uppercase;}
+.audit-sev-pill.sev-high{background:var(--bad-bg); color:var(--bad);}
+.audit-sev-pill.sev-medium{background:var(--warn-bg); color:var(--warn);}
+.audit-sev-pill.sev-low{background:var(--chip-bg); color:var(--text-muted);}
+.audit-prov-pill{display:inline-block; font-size:.68rem; font-weight:700; padding:2px 7px; border-radius:99px; background:var(--chip-bg); color:var(--text-muted);}
+.audit-prov-pill.prov-practice{background:var(--accent-soft); color:var(--accent);}
 .audit-form{display:grid; gap:8px; margin-top:10px; background:var(--bg-elev-2); border-radius:var(--radius-sm); padding:10px;}
 .audit-form label{font-size:.76rem; font-weight:600; color:var(--text-muted);}
-.audit-form select, .audit-form textarea{width:100%; padding:7px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg); color:var(--text); font-family:inherit;}
+.audit-form select, .audit-form textarea, .audit-form input[type="text"]{width:100%; padding:7px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg); color:var(--text); font-family:inherit;}
+.audit-triage-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px;}
 .key-review-flag{color:var(--bad); font-weight:700; font-size:.78rem;}
 
 /* ---------- guide/faq ---------- */
@@ -478,16 +502,38 @@ footer.app-footer{text-align:center; color:var(--text-muted); font-size:.78rem; 
 
 <!-- ============ AUDIT PAGE ============ -->
 <section id="page-audit" class="page" aria-labelledby="audit-h1" hidden>
-  <h1 id="audit-h1">Audit &mdash; Flagged Questions</h1>
-  <p class="subtle">These questions were flagged by an automated data audit (mismatched keys, missing explanations, placeholder test names, etc). You can save a private local correction &mdash; it is never applied to the shipped data, only to what you personally see, and it travels with your backup export.</p>
+  <h1 id="audit-h1">Audit &mdash; Non-Destructive Ledger &amp; Flagged Questions</h1>
+  <p class="subtle">Automated quality ledger, source flags, and your own reported flags (<code>pyq_userflags_v2</code>). The shipped question bank (<code>#pyq-data-json</code>) is never modified &mdash; reviewer triage statuses and private local fixes are saved only in this browser and travel with your backup export (<code>pyq-backup-v2</code>).</p>
+  <div id="a-ledger-notice" class="audit-notice" hidden></div>
+  <div id="a-summary" class="audit-summary"></div>
   <div class="filters">
     <div>
-      <label for="a-flag">Issue type</label>
-      <select id="a-flag" aria-label="Filter by issue type"></select>
+      <label for="a-flag">Issue type / cohort</label>
+      <select id="a-flag" aria-label="Filter by issue type or cohort"></select>
+    </div>
+    <div>
+      <label for="a-severity">Severity</label>
+      <select id="a-severity" aria-label="Filter by severity">
+        <option value="all">All severities</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </div>
+    <div>
+      <label for="a-status">Triage status</label>
+      <select id="a-status" aria-label="Filter by triage status">
+        <option value="all">All statuses</option>
+        <option value="open">Open</option>
+        <option value="needs_evidence">Needs evidence</option>
+        <option value="resolved">Resolved</option>
+        <option value="accepted">Accepted</option>
+        <option value="false_positive">False positive</option>
+      </select>
     </div>
     <div>
       <label for="a-search">Search</label>
-      <input type="search" id="a-search" placeholder="Search flagged questions&hellip;">
+      <input type="search" id="a-search" placeholder="Search question, evidence, note, or #id&hellip;">
     </div>
   </div>
   <div class="result-row">
@@ -719,7 +765,8 @@ function toCSV(rows, headers) {
 /* ---------------- persisted state (bug #2 schema validation, bug #3 bestStreak) ---------------- */
 var LS = {
   progress: "pyq_progress_v2", fixes: "pyq_fixes_v2", history: "pyq_history_v2",
-  prefs: "pyq_prefs_v2", notes: "pyq_notes_v2", userFlags: "pyq_userflags_v2", streaks: "pyq_streaks_v2"
+  prefs: "pyq_prefs_v2", notes: "pyq_notes_v2", userFlags: "pyq_userflags_v2", streaks: "pyq_streaks_v2",
+  auditTriage: "pyq_audit_triage_v1"
 };
 
 function isPlainObject(v) { return v !== null && typeof v === "object" && !Array.isArray(v); }
@@ -729,6 +776,7 @@ var fixes = sanitizeFixes(Store.get(LS.fixes, {}));
 var quizHistory = sanitizeHistory(Store.get(LS.history, []));
 var notes = sanitizeNotes(Store.get(LS.notes, {}));
 var userFlags = sanitizeUserFlags(Store.get(LS.userFlags, {}));
+var auditTriage = sanitizeAuditTriage(Store.get(LS.auditTriage, {}));
 var prefs = Object.assign({ theme: null, fontScale: 1, autoAdvance: false }, sanitizePrefs(Store.get(LS.prefs, {})));
 var streaks = Object.assign({ streak: 0, bestStreak: 0 }, sanitizeStreaks(Store.get(LS.streaks, {})));
 
@@ -813,7 +861,26 @@ function saveProgress() { Store.set(LS.progress, progress); }
 function saveFixes() { Store.set(LS.fixes, fixes); }
 function saveHistory() { Store.set(LS.history, quizHistory); }
 function saveNotes() { Store.set(LS.notes, notes); }
+var AUDIT_STATUSES = ["open", "resolved", "accepted", "false_positive", "needs_evidence"];
+function sanitizeAuditTriage(obj) {
+  if (!isPlainObject(obj)) return {};
+  var out = {};
+  for (var k in obj) {
+    if (!obj.hasOwnProperty(k)) continue;
+    var t = obj[k];
+    if (!isPlainObject(t)) continue;
+    var st = AUDIT_STATUSES.indexOf(t.status) !== -1 ? t.status : "open";
+    out[k] = {
+      status: st,
+      reviewer: typeof t.reviewer === "string" ? t.reviewer : "",
+      review_date: typeof t.review_date === "string" ? t.review_date : "",
+      resolution_note: typeof t.resolution_note === "string" ? t.resolution_note : ""
+    };
+  }
+  return out;
+}
 function saveUserFlags() { Store.set(LS.userFlags, userFlags); }
+function saveAuditTriage() { Store.set(LS.auditTriage, auditTriage); }
 function savePrefs() { Store.set(LS.prefs, prefs); }
 function saveStreaks() { Store.set(LS.streaks, streaks); }
 
@@ -853,7 +920,7 @@ function buildBackupPayload() {
     schema: "pyq-backup-v2",
     exportedAt: new Date().toISOString(),
     progress: progress, fixes: fixes, history: quizHistory, notes: notes,
-    userFlags: userFlags, prefs: prefs, streaks: streaks
+    userFlags: userFlags, auditTriage: auditTriage, prefs: prefs, streaks: streaks
   };
 }
 function validateBackupShape(obj) {
@@ -866,6 +933,7 @@ function validateBackupShape(obj) {
   if (obj.notes !== undefined && !isPlainObject(obj.notes)) errors.push('"notes" must be an object.');
   if (obj.prefs !== undefined && !isPlainObject(obj.prefs)) errors.push('"prefs" must be an object.');
   if (obj.userFlags !== undefined && !isPlainObject(obj.userFlags)) errors.push('"userFlags" must be an object.');
+  if (obj.auditTriage !== undefined && !isPlainObject(obj.auditTriage)) errors.push('"auditTriage" must be an object.');
   if (obj.streaks !== undefined && !isPlainObject(obj.streaks)) errors.push('"streaks" must be an object.');
   return errors;
 }
@@ -877,9 +945,10 @@ function importBackup(obj) {
   quizHistory = sanitizeHistory(obj.history || []);
   notes = sanitizeNotes(obj.notes || {});
   userFlags = sanitizeUserFlags(obj.userFlags || {});
+  auditTriage = sanitizeAuditTriage(obj.auditTriage || {});
   prefs = Object.assign({ theme: null, fontScale: 1, autoAdvance: false }, sanitizePrefs(obj.prefs || {}));
   streaks = Object.assign({ streak: 0, bestStreak: 0 }, sanitizeStreaks(obj.streaks || {}));
-  saveProgress(); saveFixes(); saveHistory(); saveNotes(); saveUserFlags(); savePrefs(); saveStreaks();
+  saveProgress(); saveFixes(); saveHistory(); saveNotes(); saveUserFlags(); saveAuditTriage(); savePrefs(); saveStreaks();
   return { ok: true, errors: [] };
 }
 
@@ -1777,29 +1846,249 @@ function renderProgressPage() {
 }
 
 /* ============================= AUDIT PAGE ============================= */
-var auditState = { page: 0, pageSize: 60 };
+var auditState = {
+  page: 0, pageSize: 60,
+  ledgerLoadState: "idle", // idle | loading | loaded | unavailable
+  provLoadState: "idle",
+  ledgerById: null,
+  cohortSets: null,
+  provByPair: null
+};
+var SEV_RANK = { high: 3, medium: 2, low: 1 };
+
+function indexAuditLedger(ledger) {
+  var byId = Object.create(null);
+  var entries = (ledger && Array.isArray(ledger.entries)) ? ledger.entries : [];
+  for (var i = 0; i < entries.length; i++) {
+    var en = entries[i];
+    if (!byId[en.question_id]) byId[en.question_id] = [];
+    byId[en.question_id].push(en);
+  }
+  auditState.ledgerById = byId;
+  var cohorts = (ledger && ledger.cohorts) || {};
+  var sets = {
+    conflicting: {}, brokenImgs: {}, unflaggedEmpty: {}, gaps: {}, tnmrb: {}
+  };
+  (cohorts.conflicting_duplicate_clusters || []).forEach(function (c) {
+    (c.records || []).forEach(function (r) { sets.conflicting[r.id] = true; });
+  });
+  (cohorts.broken_image_urls || []).forEach(function (x) { sets.brokenImgs[x.question_id] = true; });
+  (cohorts.unflagged_empty_explanations || []).forEach(function (id) { sets.unflaggedEmpty[id] = true; });
+  (cohorts.known_data_gaps || []).forEach(function (x) { sets.gaps[x.id] = true; });
+  (cohorts.tnmrb_flagged_review || []).forEach(function (x) { sets.tnmrb[x.id] = true; });
+  auditState.cohortSets = sets;
+}
+
+function indexProvenance(prov) {
+  var byPair = Object.create(null);
+  var tests = (prov && Array.isArray(prov.tests)) ? prov.tests : [];
+  for (var i = 0; i < tests.length; i++) {
+    var t = tests[i];
+    byPair[t.exam_folder + "|" + t.test] = t;
+  }
+  auditState.provByPair = byPair;
+}
+
+function loadOptionalScript(src, onDone) {
+  try {
+    var sc = document.createElement("script");
+    sc.src = src;
+    sc.async = true;
+    sc.onload = function () { onDone(true); };
+    sc.onerror = function () { onDone(false); };
+    document.head.appendChild(sc);
+  } catch (e) { onDone(false); }
+}
+
+function ensureAuditSidecars() {
+  var noticeEl = $("#a-ledger-notice");
+  if (auditState.ledgerLoadState === "idle") {
+    if (window.PYQ_AUDIT_LEDGER && Array.isArray(window.PYQ_AUDIT_LEDGER.entries)) {
+      auditState.ledgerLoadState = "loaded";
+      indexAuditLedger(window.PYQ_AUDIT_LEDGER);
+    } else {
+      auditState.ledgerLoadState = "loading";
+      if (noticeEl) { noticeEl.hidden = false; noticeEl.textContent = "Loading audit ledger sidecar (data/audit_ledger.js)\u2026"; }
+      loadOptionalScript("data/audit_ledger.js", function (ok) {
+        if (ok && window.PYQ_AUDIT_LEDGER && Array.isArray(window.PYQ_AUDIT_LEDGER.entries)) {
+          auditState.ledgerLoadState = "loaded";
+          indexAuditLedger(window.PYQ_AUDIT_LEDGER);
+        } else {
+          auditState.ledgerLoadState = "unavailable";
+        }
+        if (currentPage === "audit") {
+          populateAuditFlagSelect(true);
+          renderAuditSummary();
+          renderAuditList();
+        }
+      });
+    }
+  }
+  if (auditState.provLoadState === "idle") {
+    if (window.PYQ_PROVENANCE && Array.isArray(window.PYQ_PROVENANCE.tests)) {
+      auditState.provLoadState = "loaded";
+      indexProvenance(window.PYQ_PROVENANCE);
+    } else {
+      auditState.provLoadState = "loading";
+      loadOptionalScript("data/provenance.js", function (ok) {
+        if (ok && window.PYQ_PROVENANCE && Array.isArray(window.PYQ_PROVENANCE.tests)) {
+          auditState.provLoadState = "loaded";
+          indexProvenance(window.PYQ_PROVENANCE);
+          if (currentPage === "audit") renderAuditList();
+        } else {
+          auditState.provLoadState = "unavailable";
+        }
+      });
+    }
+  }
+}
+
+function getEffectiveTriage(id) {
+  var t = auditTriage[id];
+  if (t) return t;
+  return { status: "open", reviewer: "", review_date: "", resolution_note: "" };
+}
+
+function getMaxSeverityForId(id) {
+  var maxS = 0;
+  var base = PYQ_BY_ID[id];
+  if (base && base.flags) {
+    for (var i = 0; i < base.flags.length; i++) {
+      var f = base.flags[i];
+      if (f === "KEY_MISMATCH" || f === "ANSWER_KEY_NOT_IN_OPTIONS" || f === "MISSING_DATA") maxS = Math.max(maxS, 3);
+      else if (f === "WRONG_EXPLANATION") maxS = Math.max(maxS, 2);
+      else maxS = Math.max(maxS, 1);
+    }
+  }
+  if (userFlags[id]) maxS = Math.max(maxS, 3);
+  var list = auditState.ledgerById && auditState.ledgerById[id];
+  if (list) {
+    for (var j = 0; j < list.length; j++) {
+      maxS = Math.max(maxS, SEV_RANK[list[j].severity] || 1);
+    }
+  }
+  return maxS === 3 ? "high" : (maxS === 2 ? "medium" : "low");
+}
+
 function flaggedIdsList() {
+  var seen = Object.create(null);
   var out = [];
-  for (var i = 0; i < PYQ_DATA.length; i++) if (PYQ_DATA[i].flags && PYQ_DATA[i].flags.length) out.push(PYQ_DATA[i].id);
+  var i, id;
+  for (i = 0; i < PYQ_DATA.length; i++) {
+    var q = PYQ_DATA[i];
+    if (q.flags && q.flags.length) { seen[q.id] = true; out.push(q.id); }
+  }
+  for (id in userFlags) {
+    if (!userFlags.hasOwnProperty(id)) continue;
+    var uid = Number(id);
+    if (!seen[uid] && PYQ_BY_ID[uid]) { seen[uid] = true; out.push(uid); }
+  }
+  if (auditState.ledgerById) {
+    for (id in auditState.ledgerById) {
+      if (!Object.prototype.hasOwnProperty.call(auditState.ledgerById, id)) continue;
+      var lid = Number(id);
+      if (!seen[lid] && PYQ_BY_ID[lid]) { seen[lid] = true; out.push(lid); }
+    }
+  }
   return out;
 }
-function populateAuditFlagSelect() {
+
+function populateAuditFlagSelect(force) {
   var sel = $("#a-flag");
-  if (!sel || sel.options.length) return;
+  if (!sel) return;
+  if (!force && sel.options.length) return;
+  var prevVal = sel.value || "all";
+  sel.innerHTML = "";
+  sel.appendChild(el("option", { value: "all" }, ["All flagged items (ledger + source + user)"]));
+  sel.appendChild(el("option", { value: "USER_FLAGGED" }, ["User-reported flags (pyq_userflags_v2)"]));
+
+  if (auditState.ledgerLoadState === "loaded" && window.PYQ_AUDIT_LEDGER) {
+    var L = window.PYQ_AUDIT_LEDGER;
+    var s = L.summary || {};
+    var gCoh = el("optgroup", { label: "Priority Cohorts" });
+    gCoh.appendChild(el("option", { value: "COHORT:CONFLICTING_DUPLICATES" }, ["Conflicting exact duplicates (" + (s.conflicting_duplicate_clusters || 0) + " clusters)"]));
+    gCoh.appendChild(el("option", { value: "COHORT:BROKEN_IMAGES" }, ["Broken non-HTTP(S) image URLs (" + (s.broken_image_urls || 0) + " URLs)"]));
+    gCoh.appendChild(el("option", { value: "COHORT:UNFLAGGED_EMPTY" }, ["Unflagged empty explanations (" + (s.unflagged_empty_explanations || 0) + ")"]));
+    gCoh.appendChild(el("option", { value: "COHORT:DATA_GAPS" }, ["Known data gaps: no text & no image (" + (s.known_data_gaps || 0) + ")"]));
+    gCoh.appendChild(el("option", { value: "COHORT:TNMRB_REVIEW" }, ["TNMRB flagged review (" + (s.tnmrb_flagged_review || 0) + ")"]));
+    sel.appendChild(gCoh);
+
+    var gCan = el("optgroup", { label: "Canonical Audit Rules (13)" });
+    var byRule = s.by_rule || {};
+    (L.canonical_codes || []).forEach(function (code) {
+      gCan.appendChild(el("option", { value: "RULE:" + code }, [code.replace(/_/g, " ") + " (" + (byRule[code] || 0) + ")"]));
+    });
+    (L.supplemental_codes || []).forEach(function (code) {
+      gCan.appendChild(el("option", { value: "RULE:" + code }, [code.replace(/_/g, " ") + " (" + (byRule[code] || 0) + ")"]));
+    });
+    sel.appendChild(gCan);
+  }
+
   var present = {};
   for (var i = 0; i < PYQ_DATA.length; i++) {
     (PYQ_DATA[i].flags || []).forEach(function (fl) { present[fl] = true; });
   }
   var presentFlags = ALL_FLAGS.filter(function (fl) { return present[fl]; });
   if (!presentFlags.length) presentFlags = ALL_FLAGS;
-  sel.appendChild(el("option", { value: "all" }, ["All issue types"]));
-  presentFlags.forEach(function (fl) { sel.appendChild(el("option", { value: fl } , [fl.replace(/_/g, " ")])); });
+  var gSrc = el("optgroup", { label: "Source Record Flags" });
+  presentFlags.forEach(function (fl) { gSrc.appendChild(el("option", { value: fl }, [fl.replace(/_/g, " ")])); });
+  sel.appendChild(gSrc);
+
+  var hasPrev = false;
+  for (var j = 0; j < sel.options.length; j++) if (sel.options[j].value === prevVal) hasPrev = true;
+  sel.value = hasPrev ? prevVal : "all";
 }
+
+function renderAuditSummary() {
+  var noticeEl = $("#a-ledger-notice");
+  var sumEl = $("#a-summary");
+  if (!sumEl) return;
+  sumEl.innerHTML = "";
+  var ufCount = Object.keys(userFlags).length;
+  function addChip(label, val, cls, filterVal, sevVal) {
+    var b = el("button", { type: "button", class: "audit-stat" + (cls ? " " + cls : "") }, [
+      el("strong", {}, [String(val)]), " " + label
+    ]);
+    on(b, "click", function () {
+      if (filterVal && $("#a-flag")) $("#a-flag").value = filterVal;
+      if ($("#a-severity")) $("#a-severity").value = sevVal || "all";
+      auditState.page = 0;
+      renderAuditList();
+    });
+    sumEl.appendChild(b);
+  }
+  addChip("user flags", ufCount, ufCount ? "sev-high" : "", "USER_FLAGGED");
+
+  if (auditState.ledgerLoadState === "loaded" && window.PYQ_AUDIT_LEDGER) {
+    var s = window.PYQ_AUDIT_LEDGER.summary || {};
+    var bySev = s.by_severity || {};
+    if (noticeEl) {
+      noticeEl.hidden = false;
+      noticeEl.textContent = "Ledger loaded (" + (s.total_entries || 0) + " entries across " + (s.unique_questions_with_entries || 0) + " questions; 13 canonical codes). Source bank unchanged.";
+    }
+    addChip("conflicting dup clusters", s.conflicting_duplicate_clusters || 0, "sev-high", "COHORT:CONFLICTING_DUPLICATES");
+    addChip("broken image URLs", s.broken_image_urls || 0, "sev-high", "COHORT:BROKEN_IMAGES");
+    addChip("unflagged empty expl", s.unflagged_empty_explanations || 0, "sev-med", "COHORT:UNFLAGGED_EMPTY");
+    addChip("known data gaps", s.known_data_gaps || 0, "sev-high", "COHORT:DATA_GAPS");
+    addChip("TNMRB review", s.tnmrb_flagged_review || 0, "sev-med", "COHORT:TNMRB_REVIEW");
+    addChip("high-sev entries", bySev.high || 0, "sev-high", "all", "high");
+  } else if (auditState.ledgerLoadState === "unavailable") {
+    if (noticeEl) {
+      noticeEl.hidden = false;
+      noticeEl.textContent = "Sidecar data/audit_ledger.js not found (standalone mode). Showing embedded source flags and your pyq_userflags_v2 flags only.";
+    }
+  }
+}
+
 function renderAuditPage() {
-  populateAuditFlagSelect();
+  ensureAuditSidecars();
+  populateAuditFlagSelect(false);
+  renderAuditSummary();
   renderAuditList();
 }
 on($("#a-flag"), "change", function () { auditState.page = 0; renderAuditList(); });
+on($("#a-severity"), "change", function () { auditState.page = 0; renderAuditList(); });
+on($("#a-status"), "change", function () { auditState.page = 0; renderAuditList(); });
 on($("#a-search"), "input", debounce(function () { auditState.page = 0; renderAuditList(); }, 250));
 on($("#a-loadmore"), "click", function () { auditState.page++; renderAuditList(); });
 
@@ -1809,13 +2098,46 @@ function renderAuditList() {
   var loadMoreBtn = $("#a-loadmore");
   if (!listEl) return;
   var flagSel = ($("#a-flag") && $("#a-flag").value) || "all";
+  var sevSel = ($("#a-severity") && $("#a-severity").value) || "all";
+  var stSel = ($("#a-status") && $("#a-status").value) || "all";
   var kw = (($("#a-search") && $("#a-search").value) || "").trim().toLowerCase();
+  var kwId = /^#?\d+$/.test(kw) ? Number(kw.replace(/^#/, "")) : null;
+  var sets = auditState.cohortSets || {};
+
   var ids = flaggedIdsList().filter(function (id) {
     var base = PYQ_BY_ID[id];
-    if (flagSel !== "all" && base.flags.indexOf(flagSel) === -1) return false;
+    if (!base) return false;
+    var ledgerRows = (auditState.ledgerById && auditState.ledgerById[id]) || [];
+
+    if (flagSel === "USER_FLAGGED") {
+      if (!userFlags[id]) return false;
+    } else if (flagSel.indexOf("COHORT:") === 0) {
+      var ck = flagSel.slice(7);
+      if (ck === "CONFLICTING_DUPLICATES" && !(sets.conflicting && sets.conflicting[id])) return false;
+      if (ck === "BROKEN_IMAGES" && !(sets.brokenImgs && sets.brokenImgs[id])) return false;
+      if (ck === "UNFLAGGED_EMPTY" && !(sets.unflaggedEmpty && sets.unflaggedEmpty[id])) return false;
+      if (ck === "DATA_GAPS" && !(sets.gaps && sets.gaps[id])) return false;
+      if (ck === "TNMRB_REVIEW" && !(sets.tnmrb && sets.tnmrb[id])) return false;
+    } else if (flagSel.indexOf("RULE:") === 0) {
+      var rk = flagSel.slice(5);
+      var hitRule = false;
+      for (var r = 0; r < ledgerRows.length; r++) if (ledgerRows[r].rule === rk) { hitRule = true; break; }
+      if (!hitRule) return false;
+    } else if (flagSel !== "all") {
+      if (!base.flags || base.flags.indexOf(flagSel) === -1) return false;
+    }
+
+    if (sevSel !== "all" && getMaxSeverityForId(id) !== sevSel) return false;
+    if (stSel !== "all" && getEffectiveTriage(id).status !== stSel) return false;
+
     if (kw) {
-      var blob = ((base.question || "") + " " + (base.explanation || "")).toLowerCase();
-      if (blob.indexOf(kw) === -1) return false;
+      if (kwId !== null && id === kwId) return true;
+      var parts = [base.question || "", base.explanation || "", base.audit_note || ""];
+      if (userFlags[id]) parts.push(userFlags[id].text || "");
+      var tr = auditTriage[id];
+      if (tr) parts.push(tr.resolution_note || "", tr.reviewer || "");
+      for (var j = 0; j < ledgerRows.length; j++) parts.push(ledgerRows[j].rule, ledgerRows[j].evidence || "");
+      if (parts.join(" ").toLowerCase().indexOf(kw) === -1) return false;
     }
     return true;
   });
@@ -1831,24 +2153,108 @@ function renderAuditList() {
 function renderAuditCard(id) {
   var base = PYQ_BY_ID[id];
   var q = getQ(id);
+  var triage = getEffectiveTriage(id);
+  var maxSev = getMaxSeverityForId(id);
+  var ledgerRows = (auditState.ledgerById && auditState.ledgerById[id]) || [];
+  var prov = auditState.provByPair && auditState.provByPair[base.exam_folder + "|" + base.test];
+
   var card = el("div", { class: "audit-card" });
   var crumb = breadcrumbNode(q);
   if (crumb) card.appendChild(crumb);
   var meta = el("div", { class: "qmeta" }, [
-    el("span", { class: "meta-chip" }, ["Q" + (q.no != null ? q.no : "?")])
+    el("span", { class: "meta-chip" }, ["ID#" + id]),
+    el("span", { class: "meta-chip" }, ["Q" + (q.no != null ? q.no : "?")]),
+    el("span", { class: "audit-sev-pill sev-" + maxSev }, [maxSev]),
+    el("span", { class: "audit-triage-pill st-" + triage.status }, [triage.status.replace(/_/g, " ")])
   ]);
-  q.flags.forEach(function (fl) { meta.appendChild(el("span", { class: "flag-badge" }, [fl.replace(/_/g, " ")])); });
+  if (prov) {
+    var isPrac = prov.record_type === "practice_set";
+    meta.appendChild(el("span", { class: "audit-prov-pill" + (isPrac ? " prov-practice" : "") }, [
+      isPrac ? "PRACTICE SET" : "HIST PYQ (UNVERIFIED)"
+    ]));
+  }
+  (q.flags || []).forEach(function (fl) { meta.appendChild(el("span", { class: "flag-badge" }, [fl.replace(/_/g, " ")])); });
   card.appendChild(meta);
+
+  if (userFlags[id]) {
+    var uf = userFlags[id];
+    var ufDate = uf.date ? (" (" + String(uf.date).slice(0, 10) + ")") : "";
+    card.appendChild(el("div", { class: "audit-userflag" }, ["\uD83D\uDEA9 Your flag" + ufDate + ": " + uf.text]));
+  }
+
   card.appendChild(el("div", { class: "qtext" }, [q.question || "(question text missing)"]));
   var optLine = ["A", "B", "C", "D"].filter(function (l) { return q[l]; }).map(function (l) { return l + ") " + q[l]; }).join("   ");
-  card.appendChild(el("div", { class: "audit-opts" }, [optLine]));
+  card.appendChild(el("div", { class: "audit-opts" }, [optLine || "(no option text)"]));
   if (q.audit_note) card.appendChild(el("div", { class: "audit-callout" }, ["\u26A0\uFE0F " + q.audit_note]));
 
-  var keyNotInOptions = base.flags.indexOf("ANSWER_KEY_NOT_IN_OPTIONS") !== -1;
+  if (ledgerRows.length) {
+    var evBox = el("div", { class: "audit-evidence sev-" + maxSev });
+    ledgerRows.slice(0, 10).forEach(function (lr) {
+      evBox.appendChild(el("div", { class: "audit-evidence-row" }, [
+        el("strong", {}, [lr.rule + " [" + lr.severity + "]: "]),
+        lr.evidence || ""
+      ]));
+    });
+    if (ledgerRows.length > 10) {
+      evBox.appendChild(el("div", { class: "subtle" }, ["+ " + (ledgerRows.length - 10) + " more ledger entries"]));
+    }
+    card.appendChild(evBox);
+  }
+
+  var keyNotInOptions = (base.flags || []).indexOf("ANSWER_KEY_NOT_IN_OPTIONS") !== -1;
   if (hasReviewFlag(q)) {
     card.appendChild(el("div", { class: "key-review-flag" }, ["\u26A0\uFE0F Answer key under review \u2014 do not trust the marked key below without checking the source paper."]));
   }
 
+  /* Reviewer triage (non-destructive, stored in pyq_audit_triage_v1) */
+  var trForm = el("div", { class: "audit-form" });
+  trForm.appendChild(el("div", { class: "subtle", style: "font-weight:700;" }, ["Reviewer triage (local only \u00b7 saved in pyq-backup-v2)"]));
+  var trGrid = el("div", { class: "audit-triage-grid" });
+  var stWrap = el("div", {});
+  stWrap.appendChild(el("label", {}, ["Status"]));
+  var stSelEl = el("select", {});
+  AUDIT_STATUSES.forEach(function (st) { stSelEl.appendChild(el("option", { value: st }, [st.replace(/_/g, " ")])); });
+  stSelEl.value = triage.status;
+  stWrap.appendChild(stSelEl);
+  trGrid.appendChild(stWrap);
+
+  var rvWrap = el("div", {});
+  rvWrap.appendChild(el("label", {}, ["Reviewer"]));
+  var rvIn = el("input", { type: "text", placeholder: "Your initials/name", value: triage.reviewer || "" });
+  rvWrap.appendChild(rvIn);
+  trGrid.appendChild(rvWrap);
+  trForm.appendChild(trGrid);
+
+  trForm.appendChild(el("label", {}, ["Resolution note"]));
+  var noteIn = el("textarea", { rows: "2", placeholder: "Evidence, source PDF citation, or reason for status\u2026" }, [triage.resolution_note || ""]);
+  trForm.appendChild(noteIn);
+
+  var saveTrBtn = el("button", { class: "btn sm" }, ["Save triage"]);
+  on(saveTrBtn, "click", function () {
+    auditTriage[id] = {
+      status: stSelEl.value,
+      reviewer: rvIn.value.trim(),
+      review_date: new Date().toISOString().slice(0, 10),
+      resolution_note: noteIn.value.trim()
+    };
+    saveAuditTriage();
+    toast("Triage status saved locally (" + stSelEl.value.replace(/_/g, " ") + ").");
+    renderAuditList();
+  });
+  var clearTrBtn = el("button", { class: "btn sm" }, ["Reset triage"]);
+  on(clearTrBtn, "click", function () {
+    delete auditTriage[id];
+    saveAuditTriage();
+    toast("Triage status reset to open.");
+    renderAuditList();
+  });
+  var trMetaText = triage.review_date ? ("Last updated: " + triage.review_date + (triage.reviewer ? " by " + triage.reviewer : "")) : "";
+  var trRow = el("div", { style: "display:flex;gap:8px;align-items:center;flex-wrap:wrap;" }, [saveTrBtn, clearTrBtn]);
+  if (trMetaText) trRow.appendChild(el("span", { class: "subtle" }, [trMetaText]));
+  trForm.appendChild(trRow);
+  card.appendChild(trForm);
+
+  /* Private local correction (pyq_fixes_v2) */
   var form = el("div", { class: "audit-form" });
   form.appendChild(el("label", {}, ["Marked answer" + (keyNotInOptions ? " (key does not match any option \u2014 under review)" : "")]));
   var ansSel = el("select", { class: "a-ans" });
