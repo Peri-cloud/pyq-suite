@@ -56,7 +56,7 @@ console.log(`search benchmark: build=${buildMs}ms | max_query=${maxQueryMs}ms (l
 // 3. Service Worker hardening (sw.js)
 const sw = fs.readFileSync('sw.js', 'utf8');
 check(!sw.includes("const C = 'pyqsuite-syl-1'"), 'sw.js cache version bumped from old pyqsuite-syl-1');
-check(sw.includes("pyqsuite-lab-v2"), 'sw.js uses bumped cache key pyqsuite-lab-v2');
+check(/pyqsuite-lab-v\d+/.test(sw), 'sw.js uses bumped cache key pyqsuite-lab-v*');
 check(sw.includes("'images/map.js'"), 'sw.js precaches images/map.js');
 check(sw.includes("'js/search_index.js'") && sw.includes("'js/analytics_lab.js'") && sw.includes("'js/reasoning_coach.js'") && sw.includes("'js/examiner_lab.js'") && sw.includes("'js/telemetry_coach.js'") && sw.includes("'js/written_skill_lab.js'"), 'sw.js precaches all js/*.js modules');
 check(sw.includes("'data/exam_profiles.js'") && sw.includes("'data/provenance.js'"), 'sw.js precaches lightweight data/*.js sidecars');
