@@ -117,9 +117,9 @@ check(coachSrc.includes('Curated Pilot'), 'reasoning_coach.js preserves Curated 
 check(coachSrc.includes('Auto-Coach \\u00b7 Rule-Based'), 'reasoning_coach.js labels auto ladder Auto-Coach · Rule-Based');
 check(pilot.records.length === 25, '25 curated pilot records intact');
 
-// 10. sw.js bumped to pyqsuite-lab-v6
+// 10. sw.js bumped to pyqsuite-lab-v6 or newer
 const sw = fs.readFileSync('sw.js', 'utf8');
-check(sw.includes('pyqsuite-lab-v6'), 'sw.js cache bumped to pyqsuite-lab-v6');
+check(/pyqsuite-lab-v([6-9]|\d{2,})/.test(sw), 'sw.js cache bumped to pyqsuite-lab-v6 or newer');
 
 console.log(`auto-hint summary: mtfGolden=${mtfGoldenHits} | neg=${negHits} | inn=${innHits} | calc=${calcHits} | km=${kmHits} | leaks=${leaks} | explicitLeaks=${explicitLeaks} | 200_cards_ms=${elapsedMs}`);
 console.log('auto hint ladder checks done, failures:', fails);
