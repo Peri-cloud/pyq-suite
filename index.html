@@ -402,6 +402,9 @@ p.subtle{color:var(--text-muted); margin:0 0 14px; font-size:.92rem;}
 
 footer.app-footer{text-align:center; color:var(--text-muted); font-size:.78rem; padding:24px 14px;}
 
+.verif-badge{display:inline-block; font-size:.69rem; font-weight:700; padding:2px 7px; border-radius:99px; background:var(--warn-bg); color:var(--warn); border:1px solid var(--warn);}
+.verif-badge.verified{background:var(--ok-bg); color:var(--ok); border-color:var(--ok);}
+.verif-note{font-size:.79rem; background:var(--bg-elev-2); border-left:3px solid var(--warn); padding:6px 9px; margin:6px 0; border-radius:4px;}
 @media (max-width:600px){
   .logo{font-size:.92rem;}
   .nav-btn{padding:7px 9px; font-size:.84rem;}
@@ -729,6 +732,7 @@ html, body{max-width:100%; overflow-x:hidden;}
 <script src="images/map.js" onerror="void 0"></script>
 <script src="js/telemetry_coach.js" onerror="void 0"></script>
 <script src="js/search_index.js" onerror="void 0"></script>
+<script src="data/verifications.js" onerror="void 0"></script>
 
 <script>
 
@@ -1534,7 +1538,23 @@ function renderQuestionCard(id, opts) {
   (q.flags || []).forEach(function (fl) {
     if (REVIEW_FLAGS.indexOf(fl) === -1) metaRow.appendChild(el("span", { class: "flag-badge" }, [fl.replace(/_/g, " ")]));
   });
+  var verifRec = (typeof window !== "undefined" && window.PYQ_VERIFICATIONS && window.PYQ_VERIFICATIONS.records)
+    ? window.PYQ_VERIFICATIONS.records[String(id)]
+    : null;
+  if (verifRec) {
+    var vSt = verifRec.status || "pending_human_review";
+    var isVer = vSt === "verified" && Array.isArray(verifRec.sources) && verifRec.sources.length > 0;
+    metaRow.appendChild(el("span", { class: "verif-badge" + (isVer ? " verified" : "") }, [
+      "Verification: " + vSt.replace(/_/g, " ")
+    ]));
+  }
   card.appendChild(metaRow);
+  if (verifRec && verifRec.candidate_correction) {
+    card.appendChild(el("div", { class: "verif-note" }, [
+      el("strong", {}, ["Verification overlay (" + (verifRec.status || "pending_human_review").replace(/_/g, " ") + "): "]),
+      verifRec.candidate_correction
+    ]));
+  }
 
   card.appendChild(el("div", { class: "qtext" }, [q.question || "(question text missing)"]));
 
