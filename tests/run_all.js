@@ -25,6 +25,7 @@ const steps = [
   ['tests/test_nit_full_sim.js', [path.join('tests', 'test_nit_full_sim.js')]],
   ['tests/test_formula_schedule.js', [path.join('tests', 'test_formula_schedule.js')]],
   ['tests/test_smart_session_backup.js', [path.join('tests', 'test_smart_session_backup.js')]],
+  ['tests/test_ux_enterprise.js', [path.join('tests', 'test_ux_enterprise.js')]],
 ];
 
 let failed = 0;

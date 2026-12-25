@@ -141,9 +141,9 @@ check(html.includes('if (Array.isArray(obj.nit_sim)) saveNitSimBackup(obj.nit_si
 check(html.includes('allQuestions: PYQ_DATA') && html.includes('exportBackup: exportBackupNow'), 'renderProgressPanel receives allQuestions & exportBackup');
 check(telSrc.includes('Today\\u2019s Smart Session') && telSrc.includes('Export Backup Now (pyq-backup-v2)'), 'telemetry_coach.js renders Smart Session & Backup Safeguard');
 
-// 8. Verify sw.js bumped to pyqsuite-lab-v9
+// 8. Verify sw.js bumped to pyqsuite-lab-v9 or newer
 const sw = fs.readFileSync('sw.js', 'utf8');
-check(sw.includes('pyqsuite-lab-v9'), 'sw.js cache bumped to pyqsuite-lab-v9');
+check(/pyqsuite-lab-v(9|\d{2,})/.test(sw), 'sw.js cache bumped to pyqsuite-lab-v9 or newer');
 
 console.log('smart session & backup checks done, failures:', fails);
 process.exit(fails ? 1 : 0);
