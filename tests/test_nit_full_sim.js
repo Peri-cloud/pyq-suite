@@ -135,9 +135,9 @@ check(labSrc.includes('pyq_nit_sim_v1'), 'written_skill_lab.js persists history 
 check(labSrc.includes('Pacing Alert:'), 'written_skill_lab.js includes section pacing alert');
 check(labSrc.includes('120-Min Full Exam Sim'), 'written_skill_lab.js adds 120-Min Full Exam Sim tab');
 
-// 9. Verify sw.js bumped to pyqsuite-lab-v7
+// 9. Verify sw.js bumped to pyqsuite-lab-v7 or newer
 const sw = fs.readFileSync('sw.js', 'utf8');
-check(sw.includes('pyqsuite-lab-v7'), 'sw.js cache bumped to pyqsuite-lab-v7');
+check(/pyqsuite-lab-v([7-9]|\d{2,})/.test(sw), 'sw.js cache bumped to pyqsuite-lab-v7 or newer');
 
 console.log('nit sim summary: written_tiers=' + JSON.stringify(tierCounts) + ' | alpha_subjects=' + JSON.stringify(paper1.subject_distribution));
 console.log('nit full sim checks done, failures:', fails);

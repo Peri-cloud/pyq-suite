@@ -1,11 +1,13 @@
-/* Examiner Intelligence Lab v2 — lazy-loaded, file://-compatible sidecar module.
- * Exposes window.PYQ_EXAMINER_LAB.mount(container, ctx).
- * 5 sub-tabs:
+/* Examiner Intelligence Lab v3 — lazy-loaded, file://-compatible sidecar module.
+ * Exposes window.PYQ_EXAMINER_LAB.mount(container, ctx) plus pure calculator helpers.
+ * 7 sub-tabs:
  *   1. Overview & A/B/C/D
  *   2. How Questions Are Framed
  *   3. Trap Words & Option Rules
  *   4. Elimination Playbook
  *   5. Transformations & AI Variants
+ *   6. Match-the-Following Lab
+ *   7. Formulas & Schedules
  * Strictly excludes PHARMATEST.IN practice sets and AI-generated variants from
  * historical PYQ statistics and option-position distributions.
  */
@@ -13,7 +15,7 @@
   "use strict";
 
   var state = {
-    activeTab: "overview", // overview | framing | traps | playbook | transforms
+    activeTab: "overview", // overview | framing | traps | playbook | transforms | match | formulas
     profileId: "all_historical",
     examFolder: "",
     yearFrom: "",
@@ -24,10 +26,72 @@
     txFilter: "all",
     trapQuery: "",
     stemQuery: "",
+    fsQuery: "",
+    fsSubView: "formulas", // formulas | schedules | calc
     showVariants: true,
     famLimit: 12
   };
   var loadFlags = { idx: "idle", vars: "idle", prof: "idle", pb: "idle" };
+
+  function round2(n) {
+    return Math.round((Number(n) || 0) * 100) / 100;
+  }
+
+  /* Pure offline Pediatric Dose calculator (Young, Dilling, Clark, Fried). */
+  function calcPediatricDoses(adultDoseMg, ageYears, ageMonths, weightKg) {
+    var adult = Number(adultDoseMg);
+    if (!isFinite(adult) || adult <= 0) {
+      return { valid: false, error: "Enter a positive adult dose (mg)." };
+    }
+    var hasY = (ageYears !== "" && ageYears !== null && ageYears !== undefined && isFinite(Number(ageYears)));
+    var hasM = (ageMonths !== "" && ageMonths !== null && ageMonths !== undefined && isFinite(Number(ageMonths)));
+    var yrs = hasY ? Number(ageYears) : 0;
+    var mos = hasM ? Number(ageMonths) : 0;
+    var effYears = yrs > 0 ? yrs : (mos > 0 ? mos / 12 : 0);
+    var effMonths = mos > 0 ? mos : (yrs > 0 ? yrs * 12 : 0);
+    var wtKg = (weightKg !== "" && weightKg !== null && weightKg !== undefined && isFinite(Number(weightKg))) ? Number(weightKg) : 0;
+    var wtLb = wtKg > 0 ? wtKg * 2.20462 : 0;
+    return {
+      valid: true,
+      adult_dose_mg: round2(adult),
+      effective_years: round2(effYears),
+      effective_months: round2(effMonths),
+      weight_lb: wtLb > 0 ? round2(wtLb) : null,
+      young_mg: effYears > 0 ? round2((effYears / (effYears + 12)) * adult) : null,
+      dilling_mg: effYears > 0 ? round2((effYears / 20) * adult) : null,
+      clark_mg: wtLb > 0 ? round2((wtLb / 150) * adult) : null,
+      fried_mg: effMonths > 0 ? round2((effMonths / 150) * adult) : null
+    };
+  }
+
+  /* Pure offline Alligation Alternate & % w/v dilution calculator. */
+  function calcAlligation(higherPct, lowerPct, targetPct, finalVolumeMl) {
+    var high = Number(higherPct);
+    var low = Number(lowerPct);
+    var target = Number(targetPct);
+    var vol = Number(finalVolumeMl);
+    if (!isFinite(high) || !isFinite(low) || !isFinite(target) || !isFinite(vol) || vol <= 0) {
+      return { valid: false, error: "Enter valid numeric strengths and a positive final volume (mL)." };
+    }
+    if (low < 0 || high <= target || target <= low) {
+      return { valid: false, error: "Target % must lie strictly between Lower % and Higher % (High > Target > Low >= 0)." };
+    }
+    var partsHigh = target - low;
+    var partsLow = high - target;
+    var totalParts = partsHigh + partsLow;
+    var volHigh = (partsHigh / totalParts) * vol;
+    var volLow = (partsLow / totalParts) * vol;
+    return {
+      valid: true,
+      parts_high: round2(partsHigh),
+      parts_low: round2(partsLow),
+      total_parts: round2(totalParts),
+      vol_high_ml: round2(volHigh),
+      vol_low_ml: round2(volLow),
+      ratio_label: round2(partsHigh) + " : " + round2(partsLow),
+      check_active_g: round2((vol * target) / 100)
+    };
+  }
 
   function loadScript(src, cb) {
     try {
@@ -693,6 +757,175 @@
     container.appendChild(aCard);
   }
 
+  function renderFormulasTab(container, ctx, pb) {
+    var el = ctx.el, on = ctx.on;
+    var fs = pb && pb.formula_schedule_sheet;
+    if (!fs) {
+      container.appendChild(el("div", { "class": "ex-warn" }, ["Formulas & Schedules data not loaded (rebuild data/examiner_playbook.js with tools/build_examiner_playbook.py)."]));
+      return;
+    }
+
+    container.appendChild(el("div", { "class": "ex-disclosure" }, [
+      "Historical PYQs denominator: n = " + fs.denominator + " \u00b7 Excluded PHARMATEST.IN practice sets: " +
+      fs.excluded_practice_sets + " \u00b7 AI variants excluded: true \u00b7 " +
+      (fs.formulas || []).length + " formula families & " + (fs.schedules_and_acts || []).length + " Schedules/Acts"
+    ]));
+
+    /* Quick section toggle: Formulas & Dose | Schedules & Acts | Quick Calculators */
+    var toggleBar = el("div", { "class": "syl-tabs", role: "tablist" }, []);
+    [
+      ["formulas", "Formulas & Dose (" + (fs.formulas || []).length + ")"],
+      ["schedules", "Schedules & Acts (" + (fs.schedules_and_acts || []).length + ")"],
+      ["calc", "Quick Calculators"]
+    ].forEach(function (pair) {
+      var b = el("button", {
+        "class": "btn sm" + (state.fsSubView === pair[0] ? " primary" : ""),
+        type: "button", role: "tab", "aria-selected": state.fsSubView === pair[0] ? "true" : "false"
+      }, [pair[1]]);
+      on(b, "click", function () { state.fsSubView = pair[0]; render(container, ctx); });
+      toggleBar.appendChild(b);
+    });
+    container.appendChild(toggleBar);
+
+    if (state.fsSubView === "calc") {
+      renderQuickCalculators(container, ctx);
+      return;
+    }
+
+    /* Search box across formulas & schedules */
+    var searchIn = el("input", {
+      type: "search",
+      "class": "ex-search-in",
+      placeholder: state.fsSubView === "formulas"
+        ? "Search formulas, equations, traps (e.g. Young, HLB, t90, mEq, Arrhenius)\u2026"
+        : "Search schedules, forms, acts, traps (e.g. H1, X, 20B, NDPS, 1948)\u2026",
+      value: state.fsQuery
+    }, []);
+    var listBox = el("div", {}, []);
+    on(searchIn, "input", function () { state.fsQuery = searchIn.value; renderList(); });
+    container.appendChild(searchIn);
+    container.appendChild(listBox);
+
+    function renderList() {
+      listBox.innerHTML = "";
+      var q = String(state.fsQuery || "").replace(/^\s+|\s+$/g, "").toLowerCase();
+      if (state.fsSubView === "formulas") {
+        var fList = (fs.formulas || []).filter(function (f) {
+          if (!q) return true;
+          return (f.title + " " + f.equation + " " + f.variables + " " + f.unit_trap).toLowerCase().indexOf(q) !== -1;
+        });
+        listBox.appendChild(el("div", { "class": "ex-disclosure" }, [fList.length + " / " + (fs.formulas || []).length + " formula families shown"]));
+        fList.forEach(function (f) {
+          listBox.appendChild(el("div", { "class": "ex-card" }, [
+            el("div", { "class": "ex-fam-head" }, [
+              el("strong", {}, [f.title]),
+              el("span", { "class": "ex-badge" }, [f.pyq_count + " historical PYQs"])
+            ]),
+            el("div", { style: "font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;margin:6px 0;overflow-x:auto;" }, [f.equation]),
+            el("div", { "class": "ex-pb-line" }, [el("strong", {}, ["Variables: "]), f.variables]),
+            el("div", { "class": "ex-warn", style: "margin:6px 0;padding:6px 9px;font-size:.79rem;" }, [el("strong", {}, ["Unit / Exam Trap: "]), f.unit_trap]),
+            el("div", { style: "margin-top:6px;" }, [drillButton(ctx, "Drill Formula PYQs: " + f.title, f.drill_ids)])
+          ]));
+        });
+      } else {
+        var sList = (fs.schedules_and_acts || []).filter(function (s) {
+          if (!q) return true;
+          return (s.code + " " + s.title + " " + s.key_rule + " " + s.exam_trap).toLowerCase().indexOf(q) !== -1;
+        });
+        listBox.appendChild(el("div", { "class": "ex-disclosure" }, [sList.length + " / " + (fs.schedules_and_acts || []).length + " schedules / acts shown"]));
+        sList.forEach(function (s) {
+          listBox.appendChild(el("div", { "class": "ex-card" }, [
+            el("div", { "class": "ex-fam-head" }, [
+              el("span", {}, [
+                el("span", { "class": "ex-badge conflict", style: "margin-right:6px;" }, [s.code]),
+                el("strong", {}, [s.title])
+              ]),
+              el("span", { "class": "ex-badge" }, [s.pyq_count + " historical PYQs"])
+            ]),
+            el("div", { "class": "ex-pb-line", style: "margin-top:6px;" }, [el("strong", {}, ["High-Yield Rule: "]), s.key_rule]),
+            el("div", { "class": "ex-warn", style: "margin:6px 0;padding:6px 9px;font-size:.79rem;" }, [el("strong", {}, ["Common Confusion Trap: "]), s.exam_trap]),
+            el("div", { style: "margin-top:6px;" }, [drillButton(ctx, "Drill Schedule PYQs: " + s.code, s.drill_ids)])
+          ]));
+        });
+      }
+    }
+    renderList();
+  }
+
+  function renderQuickCalculators(container, ctx) {
+    var el = ctx.el, on = ctx.on;
+    var inputStyle = "width:100%;max-width:160px;padding:6px 8px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);";
+
+    /* 1. Pediatric Dose Calculator */
+    var pCard = el("div", { "class": "ex-card" }, [
+      el("h2", {}, ["Pediatric Dose Calculator (Offline \u2014 Verify Clinically)"]),
+      el("p", { "class": "subtle", style: "margin:0 0 8px;font-size:.8rem;" }, ["Compare Young's, Dilling's, Clark's, and Fried's rules side by side. Exam revision helper only."])
+    ]);
+    var pAd = el("input", { type: "number", step: "any", value: "400", style: inputStyle }, []);
+    var pYr = el("input", { type: "number", step: "any", value: "4", style: inputStyle }, []);
+    var pMo = el("input", { type: "number", step: "any", value: "", placeholder: "Optional (infants)", style: inputStyle }, []);
+    var pKg = el("input", { type: "number", step: "any", value: "16", style: inputStyle }, []);
+    var pGrid = el("div", { "class": "ex-compare-grid" }, [
+      el("div", { "class": "ex-cmp-col" }, [el("label", { style: "display:block;font-size:.76rem;font-weight:700;" }, ["Adult Dose (mg)"]), pAd]),
+      el("div", { "class": "ex-cmp-col" }, [el("label", { style: "display:block;font-size:.76rem;font-weight:700;" }, ["Age (years)"]), pYr]),
+      el("div", { "class": "ex-cmp-col" }, [el("label", { style: "display:block;font-size:.76rem;font-weight:700;" }, ["Age (months)"]), pMo]),
+      el("div", { "class": "ex-cmp-col" }, [el("label", { style: "display:block;font-size:.76rem;font-weight:700;" }, ["Weight (kg)"]), pKg])
+    ]);
+    pCard.appendChild(pGrid);
+    var pOut = el("div", { style: "margin-top:10px;" }, []);
+    function updatePed() {
+      pOut.innerHTML = "";
+      var r = calcPediatricDoses(pAd.value, pYr.value, pMo.value, pKg.value);
+      if (!r.valid) { pOut.appendChild(el("div", { "class": "ex-warn" }, [r.error])); return; }
+      var kpis = [
+        ["Young's (Age/(Age+12))", r.young_mg !== null ? (r.young_mg + " mg") : "\u2014"],
+        ["Dilling's (Age/20)", r.dilling_mg !== null ? (r.dilling_mg + " mg") : "\u2014"],
+        ["Clark's (Wt lb/150)", r.clark_mg !== null ? (r.clark_mg + " mg (" + r.weight_lb + " lb)") : "\u2014"],
+        ["Fried's (Months/150)", r.fried_mg !== null ? (r.fried_mg + " mg (" + r.effective_months + " mo)") : "\u2014"]
+      ];
+      var kg = el("div", { "class": "an-kpis" }, []);
+      kpis.forEach(function (k) { kg.appendChild(el("div", { "class": "an-kpi" }, [el("strong", {}, [k[1]]), el("span", {}, [k[0]])])); });
+      pOut.appendChild(kg);
+    }
+    [pAd, pYr, pMo, pKg].forEach(function (inp) { on(inp, "input", updatePed); });
+    pCard.appendChild(pOut);
+    updatePed();
+    container.appendChild(pCard);
+
+    /* 2. Alligation & % w/v Dilution Checker */
+    var aCard = el("div", { "class": "ex-card" }, [
+      el("h2", {}, ["Alligation Alternate & % w/v Dilution Checker"]),
+      el("p", { "class": "subtle", style: "margin:0 0 8px;font-size:.8rem;" }, ["Enter Higher %, Lower % (use 0 for water/diluent), Target %, and Final Volume (mL)."])
+    ]);
+    var aHi = el("input", { type: "number", step: "any", value: "90", style: inputStyle }, []);
+    var aLo = el("input", { type: "number", step: "any", value: "30", style: inputStyle }, []);
+    var aTg = el("input", { type: "number", step: "any", value: "60", style: inputStyle }, []);
+    var aVol = el("input", { type: "number", step: "any", value: "100", style: inputStyle }, []);
+    aCard.appendChild(el("div", { "class": "ex-compare-grid" }, [
+      el("div", { "class": "ex-cmp-col" }, [el("label", { style: "display:block;font-size:.76rem;font-weight:700;" }, ["Higher Strength (%)"]), aHi]),
+      el("div", { "class": "ex-cmp-col" }, [el("label", { style: "display:block;font-size:.76rem;font-weight:700;" }, ["Lower Strength (%)"]), aLo]),
+      el("div", { "class": "ex-cmp-col" }, [el("label", { style: "display:block;font-size:.76rem;font-weight:700;" }, ["Target Strength (%)"]), aTg]),
+      el("div", { "class": "ex-cmp-col" }, [el("label", { style: "display:block;font-size:.76rem;font-weight:700;" }, ["Final Volume (mL)"]), aVol])
+    ]));
+    var aOut = el("div", { style: "margin-top:10px;" }, []);
+    function updateAllig() {
+      aOut.innerHTML = "";
+      var r = calcAlligation(aHi.value, aLo.value, aTg.value, aVol.value);
+      if (!r.valid) { aOut.appendChild(el("div", { "class": "ex-warn" }, [r.error])); return; }
+      var kg = el("div", { "class": "an-kpis" }, [
+        el("div", { "class": "an-kpi" }, [el("strong", {}, [r.ratio_label]), el("span", {}, ["Ratio (High : Low parts)"])]),
+        el("div", { "class": "an-kpi" }, [el("strong", {}, [r.vol_high_ml + " mL"]), el("span", {}, ["Higher % (" + r.parts_high + " parts)"])]),
+        el("div", { "class": "an-kpi" }, [el("strong", {}, [r.vol_low_ml + " mL"]), el("span", {}, ["Lower % (" + r.parts_low + " parts)"])]),
+        el("div", { "class": "an-kpi" }, [el("strong", {}, [r.check_active_g + " g"]), el("span", {}, ["Active in final (% w/v check)"])])
+      ]);
+      aOut.appendChild(kg);
+    }
+    [aHi, aLo, aTg, aVol].forEach(function (inp) { on(inp, "input", updateAllig); });
+    aCard.appendChild(aOut);
+    updateAllig();
+    container.appendChild(aCard);
+  }
+
   function render(container, ctx) {
     var el = ctx.el, on = ctx.on;
     container.innerHTML = "";
@@ -706,7 +939,7 @@
     var idx = window.PYQ_EXAMINER_INDEX;
     var pb = (loadFlags.pb === "loaded" && window.PYQ_EXAMINER_PLAYBOOK) ? window.PYQ_EXAMINER_PLAYBOOK : null;
 
-    /* 6 Sub-Tabs */
+    /* 7 Sub-Tabs */
     var tabs = el("div", { "class": "syl-tabs ex-subtabs", role: "tablist", "aria-label": "Examiner Lab sections" }, []);
     [
       ["overview", "1. Overview & A/B/C/D"],
@@ -714,7 +947,8 @@
       ["traps", "3. Trap Words & Option Rules"],
       ["playbook", "4. Elimination Playbook"],
       ["transforms", "5. Transformations & AI Variants"],
-      ["match", "6. Match-the-Following Lab"]
+      ["match", "6. Match-the-Following Lab"],
+      ["formulas", "7. Formulas & Schedules"]
     ].forEach(function (pair) {
       var b = el("button", {
         "class": "btn sm" + (state.activeTab === pair[0] ? " primary" : ""),
@@ -736,6 +970,8 @@
       renderPlaybookTab(container, ctx, pb);
     } else if (state.activeTab === "match") {
       renderMatchTab(container, ctx, pb);
+    } else if (state.activeTab === "formulas") {
+      renderFormulasTab(container, ctx, pb);
     } else {
       renderFilterBar(container, ctx, idx);
       renderTransformsTab(container, ctx, idx, compute(idx));
@@ -743,6 +979,8 @@
   }
 
   window.PYQ_EXAMINER_LAB = {
+    calcPediatricDoses: calcPediatricDoses,
+    calcAlligation: calcAlligation,
     mount: function (container, ctx) {
       container.innerHTML = "";
       container.appendChild(ctx.el("p", { "class": "subtle" }, ["Loading examiner index, playbook & isolated AI variants\u2026"]));
