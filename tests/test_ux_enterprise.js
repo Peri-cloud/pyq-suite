@@ -162,9 +162,9 @@ check(splashIdx > 0 && splashIdx < pyqIdx, '#pyq-boot-splash appears strictly BE
 check(html.includes('PYQ_UX.dismissSplash') && html.includes('PYQ_UX.scheduleIdlePrewarm'), 'init() calls dismissSplash and scheduleIdlePrewarm');
 check(html.includes('pyq_theme_v2') && html.includes('pyq_font_v1'), 'head bootstrapper prevents flash-of-wrong-theme');
 
-// 5. sw.js v10 & apk.yml css/ sync checks
+// 5. sw.js v10+ & apk.yml css/ sync checks
 const sw = fs.readFileSync('sw.js', 'utf8');
-check(sw.includes('pyqsuite-lab-v10'), 'sw.js cache bumped to pyqsuite-lab-v10');
+check(/pyqsuite-lab-v(1\d|[2-9]\d)/.test(sw), 'sw.js cache bumped to pyqsuite-lab-v10 or newer');
 check(sw.includes("'css/enterprise_ui.css'") && sw.includes("'js/ux_controls.js'"), 'sw.js precaches css/enterprise_ui.css and js/ux_controls.js');
 const apkYml = fs.readFileSync(path.join('.github', 'workflows', 'apk.yml'), 'utf8');
 check(apkYml.includes('cp -r ../css www/css'), 'apk.yml copies ../css into www/css');
