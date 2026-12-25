@@ -293,6 +293,43 @@ p.subtle{color:var(--text-muted); margin:0 0 14px; font-size:.92rem;}
 .audit-triage-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px;}
 .key-review-flag{color:var(--bad); font-weight:700; font-size:.78rem;}
 
+/* ---------- guided coach mode (Phase 3) ---------- */
+.rc-cue{background:var(--warn-bg); color:var(--warn); padding:0 3px; border-radius:3px; font-weight:700;}
+.rc-locked .opt-btn{filter:blur(5px); opacity:.35; pointer-events:none; user-select:none;}
+.rc-opt-wrap{display:flex; gap:6px; align-items:stretch;}
+.rc-opt-wrap .opt-btn{flex:1 1 auto; min-width:0;}
+.rc-eliminated .opt-btn{opacity:.42; text-decoration:line-through;}
+.rc-strike-btn{flex:0 0 auto; align-self:center; font-size:.72rem; padding:4px 8px;}
+.rc-toolbar{display:grid; gap:7px; margin:8px 0;}
+.rc-lock-banner{display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; background:var(--accent-soft); color:var(--accent); border:1px solid var(--accent); border-radius:var(--radius-sm); padding:8px 10px; font-size:.82rem; font-weight:600;}
+.rc-conf-bar,.rc-hint-bar{display:flex; gap:6px; flex-wrap:wrap; align-items:center;}
+.rc-hint-box{background:var(--bg-elev-2); border-left:3px solid var(--primary); padding:7px 10px; border-radius:4px; font-size:.84rem;}
+.rc-fallback-note{background:var(--bg-elev-2); color:var(--text-muted); border-radius:var(--radius-sm); padding:6px 9px; font-size:.78rem;}
+.rc-badge{display:inline-block; font-size:.69rem; font-weight:700; padding:2px 7px; border-radius:99px; background:var(--chip-bg); color:var(--text-muted);}
+.rc-badge.pilot{background:var(--accent-soft); color:var(--accent);}
+.rc-badge.conflict{background:var(--bad-bg); color:var(--bad);}
+.rc-breakdown{background:var(--bg-elev-2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 12px; margin-top:10px; font-size:.84rem;}
+.rc-bd-head{display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:6px;}
+.rc-bd-sec{margin:5px 0; line-height:1.45;}
+.rc-bd-sub{font-weight:700; margin:8px 0 5px;}
+.rc-oa-row{background:var(--bg); border:1px solid var(--border); border-left:3px solid var(--border); border-radius:4px; padding:6px 8px; margin:5px 0;}
+.rc-oa-row.st-supported{border-left-color:var(--ok);}
+.rc-oa-row.st-ambiguous{border-left-color:var(--bad);}
+.rc-oa-row.st-conditionally_true{border-left-color:var(--warn);}
+.rc-oa-head{display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:3px;}
+.rc-oa-status{font-size:.68rem; font-weight:700; text-transform:uppercase; padding:1px 6px; border-radius:99px; background:var(--chip-bg); color:var(--text-muted);}
+.rc-oa-status.st-supported{background:var(--ok-bg); color:var(--ok);}
+.rc-oa-status.st-ambiguous{background:var(--bad-bg); color:var(--bad);}
+.rc-oa-status.st-conditionally_true{background:var(--warn-bg); color:var(--warn);}
+.rc-oa-line{font-size:.79rem; margin:2px 0;}
+.rc-truth-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:8px; margin-top:10px;}
+.rc-truth-box{background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); padding:7px 9px; font-size:.78rem;}
+.rc-truth-box.conflict{border-color:var(--bad); background:var(--bad-bg);}
+.rc-truth-box.verified{border-color:var(--ok); background:var(--ok-bg);}
+.rc-truth-box.unverified{border-color:var(--warn);}
+.rc-truth-box.coach{border-color:var(--accent);}
+.rc-truth-title{font-weight:800; font-size:.71rem; text-transform:uppercase; color:var(--text-muted); margin-bottom:3px;}
+
 /* ---------- guide/faq ---------- */
 .guide-box{background:var(--bg-elev); border:1px solid var(--border); border-radius:var(--radius); padding:16px; margin-top:28px;}
 .faq-item{border-bottom:1px solid var(--border); padding:10px 0;}
@@ -377,7 +414,6 @@ footer.app-footer{text-align:center; color:var(--text-muted); font-size:.78rem; 
     <button class="nav-btn" data-page="progress">Progress</button>
     <button class="nav-btn" data-page="audit">Audit</button>
     <button class="nav-btn" data-page="syllabus">Syllabus</button>
-    <button class="nav-btn" data-page="syllabus">Syllabus</button>
   </nav>
   <div class="top-actions">
     <button id="backup-btn" class="icon-btn" title="Backup &amp; Restore" aria-label="Backup and restore data">&#128190;</button>
@@ -426,6 +462,8 @@ footer.app-footer{text-align:center; color:var(--text-muted); font-size:.78rem; 
   <div class="search-row">
     <input type="search" id="p-search" placeholder="Search question, options or explanation&hellip;" aria-label="Search questions">
     <button id="p-random15" class="btn primary">&#127922; Try 15 random</button>
+    <button id="p-coach-toggle" class="btn" type="button" aria-pressed="false">&#129504; Guided Coach: Off</button>
+    <button id="p-pilot25" class="btn" type="button" title="Filter to the 25 reviewed Guided Coach pilot MCQs">&#127919; Guided Pilot (25)</button>
     <button id="p-reset" class="btn">Reset filters</button>
   </div>
 
@@ -1099,9 +1137,58 @@ function readPracticeFilters() {
     keyword: (($("#p-search") && $("#p-search").value) || "").trim().toLowerCase()
   };
 }
+var coachFilterActive = false;
+var coachLoadState = "idle";
+function ensureCoachModule(cb) {
+  if (window.PYQ_REASONING_COACH) { coachLoadState = "loaded"; if (cb) cb(true); return; }
+  if (coachLoadState === "unavailable") { if (cb) cb(false); return; }
+  if (coachLoadState === "loading") return;
+  coachLoadState = "loading";
+  loadOptionalScript("js/reasoning_coach.js", function (ok) {
+    coachLoadState = (ok && window.PYQ_REASONING_COACH) ? "loaded" : "unavailable";
+    if (cb) cb(coachLoadState === "loaded");
+  });
+}
+function syncCoachToggleUI() {
+  var btn = $("#p-coach-toggle");
+  var active = !!(window.PYQ_REASONING_COACH && window.PYQ_REASONING_COACH.isEnabled());
+  if (btn) {
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+    btn.classList.toggle("primary", active);
+    btn.textContent = active ? "\uD83E\uDDE0 Guided Coach: On" : "\uD83E\uDDE0 Guided Coach: Off";
+  }
+}
+on($("#p-coach-toggle"), "click", function () {
+  ensureCoachModule(function (ok) {
+    if (!ok) { toast("Could not load js/reasoning_coach.js (standalone mode). Classic Practice continues normally."); return; }
+    var next = !window.PYQ_REASONING_COACH.isEnabled();
+    window.PYQ_REASONING_COACH.setEnabled(next);
+    syncCoachToggleUI();
+    if (next) {
+      window.PYQ_REASONING_COACH.ensurePilotLoaded(function () { renderPracticeList(); });
+    } else {
+      renderPracticeList();
+    }
+  });
+});
+on($("#p-pilot25"), "click", function () {
+  ensureCoachModule(function (ok) {
+    if (!ok) { toast("Could not load js/reasoning_coach.js (standalone mode)."); return; }
+    window.PYQ_REASONING_COACH.ensurePilotLoaded(function (pok) {
+      if (!pok) { toast("Could not load data/reasoning_pilot.js (standalone mode)."); return; }
+      window.PYQ_REASONING_COACH.setEnabled(true);
+      coachFilterActive = true;
+      syncCoachToggleUI();
+      applyPracticeFilters();
+      toast("Showing Guided Pilot (25 reviewed MCQs). Click Reset filters to exit.");
+    });
+  });
+});
+
 function matchesFilters(id, f) {
   var q = getQ(id);
   if (!q) return false;
+  if (coachFilterActive && window.PYQ_REASONING_COACH && !window.PYQ_REASONING_COACH.hasPilot(id)) return false;
   if (f.examFolder && q.exam_folder !== f.examFolder) return false;
   if (f.test && q.test !== f.test) return false;
   if (f.subject && q.subject !== f.subject) return false;
@@ -1138,6 +1225,7 @@ function applyPracticeFilters() {
 });
 on($("#p-search"), "input", debounce(applyPracticeFilters, 250));
 on($("#p-reset"), "click", function () {
+  coachFilterActive = false;
   ["#p-exam", "#p-test", "#p-subject", "#p-year"].forEach(function (s) { if ($(s)) $(s).value = ""; });
   if ($("#p-status")) $("#p-status").value = "all";
   if ($("#p-search")) $("#p-search").value = "";
@@ -1297,7 +1385,7 @@ function renderQuestionCard(id, opts) {
   var actions = el("div", { class: "card-actions" });
   var starBtn = el("button", { class: "btn sm", "aria-pressed": p.bookmarked ? "true" : "false" },
     [p.bookmarked ? "\u2605 Bookmarked" : "\u2606 Bookmark"]);
-  on(starBtn, "click", function () { p.bookmarked = !p.bookmarked; saveProgress(); renderPracticeList(); });
+  on(starBtn, "click", function () { p.bookmarked = !p.bookmarked; saveProgress(); if (!patchQuestionCard(id)) renderPracticeList(); });
   actions.appendChild(starBtn);
 
   var noteBtn = el("button", { class: "btn sm" }, ["\uD83D\uDCDD Note"]);
@@ -1325,7 +1413,7 @@ function renderQuestionCard(id, opts) {
     on(retryBtn, "click", function () {
       var bookmarked = progress[id].bookmarked;
       progress[id] = { selected: null, answered: false, correct: null, bookmarked: bookmarked };
-      saveProgress(); renderPracticeList();
+      saveProgress(); if (!patchQuestionCard(id)) renderPracticeList();
     });
     actions.appendChild(retryBtn);
   }
@@ -1353,7 +1441,22 @@ function renderQuestionCard(id, opts) {
   card.appendChild(flagForm);
   on(flagBtn, "click", function () { flagForm.classList.toggle("open"); });
 
+  if (window.PYQ_REASONING_COACH && window.PYQ_REASONING_COACH.isEnabled()) {
+    window.PYQ_REASONING_COACH.decorateCard(card, id, {
+      q: q, prog: p, el: el, on: on,
+      refreshCard: function (qid) { if (!patchQuestionCard(qid)) renderPracticeList(); }
+    });
+  }
+
   return card;
+}
+
+function patchQuestionCard(id) {
+  var existing = document.getElementById("qcard-" + id);
+  if (!existing || !existing.parentNode) return false;
+  var fresh = renderQuestionCard(id);
+  existing.parentNode.replaceChild(fresh, existing);
+  return true;
 }
 
 function selectOption(id, letter) {
@@ -1367,7 +1470,7 @@ function selectOption(id, letter) {
   if (p.correct) { streaks.streak++; if (streaks.streak > streaks.bestStreak) streaks.bestStreak = streaks.streak; }
   else { streaks.streak = 0; }
   saveProgress(); saveStreaks();
-  renderPracticeList();
+  patchQuestionCard(id);
 }
 
 function renderPracticeList() {
