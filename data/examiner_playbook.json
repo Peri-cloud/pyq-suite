@@ -1,6 +1,6 @@
 {
-  "schema": "pyq-examiner-playbook-v1",
-  "generated_at": "2026-12-25T09:07:37Z",
+  "schema": "pyq-examiner-playbook-v2",
+  "generated_at": "2026-12-25T09:47:13Z",
   "source_sha256": "216e4cbc75c822a1cd8301257cd07cc3992dccc91b54e5ac8fcb6ae0bb5c379a",
   "denominator": 20812,
   "excluded_practice_sets": 8801,
@@ -2430,5 +2430,602 @@
         "Check enzyme/pathway compartment (glycolysis = cytosol; TCA/β-ox = mitochondria)."
       ]
     }
-  ]
+  ],
+  "match_the_following": {
+    "total_mtf": 332,
+    "pct_of_historical": 1.6,
+    "parsed_matrix_count": 321,
+    "mismatched_inversion_count": 3,
+    "denominator": 20812,
+    "excluded_practice_sets": 8801,
+    "exam_breakdown": [
+      {
+        "exam": "GATE",
+        "exam_folder": "GATE",
+        "mtf_count": 225,
+        "exam_total": 1278,
+        "pct": 17.6,
+        "drill_ids": [
+          19574,
+          19575,
+          19648,
+          19649,
+          19650,
+          19651,
+          19652,
+          19653,
+          19654,
+          19656,
+          19657,
+          19733,
+          19819,
+          19827,
+          20245,
+          20257,
+          20260,
+          20262,
+          20399,
+          20400,
+          20401,
+          20402,
+          20403,
+          20404,
+          20405
+        ]
+      },
+      {
+        "exam": "GPAT",
+        "exam_folder": "GPAT",
+        "mtf_count": 68,
+        "exam_total": 2275,
+        "pct": 3.0,
+        "drill_ids": [
+          17392,
+          17402,
+          17417,
+          17433,
+          17448,
+          17453,
+          17455,
+          17499,
+          17508,
+          17542,
+          17605,
+          17646,
+          17654,
+          17662,
+          17666,
+          17682,
+          17688,
+          17690,
+          17692,
+          17723,
+          17739,
+          17770,
+          17783,
+          17794,
+          17800
+        ]
+      },
+      {
+        "exam": "CHHATTISGARH",
+        "exam_folder": "CHHATTISGARH PHARMACIST",
+        "mtf_count": 11,
+        "exam_total": 200,
+        "pct": 5.5,
+        "drill_ids": [
+          16282,
+          16275,
+          16292,
+          16310,
+          16313,
+          16318,
+          16323,
+          16331,
+          16332,
+          16349,
+          16359
+        ]
+      },
+      {
+        "exam": "ESIC",
+        "exam_folder": "ESIC PHARMACIST",
+        "mtf_count": 5,
+        "exam_total": 688,
+        "pct": 0.7,
+        "drill_ids": [
+          3171,
+          3181,
+          3189,
+          3199,
+          3213
+        ]
+      },
+      {
+        "exam": "NHM",
+        "exam_folder": "NHM PHARMACIST",
+        "mtf_count": 5,
+        "exam_total": 428,
+        "pct": 1.2,
+        "drill_ids": [
+          5975,
+          6016,
+          6070,
+          6085,
+          5978
+        ]
+      },
+      {
+        "exam": "RAJASTHAN",
+        "exam_folder": "RAJASTHAN PHARMACIST",
+        "mtf_count": 5,
+        "exam_total": 776,
+        "pct": 0.6,
+        "drill_ids": [
+          10812,
+          10817,
+          10821,
+          10831,
+          10842
+        ]
+      },
+      {
+        "exam": "AIIMS",
+        "exam_folder": "AIIMS PHARMACIST",
+        "mtf_count": 4,
+        "exam_total": 616,
+        "pct": 0.6,
+        "drill_ids": [
+          1263,
+          1264,
+          1283,
+          1335
+        ]
+      },
+      {
+        "exam": "DSSSB",
+        "exam_folder": "DSSSB (DELHI) PHARMACIST",
+        "mtf_count": 3,
+        "exam_total": 1379,
+        "pct": 0.2,
+        "drill_ids": [
+          4723,
+          4869,
+          4759
+        ]
+      },
+      {
+        "exam": "OSSC & OSSSC",
+        "exam_folder": "OSSC & OSSSC (ODISHA) PHARMACIST",
+        "mtf_count": 2,
+        "exam_total": 625,
+        "pct": 0.3,
+        "drill_ids": [
+          13156,
+          13233
+        ]
+      },
+      {
+        "exam": "RAILWAY(RRB)",
+        "exam_folder": "RAILWAY(RRB) PHARMACIST",
+        "mtf_count": 1,
+        "exam_total": 1000,
+        "pct": 0.1,
+        "drill_ids": [
+          927
+        ]
+      },
+      {
+        "exam": "GUJARAT",
+        "exam_folder": "GUJARAT PHARMACIST",
+        "mtf_count": 1,
+        "exam_total": 794,
+        "pct": 0.1,
+        "drill_ids": [
+          13725
+        ]
+      },
+      {
+        "exam": "KARNATAKA",
+        "exam_folder": "KARNATAKA PHARMACIST",
+        "mtf_count": 1,
+        "exam_total": 100,
+        "pct": 1.0,
+        "drill_ids": [
+          14882
+        ]
+      },
+      {
+        "exam": "UP",
+        "exam_folder": "UP PHARMACIST",
+        "mtf_count": 1,
+        "exam_total": 459,
+        "pct": 0.2,
+        "drill_ids": [
+          15512
+        ]
+      }
+    ],
+    "elimination_math": {
+      "golden_column_count": 191,
+      "golden_column_pct": 59.5,
+      "one_anchor_solves_100_count": 294,
+      "one_anchor_solves_100_pct": 91.6,
+      "one_anchor_elims_ge2_pct": 100.0,
+      "avg_wrong_eliminated_by_1_pair": 2.47,
+      "best_anchor_avg_eliminated": 2.92,
+      "two_anchors_solve_100_pct": 99.4,
+      "any_two_pairs_avg_solve_pct": 89.5
+    },
+    "trap_breakdown": [
+      {
+        "id": "golden_column_instant",
+        "title": "Golden Column (1-Pair Instant Solve)",
+        "count": 191,
+        "pct": 59.5,
+        "why_it_traps": "Candidates waste 60–90 seconds solving all 4 pairs from top to bottom even when one letter has 4 distinct codes.",
+        "counter_move": "Scan the options VERTICALLY first to find the column with 4 different values — solving that ONE pair locks the answer immediately.",
+        "drill_ids": [
+          4723,
+          5975,
+          6016,
+          6085,
+          14882,
+          16282,
+          17402,
+          17499,
+          17542,
+          17646,
+          17654,
+          17662,
+          17666,
+          17688,
+          17770,
+          17783,
+          17800,
+          17864,
+          17901,
+          17925,
+          17939,
+          17957,
+          18394,
+          18443,
+          18521
+        ]
+      },
+      {
+        "id": "asymmetric_4x5",
+        "title": "Asymmetric 4×5 Decoy Column",
+        "count": 141,
+        "pct": 43.9,
+        "why_it_traps": "Column II has 5+ options for 4 items, so process-of-elimination 'leftover matching' fails.",
+        "counter_move": "Never assign the last item by default; verify your 1–2 anchor pairs strictly from the options and test the remaining pair explicitly.",
+        "drill_ids": [
+          5975,
+          6016,
+          14882,
+          17646,
+          17654,
+          17662,
+          17666,
+          17688,
+          17723,
+          17770,
+          17803,
+          17840,
+          17901,
+          17925,
+          17943,
+          17950,
+          18769,
+          20399,
+          20400,
+          20401,
+          20402,
+          20403,
+          20404,
+          20405,
+          20406
+        ]
+      },
+      {
+        "id": "swap_pair_twin",
+        "title": "Swap-Pair Near-Twin Distractor",
+        "count": 106,
+        "pct": 33.0,
+        "why_it_traps": "A trap option matches the key on N−2 pairs and swaps only the last 2 items, catching candidates who stop after 1–2 easy matches.",
+        "counter_move": "When 2 options survive your first anchor, do NOT re-read solved pairs — jump straight to the exact differing pair to break the tie.",
+        "drill_ids": [
+          4869,
+          6016,
+          6070,
+          6085,
+          17392,
+          17402,
+          17417,
+          17433,
+          17448,
+          17453,
+          17455,
+          17508,
+          17542,
+          17666,
+          17682,
+          17690,
+          17692,
+          17794,
+          17864,
+          17880,
+          17935,
+          17966,
+          18532,
+          18674,
+          18683
+        ]
+      },
+      {
+        "id": "mismatched_inversion",
+        "title": "Mismatched / Incorrectly Matched Inversion",
+        "count": 3,
+        "pct": 0.9,
+        "why_it_traps": "Stem flips polarity ('NOT correctly matched' / 'incorrectly matched') so 3 pairs are valid and 1 is wrong.",
+        "counter_move": "Treat like a NOT/EXCEPT question: mark T/F beside every single pair before selecting the odd false match.",
+        "drill_ids": [
+          15512,
+          18052,
+          927
+        ]
+      }
+    ],
+    "notation_formats": [
+      {
+        "format": "1-a / 2-b",
+        "count": 156,
+        "pct": 48.6
+      },
+      {
+        "format": "P-1 / Q-2",
+        "count": 85,
+        "pct": 26.5
+      },
+      {
+        "format": "Parenthesized / Positional",
+        "count": 36,
+        "pct": 11.2
+      },
+      {
+        "format": "A-i / B-ii",
+        "count": 24,
+        "pct": 7.5
+      },
+      {
+        "format": "Other / Mixed",
+        "count": 17,
+        "pct": 5.3
+      },
+      {
+        "format": "i-E / ii-D",
+        "count": 3,
+        "pct": 0.9
+      }
+    ],
+    "topic_archetypes": [
+      {
+        "id": "drug_moa_class",
+        "label": "Drug – MOA / Class",
+        "count": 29,
+        "pct": 8.7,
+        "drill_ids": [
+          14882,
+          18052,
+          18532,
+          18769,
+          20245,
+          20406,
+          20424,
+          20446,
+          20479,
+          20500,
+          20509,
+          20513,
+          20560,
+          20564,
+          20622,
+          20627,
+          20744,
+          20804,
+          20807,
+          20810,
+          17316,
+          17963,
+          20247,
+          16310,
+          19743
+        ]
+      },
+      {
+        "id": "analysis_instrumentation",
+        "label": "Analysis / Instrumentation",
+        "count": 34,
+        "pct": 10.2,
+        "drill_ids": [
+          5975,
+          6070,
+          6085,
+          16282,
+          17646,
+          17666,
+          17690,
+          18394,
+          18443,
+          19733,
+          20474,
+          20503,
+          20562,
+          20570,
+          20617,
+          20620,
+          20681,
+          20693,
+          20739,
+          10812,
+          16275,
+          16292,
+          16310,
+          16313,
+          16318
+        ]
+      },
+      {
+        "id": "disease_test_doc",
+        "label": "Disease / Test / DOC",
+        "count": 24,
+        "pct": 7.2,
+        "drill_ids": [
+          6070,
+          6085,
+          17542,
+          18521,
+          20262,
+          20404,
+          20406,
+          20505,
+          20506,
+          20565,
+          20619,
+          20621,
+          20626,
+          20682,
+          20690,
+          20691,
+          20615,
+          16331,
+          16349,
+          16359,
+          18044,
+          18048,
+          19743,
+          20107
+        ]
+      },
+      {
+        "id": "dosage_excipient_equip",
+        "label": "Dosage Form / Excipient / Equipment",
+        "count": 17,
+        "pct": 5.1,
+        "drill_ids": [
+          20449,
+          20478,
+          20508,
+          20571,
+          20574,
+          20616,
+          20631,
+          20681,
+          20683,
+          20685,
+          20688,
+          20754,
+          16292,
+          16318,
+          18120,
+          19655,
+          19825
+        ]
+      },
+      {
+        "id": "pharmacognosy_plant",
+        "label": "Pharmacognosy / Plant – Family",
+        "count": 26,
+        "pct": 7.8,
+        "drill_ids": [
+          4723,
+          17499,
+          17864,
+          18948,
+          19648,
+          19649,
+          19733,
+          20400,
+          20422,
+          20424,
+          20472,
+          20475,
+          20476,
+          20512,
+          20561,
+          20565,
+          20566,
+          20629,
+          20630,
+          20631,
+          20632,
+          20678,
+          20690,
+          20793,
+          19738
+        ]
+      },
+      {
+        "id": "law_schedule_act",
+        "label": "Law / Schedule / Act",
+        "count": 9,
+        "pct": 2.7,
+        "drill_ids": [
+          17417,
+          20477,
+          20557,
+          20628,
+          20680,
+          20795,
+          20808,
+          18048,
+          19818
+        ]
+      },
+      {
+        "id": "antidote_toxicity",
+        "label": "Antidote / Toxicity / Poisoning",
+        "count": 8,
+        "pct": 2.4,
+        "drill_ids": [
+          18567,
+          20403,
+          20407,
+          20514,
+          20570,
+          20628,
+          16313,
+          16332
+        ]
+      }
+    ],
+    "tackle_steps": [
+      {
+        "step": 1,
+        "title": "Scan Options Vertically (NOT Column I Top-to-Bottom)",
+        "detail": "Look down A/B/C/D for each key before solving anything. Check whether Column II has 5+ values (59.5% of parsed MTFs have a Golden Column)."
+      },
+      {
+        "step": 2,
+        "title": "Spot the Golden Column (4 Distinct Values)",
+        "detail": "In 91.6% of parsed MTFs (294/321), solving ONE single best pair uniquely locks the answer — eliminating all 3 wrong options instantly."
+      },
+      {
+        "step": 3,
+        "title": "Solve Your Highest-Certainty Anchor First",
+        "detail": "Even ONE random pair eliminates 2.47/3 wrong options on average (and your best anchor reaches 2.92/3; ≥2 wrong eliminated in 100.0% of matrices)."
+      },
+      {
+        "step": 4,
+        "title": "Break Swap-Pair Ties Directly",
+        "detail": "Best 2 anchors solve 100% of 99.4% of matrices (any random 2 pairs solve 89.5%). In 106 swap-pair twins, jump straight to the exact 2 differing keys."
+      },
+      {
+        "step": 5,
+        "title": "Watch 4×5 Leftovers & Inversion Stems",
+        "detail": "In 141 asymmetric 4×5 decoy questions, leftover elimination fails. Also verify polarity in 'incorrectly/not correctly matched' stems (3 rows)."
+      }
+    ]
+  }
 }

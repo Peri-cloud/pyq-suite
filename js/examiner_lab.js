@@ -586,6 +586,113 @@
     container.appendChild(varCard);
   }
 
+  function renderMatchTab(container, ctx, pb) {
+    var el = ctx.el;
+    var mtf = pb && pb.match_the_following;
+    if (!mtf) {
+      container.appendChild(el("div", { "class": "ex-warn" }, ["Match-the-Following playbook data not loaded (standalone mode or older examiner_playbook.js)."]));
+      return;
+    }
+    var em = mtf.elimination_math || {};
+    container.appendChild(el("div", { "class": "ex-disclosure" }, [
+      "Historical MTFs: n = " + mtf.total_mtf + " / " + mtf.denominator + " (" + mtf.pct_of_historical + "%) · " +
+      "Parsed option matrices: " + mtf.parsed_matrix_count + " · Mismatched/inversion stems: " + mtf.mismatched_inversion_count + " · " +
+      "Excluded PHARMATEST.IN practice sets: " + mtf.excluded_practice_sets + " · AI variants excluded: true"
+    ]));
+
+    /* 1. Elimination Math KPI Strip */
+    var kpis = [
+      ["Total MTFs", String(mtf.total_mtf) + " (" + mtf.parsed_matrix_count + " parsed)"],
+      ["Golden Column", em.golden_column_pct + "% (" + em.golden_column_count + ")"],
+      ["1-Anchor 100% Solve", em.one_anchor_solves_100_pct + "%"],
+      ["2-Anchor 100% Solve", em.two_anchors_solve_100_pct + "%"],
+      ["Avg Wrong Elim (1 Pair)", em.avg_wrong_eliminated_by_1_pair + " / 3"]
+    ];
+    var kGrid = el("div", { "class": "an-kpis" }, []);
+    kpis.forEach(function (k) {
+      kGrid.appendChild(el("div", { "class": "an-kpi" }, [
+        el("strong", {}, [k[1]]),
+        el("span", {}, [k[0]])
+      ]));
+    });
+    container.appendChild(kGrid);
+
+    /* 2. 5-Step Tackle Protocol */
+    var sCard = el("div", { "class": "ex-card" }, [
+      el("h2", {}, ["5-Step Match-the-Following Tackle Protocol"]),
+      el("p", { "class": "subtle", style: "margin:0 0 8px;" }, ["Evidence-based vertical-scan & anchor-elimination workflow grounded directly in the mined option matrices."])
+    ]);
+    (mtf.tackle_steps || []).forEach(function (st) {
+      sCard.appendChild(el("div", { "class": "ex-pb-card" }, [
+        el("div", { "class": "ex-pb-line" }, [el("strong", {}, ["Step " + st.step + ": " + st.title])]),
+        el("div", { "class": "ex-pb-line subtle" }, [st.detail])
+      ]));
+    });
+    container.appendChild(sCard);
+
+    /* 3. Trap & Pattern Cards with Drill Buttons */
+    var trCard = el("div", { "class": "ex-card" }, [
+      el("h2", {}, ["Match-the-Following Traps & Instant-Solve Patterns"])
+    ]);
+    (mtf.trap_breakdown || []).forEach(function (t) {
+      var isDanger = (t.id === "asymmetric_4x5" || t.id === "swap_pair_twin" || t.id === "mismatched_inversion");
+      trCard.appendChild(el("div", { "class": "ex-pb-card" + (isDanger ? " conflict" : "") }, [
+        el("div", { "class": "ex-fam-head" }, [
+          el("strong", {}, [t.title]),
+          el("span", { "class": "ex-badge" + (isDanger ? " conflict" : "") }, [t.count + " MTFs (" + t.pct + "%)"])
+        ]),
+        el("div", { "class": "ex-pb-line" }, [el("strong", {}, ["Why it traps: "]), t.why_it_traps]),
+        el("div", { "class": "ex-pb-line" }, [el("strong", {}, ["Counter-move: "]), t.counter_move]),
+        el("div", { style: "margin-top:6px;" }, [drillButton(ctx, "Drill These MTFs: " + t.title, t.drill_ids)])
+      ]));
+    });
+    container.appendChild(trCard);
+
+    /* 4. Exam & Notation Breakdown */
+    var exCard = el("div", { "class": "ex-card" }, [
+      el("h2", {}, ["Exam Breakdown & Notation Formats"])
+    ]);
+    var eTbl = el("table", { "class": "an-table" }, [
+      el("thead", {}, [el("tr", {}, [el("th", {}, ["Exam"]), el("th", {}, ["MTFs"]), el("th", {}, ["Exam Total"]), el("th", {}, ["%"]), el("th", {}, ["Drill"])])])
+    ]);
+    var etb = el("tbody", {}, []);
+    (mtf.exam_breakdown || []).slice(0, 12).forEach(function (e) {
+      etb.appendChild(el("tr", {}, [
+        el("td", {}, [el("strong", {}, [e.exam])]),
+        el("td", {}, [String(e.mtf_count)]),
+        el("td", {}, [String(e.exam_total)]),
+        el("td", {}, [e.pct + "%"]),
+        el("td", {}, [drillButton(ctx, "Drill " + e.exam, e.drill_ids)])
+      ]));
+    });
+    eTbl.appendChild(etb);
+    exCard.appendChild(eTbl);
+
+    var nWrap = el("div", { "class": "tel-cal-row", style: "margin-top:10px;" }, []);
+    (mtf.notation_formats || []).forEach(function (nf) {
+      nWrap.appendChild(el("span", { "class": "ex-badge" }, [nf.format + ": " + nf.count + " (" + nf.pct + "%)"]));
+    });
+    exCard.appendChild(nWrap);
+    container.appendChild(exCard);
+
+    /* 5. Topic Archetypes with One-Tap Drills */
+    var aCard = el("div", { "class": "ex-card" }, [
+      el("h2", {}, ["Topic Archetypes (One-Tap MTF Drills)"])
+    ]);
+    var aGrid = el("div", { "class": "ex-compare-grid" }, []);
+    (mtf.topic_archetypes || []).forEach(function (a) {
+      aGrid.appendChild(el("div", { "class": "ex-cmp-col" }, [
+        el("div", { "class": "ex-fam-head" }, [
+          el("strong", {}, [a.label]),
+          el("span", { "class": "ex-badge" }, [a.count + " (" + a.pct + "%)"])
+        ]),
+        el("div", { style: "margin-top:6px;" }, [drillButton(ctx, "Drill Archetype: " + a.label, a.drill_ids)])
+      ]));
+    });
+    aCard.appendChild(aGrid);
+    container.appendChild(aCard);
+  }
+
   function render(container, ctx) {
     var el = ctx.el, on = ctx.on;
     container.innerHTML = "";
@@ -599,14 +706,15 @@
     var idx = window.PYQ_EXAMINER_INDEX;
     var pb = (loadFlags.pb === "loaded" && window.PYQ_EXAMINER_PLAYBOOK) ? window.PYQ_EXAMINER_PLAYBOOK : null;
 
-    /* 5 Sub-Tabs */
+    /* 6 Sub-Tabs */
     var tabs = el("div", { "class": "syl-tabs ex-subtabs", role: "tablist", "aria-label": "Examiner Lab sections" }, []);
     [
       ["overview", "1. Overview & A/B/C/D"],
       ["framing", "2. How Questions Are Framed"],
       ["traps", "3. Trap Words & Option Rules"],
       ["playbook", "4. Elimination Playbook"],
-      ["transforms", "5. Transformations & AI Variants"]
+      ["transforms", "5. Transformations & AI Variants"],
+      ["match", "6. Match-the-Following Lab"]
     ].forEach(function (pair) {
       var b = el("button", {
         "class": "btn sm" + (state.activeTab === pair[0] ? " primary" : ""),
@@ -626,6 +734,8 @@
       renderTrapsTab(container, ctx, pb);
     } else if (state.activeTab === "playbook") {
       renderPlaybookTab(container, ctx, pb);
+    } else if (state.activeTab === "match") {
+      renderMatchTab(container, ctx, pb);
     } else {
       renderFilterBar(container, ctx, idx);
       renderTransformsTab(container, ctx, idx, compute(idx));

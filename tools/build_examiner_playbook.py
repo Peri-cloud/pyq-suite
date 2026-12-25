@@ -214,6 +214,346 @@ SUBJECT_CHEAT_CARDS = [
 ]
 
 
+# =============================================================================
+# Match-the-Following (MTF) Parser & Elimination Math Engine
+# =============================================================================
+RX_MTF_STEM_BROAD = re.compile(
+    r"(match\s+(?:the\s+)?(?:following|list|column|group|pair|item)|"
+    r"list\s*[-– ]?i\b.*list\s*[-– ]?(?:ii|2)\b|"
+    r"column\s*[-– ]?(?:i|1|a)\b.*column\s*[-– ]?(?:ii|2|b)\b|"
+    r"group\s*[-– ]?(?:i|1|a)\b.*group\s*[-– ]?(?:ii|2|b)\b|"
+    r"(?:incorrectly|not\s+correctly|wrongly)\s+matched)",
+    re.I | re.S,
+)
+RX_MTF_INVERSION = re.compile(
+    r"((?:not\s+correctly|incorrectly|wrongly|mis)\s*[- ]?matched|"
+    r"incorrect\s+(?:match|pair)|which\s+pair\s+is\s+(?:not\s+correct|incorrect))",
+    re.I,
+)
+RX_MTF_PAIR = re.compile(
+    r"(?:^|[,;&\s]|and\s+)"
+    r"(?:\(?\s*(P|Q|R|S|T|IV|III|II|I|V|iv|iii|ii|i|v|[1-5]|[A-Ea-e])\s*\)?)"
+    r"\s*(?:[-–—:=]\s*|\(\s*|\[\s*|\s+\(\s*)"
+    r"(?:\(\s*|\[\s*)?"
+    r"(IV|III|II|I|V|iv|iii|ii|i|v|[1-5]|[A-Za-z]{1,2})"
+    r"(?:\s*[\)\]])?",
+)
+RX_MTF_POS_TOKEN = re.compile(r"\(\s*(IV|III|II|I|V|iv|iii|ii|i|v|[1-5]|[A-Ea-e])\s*\)")
+
+MTF_ARCHETYPES = [
+    ("drug_moa_class", "Drug \u2013 MOA / Class", re.compile(r"\b(agonist|antagonist|inhibitor|blocker|receptor|mechanism|class|beta|ace|nsaid|antibiotic|opioid|cholinergic|adrenergic|diuretic|statin|enzyme)\b", re.I)),
+    ("analysis_instrumentation", "Analysis / Instrumentation", re.compile(r"\b(chromatograph|hplc|glc|tlc|spectro|uv|ir\b|nmr|mass|titration|indicator|wavelength|fluorim|potentiom|electrode|absorbance|column|detector)\b", re.I)),
+    ("disease_test_doc", "Disease / Test / DOC", re.compile(r"\b(disease|syndrome|fever|malaria|tb\b|tuberculosis|cancer|tumor|test\b|diagnosis|deficiency|vitamin|hormone|diabetes|hypertension|asthma|ulcer|anemia)\b", re.I)),
+    ("dosage_excipient_equip", "Dosage Form / Excipient / Equipment", re.compile(r"\b(tablet|capsule|ointment|emulsion|suspension|syrup|suppository|binder|disintegrant|lubricant|preservative|emulsifier|surfactant|coating|mill\b|dryer|autoclave|filter|steriliz|packaging|glass|hlb|viscosity)\b", re.I)),
+    ("pharmacognosy_plant", "Pharmacognosy / Plant \u2013 Family", re.compile(r"\b(alkaloid|glycoside|family|plant|crude|source|leaf|leaves|bark|root|rhizome|seed|oil|tannin|resin|gum|saponin|senna|cinchona|digitalis|belladonna|opium|ergot|rauwolfia|vinca|clove|ginger)\b", re.I)),
+    ("law_schedule_act", "Law / Schedule / Act", re.compile(r"\b(schedule|act\b|rules?\b|form\s+\d|patent|ndps|pharmacy\s+act|cosmetics|narcotic|inspector|dtab|pci|section|year|licence|license)\b", re.I)),
+    ("antidote_toxicity", "Antidote / Toxicity / Poisoning", re.compile(r"\b(antidote|poison|toxic|overdose|chelat|atropine|naloxone|flumazenil|protamine|dimercaprol|edta|desferrioxamine|penicillamine|methylene\s+blue|cyanide|lead|mercury|arsenic|organophosph)\b", re.I)),
+]
+
+
+def _classify_notation(sample_a, mode):
+    if mode == "positional":
+        return "Parenthesized / Positional"
+    t = sample_a.strip()
+    if re.search(r"\([A-Za-z0-9]+\)", t) or re.search(r"\[[A-Za-z0-9]+\]", t):
+        return "Parenthesized / Positional"
+    if re.search(r"\bP\s*[-–:=]\s*\w", t):
+        return "P-1 / Q-2"
+    if re.search(r"\b1\s*[-–:=]\s*[A-Za-z]", t):
+        return "1-a / 2-b"
+    if re.search(r"\b[A-D]\s*[-–:=]\s*(?:i|ii|iii|iv|v)\b", t, re.I):
+        return "A-i / B-ii"
+    if re.search(r"\b(?:i|ii|iii|iv|v)\s*[-–:=]\s*[A-Ea-e]\b", t, re.I):
+        return "i-E / ii-D"
+    return "Other / Mixed"
+
+
+def parse_mtf_option(text):
+    """Parse a Match-the-Following option string into ({KEY: VAL}, mode) or (None, None)."""
+    raw = (text or "").strip()
+    if not raw or len(raw) > 85:
+        return None, None
+    # Strip leading option label echo like "(a)A-I..." or "(b) ..."
+    cleaned = re.sub(r"^\([a-dA-D]\)\s*", "", raw)
+    cleaned = cleaned.replace("\u2013", "-").replace("\u2014", "-").replace(";", ",")
+
+    # Check positional tuple first: e.g. "(iii) (v) (i) (ii)"
+    if re.fullmatch(r"(?:\s*\(\s*(?:IV|III|II|I|V|iv|iii|ii|i|v|[1-5]|[A-Ea-e])\s*\)\s*[,; ]*){3,5}", cleaned):
+        toks = RX_MTF_POS_TOKEN.findall(cleaned)
+        if 3 <= len(toks) <= 5:
+            return {str(i + 1): tok.upper() for i, tok in enumerate(toks)}, "positional"
+
+    # Explicit key-value pairs (handles P-2, Q-1 / 1-(iii), 2-(ii) / P(II), Q(I) / 1-[T], 2-[P] / a-3; b-1)
+    pairs = {}
+    # Special case: OCR dropped first key e.g. "iv, B-iii, C-ii, D-I"
+    if re.match(r"^(?:iv|iii|ii|i|v|[1-5])\s*,\s*B\s*[-:=]", cleaned, re.I):
+        first = re.match(r"^([A-Za-z0-9]+)\s*,", cleaned).group(1)
+        cleaned = "A-" + cleaned
+    for m in RX_MTF_PAIR.finditer(cleaned):
+        k = m.group(1).upper()
+        v = m.group(2).upper()
+        pairs[k] = v
+    if 3 <= len(pairs) <= 5:
+        # Reject bogus prose matches where a key equals a value across all pairs like words
+        return pairs, "kv"
+    return None, None
+
+
+def _pick_mtf_drills(rows, limit=25):
+    clean_exp = [r["id"] for r in rows if is_clean_drillable(r) and (r.get("explanation") or "").strip()]
+    clean_any = [r["id"] for r in rows if is_clean_drillable(r)]
+    any_hist = [r["id"] for r in rows]
+    seen, out = set(), []
+    for bucket in (clean_exp, clean_any, any_hist):
+        for qid in bucket:
+            if qid not in seen:
+                seen.add(qid)
+                out.append(qid)
+                if len(out) >= limit:
+                    return out
+    return out
+
+
+def build_match_the_following(hist):
+    import itertools
+    import collections
+
+    N = len(hist)
+    mtf_rows = []
+    parsed_items = []  # (row, {opt_letter: dict}, keys, notation)
+    inv_rows = []
+
+    for r in hist:
+        q = r.get("question") or ""
+        is_stem = bool(RX_MTF_STEM_BROAD.search(q))
+        parsed_opts = {}
+        modes = set()
+        for k in "ABCD":
+            d, md = parse_mtf_option(r.get(k) or "")
+            if d:
+                parsed_opts[k] = d
+                modes.add(md)
+        all4_parsed = (
+            len(parsed_opts) == 4
+            and len({tuple(sorted(parsed_opts[k].keys())) for k in "ABCD"}) == 1
+        )
+        # Require either MTF stem or valid 4-option matrix (avoids prose false positives)
+        if not is_stem and not all4_parsed:
+            continue
+        # Avoid pure non-match prose like "Right to freedom : Articles 19-22" unless stem really says match
+        if is_stem and not all4_parsed and re.search(r"match\s+stick|match\s+box|cricket\s+match", q, re.I):
+            continue
+        mtf_rows.append(r)
+        if RX_MTF_INVERSION.search(q):
+            inv_rows.append(r)
+        if all4_parsed and r.get("answer") in ("A", "B", "C", "D"):
+            keys = sorted(parsed_opts["A"].keys())
+            mode = "positional" if "positional" in modes else "kv"
+            notation = _classify_notation(r.get("A") or "", mode)
+            parsed_items.append((r, parsed_opts, keys, notation))
+
+    # Elimination math over parsed matrices
+    P = len(parsed_items)
+    golden_rows = []
+    one_anchor_100 = 0
+    one_anchor_ge2 = 0
+    rand_1pair_elim_sum = 0.0
+    best_1pair_elim_sum = 0.0
+    two_anchor_100 = 0
+    any_2pair_solve_sum = 0.0
+    asym_rows = []
+    swap_rows = []
+    notation_counts = collections.Counter()
+
+    for r, M, keys, notation in parsed_items:
+        notation_counts[notation] += 1
+        ans = r["answer"]
+        wrongs = [L for L in "ABCD" if L != ans]
+
+        # Asymmetric 4x5 decoy (more distinct Column II values across options than Column I keys)
+        all_vals = set()
+        for L in "ABCD":
+            all_vals.update(M[L].values())
+        if len(all_vals) > len(keys):
+            asym_rows.append(r)
+
+        # Swap-pair twin (at least one wrong option agrees on N-2 keys, swaps the remaining 2)
+        is_swap = False
+        for w in wrongs:
+            diffs = [k for k in keys if M[w][k] != M[ans][k]]
+            if len(diffs) == 2:
+                k1, k2 = diffs
+                if M[w][k1] == M[ans][k2] and M[w][k2] == M[ans][k1]:
+                    is_swap = True
+                    break
+        if is_swap:
+            swap_rows.append(r)
+
+        # Golden column & 1-anchor stats
+        has_golden = any(len({M[L][k] for L in "ABCD"}) == 4 for k in keys)
+        if has_golden:
+            golden_rows.append(r)
+
+        elims_per_key = []
+        for k in keys:
+            elim = sum(1 for w in wrongs if M[w][k] != M[ans][k])
+            elims_per_key.append(elim)
+        best_elim = max(elims_per_key)
+        best_1pair_elim_sum += best_elim
+        rand_1pair_elim_sum += (sum(elims_per_key) / len(elims_per_key))
+        if best_elim == 3:
+            one_anchor_100 += 1
+        if best_elim >= 2:
+            one_anchor_ge2 += 1
+
+        # 2-anchor stats
+        combos = list(itertools.combinations(keys, 2))
+        if combos:
+            solved_combos = 0
+            for k1, k2 in combos:
+                elim2 = sum(1 for w in wrongs if M[w][k1] != M[ans][k1] or M[w][k2] != M[ans][k2])
+                if elim2 == 3:
+                    solved_combos += 1
+            if solved_combos > 0:
+                two_anchor_100 += 1
+            any_2pair_solve_sum += (solved_combos / len(combos))
+
+    def _pct(num, den):
+        return round(100.0 * num / den, 1) if den else 0.0
+
+    # Exam breakdown
+    by_ef_tot = collections.Counter(r["exam_folder"] for r in hist)
+    by_ef_mtf = collections.defaultdict(list)
+    for r in mtf_rows:
+        by_ef_mtf[r["exam_folder"]].append(r)
+    exam_breakdown = []
+    for ef, rows in sorted(by_ef_mtf.items(), key=lambda x: -len(x[1])):
+        et = by_ef_tot[ef]
+        short = ef.replace(" PHARMACIST", "").replace(" (DELHI)", "").replace(" (HIMACHAL PRADESH)", "").replace(" (MADHYA PRADESH)", "").replace(" (ODISHA)", "")
+        exam_breakdown.append({
+            "exam": short,
+            "exam_folder": ef,
+            "mtf_count": len(rows),
+            "exam_total": et,
+            "pct": _pct(len(rows), et),
+            "drill_ids": _pick_mtf_drills(rows, 25),
+        })
+
+    # Trap breakdown (4 requested cards)
+    trap_breakdown = [
+        {
+            "id": "golden_column_instant",
+            "title": "Golden Column (1-Pair Instant Solve)",
+            "count": len(golden_rows),
+            "pct": _pct(len(golden_rows), P),
+            "why_it_traps": "Candidates waste 60–90 seconds solving all 4 pairs from top to bottom even when one letter has 4 distinct codes.",
+            "counter_move": "Scan the options VERTICALLY first to find the column with 4 different values — solving that ONE pair locks the answer immediately.",
+            "drill_ids": _pick_mtf_drills(golden_rows, 25),
+        },
+        {
+            "id": "asymmetric_4x5",
+            "title": "Asymmetric 4\u00d75 Decoy Column",
+            "count": len(asym_rows),
+            "pct": _pct(len(asym_rows), P),
+            "why_it_traps": "Column II has 5+ options for 4 items, so process-of-elimination 'leftover matching' fails.",
+            "counter_move": "Never assign the last item by default; verify your 1–2 anchor pairs strictly from the options and test the remaining pair explicitly.",
+            "drill_ids": _pick_mtf_drills(asym_rows, 25),
+        },
+        {
+            "id": "swap_pair_twin",
+            "title": "Swap-Pair Near-Twin Distractor",
+            "count": len(swap_rows),
+            "pct": _pct(len(swap_rows), P),
+            "why_it_traps": "A trap option matches the key on N\u22122 pairs and swaps only the last 2 items, catching candidates who stop after 1–2 easy matches.",
+            "counter_move": "When 2 options survive your first anchor, do NOT re-read solved pairs — jump straight to the exact differing pair to break the tie.",
+            "drill_ids": _pick_mtf_drills(swap_rows, 25),
+        },
+        {
+            "id": "mismatched_inversion",
+            "title": "Mismatched / Incorrectly Matched Inversion",
+            "count": len(inv_rows),
+            "pct": _pct(len(inv_rows), len(mtf_rows)),
+            "why_it_traps": "Stem flips polarity ('NOT correctly matched' / 'incorrectly matched') so 3 pairs are valid and 1 is wrong.",
+            "counter_move": "Treat like a NOT/EXCEPT question: mark T/F beside every single pair before selecting the odd false match.",
+            "drill_ids": _pick_mtf_drills(inv_rows, 25),
+        },
+    ]
+
+    # Notation formats
+    notation_formats = [
+        {"format": fmt, "count": cnt, "pct": _pct(cnt, P)}
+        for fmt, cnt in notation_counts.most_common()
+    ]
+
+    # Topic archetypes (7 archetypes)
+    topic_archetypes = []
+    for aid, alabel, arx in MTF_ARCHETYPES:
+        matched = [r for r in mtf_rows if arx.search((r.get("question") or "") + " " + (r.get("explanation") or "")[:300])]
+        topic_archetypes.append({
+            "id": aid,
+            "label": alabel,
+            "count": len(matched),
+            "pct": _pct(len(matched), len(mtf_rows)),
+            "drill_ids": _pick_mtf_drills(matched, 25),
+        })
+
+    # Dynamic 5-step tackle protocol grounded in mined percentages
+    elim_math = {
+        "golden_column_count": len(golden_rows),
+        "golden_column_pct": _pct(len(golden_rows), P),
+        "one_anchor_solves_100_count": one_anchor_100,
+        "one_anchor_solves_100_pct": _pct(one_anchor_100, P),
+        "one_anchor_elims_ge2_pct": _pct(one_anchor_ge2, P),
+        "avg_wrong_eliminated_by_1_pair": round(rand_1pair_elim_sum / P, 2) if P else 0.0,
+        "best_anchor_avg_eliminated": round(best_1pair_elim_sum / P, 2) if P else 0.0,
+        "two_anchors_solve_100_pct": _pct(two_anchor_100, P),
+        "any_two_pairs_avg_solve_pct": round(100.0 * any_2pair_solve_sum / P, 1) if P else 0.0,
+    }
+
+    tackle_steps = [
+        {
+            "step": 1,
+            "title": "Scan Options Vertically (NOT Column I Top-to-Bottom)",
+            "detail": f"Look down A/B/C/D for each key before solving anything. Check whether Column II has 5+ values ({elim_math['golden_column_pct']}% of parsed MTFs have a Golden Column).",
+        },
+        {
+            "step": 2,
+            "title": "Spot the Golden Column (4 Distinct Values)",
+            "detail": f"In {elim_math['one_anchor_solves_100_pct']}% of parsed MTFs ({one_anchor_100}/{P}), solving ONE single best pair uniquely locks the answer — eliminating all 3 wrong options instantly.",
+        },
+        {
+            "step": 3,
+            "title": "Solve Your Highest-Certainty Anchor First",
+            "detail": f"Even ONE random pair eliminates {elim_math['avg_wrong_eliminated_by_1_pair']}/3 wrong options on average (and your best anchor reaches {elim_math['best_anchor_avg_eliminated']}/3; ≥2 wrong eliminated in {elim_math['one_anchor_elims_ge2_pct']}% of matrices).",
+        },
+        {
+            "step": 4,
+            "title": "Break Swap-Pair Ties Directly",
+            "detail": f"Best 2 anchors solve 100% of {elim_math['two_anchors_solve_100_pct']}% of matrices (any random 2 pairs solve {elim_math['any_two_pairs_avg_solve_pct']}%). In {len(swap_rows)} swap-pair twins, jump straight to the exact 2 differing keys.",
+        },
+        {
+            "step": 5,
+            "title": "Watch 4\u00d75 Leftovers & Inversion Stems",
+            "detail": f"In {len(asym_rows)} asymmetric 4\u00d75 decoy questions, leftover elimination fails. Also verify polarity in 'incorrectly/not correctly matched' stems ({len(inv_rows)} rows).",
+        },
+    ]
+
+    return {
+        "total_mtf": len(mtf_rows),
+        "pct_of_historical": _pct(len(mtf_rows), N),
+        "parsed_matrix_count": P,
+        "mismatched_inversion_count": len(inv_rows),
+        "denominator": N,
+        "excluded_practice_sets": 8801,
+        "exam_breakdown": exam_breakdown,
+        "elimination_math": elim_math,
+        "trap_breakdown": trap_breakdown,
+        "notation_formats": notation_formats,
+        "topic_archetypes": topic_archetypes,
+        "tackle_steps": tackle_steps,
+    }
+
+
 def load_bank(index_path):
     with open(index_path, "r", encoding="utf-8") as f:
         html = f.read()
@@ -352,8 +692,10 @@ def main():
             "drill_ids": pick,
         })
 
+    match_the_following = build_match_the_following(hist)
+
     payload = {
-        "schema": "pyq-examiner-playbook-v1",
+        "schema": "pyq-examiner-playbook-v2",
         "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source_sha256": sha,
         "denominator": N,
@@ -367,6 +709,7 @@ def main():
         "inn_drug_stems": inn_drug_stems,
         "elimination_methods": ELIMINATION_METHODS,
         "subject_cheat_cards": SUBJECT_CHEAT_CARDS,
+        "match_the_following": match_the_following,
     }
 
     data_dir = os.path.join(ROOT, "data")
@@ -391,6 +734,9 @@ def main():
         "inn_drug_stems": len(inn_drug_stems),
         "elimination_methods": len(ELIMINATION_METHODS),
         "subject_cheat_cards": len(SUBJECT_CHEAT_CARDS),
+        "mtf_total": match_the_following["total_mtf"],
+        "mtf_parsed": match_the_following["parsed_matrix_count"],
+        "mtf_math": match_the_following["elimination_math"],
     })
 
 
