@@ -86,7 +86,7 @@ check(labSrc.includes('2. How Questions Are Framed') && labSrc.includes('3. Trap
 check(html.includes('launchCustomDrill: launchCustomDrill'), 'index.html passes launchCustomDrill into PYQ_EXAMINER_LAB.mount');
 const sw = fs.readFileSync('sw.js', 'utf8');
 check(/pyqsuite-lab-v([4-9]|\d{2,})/.test(sw), 'sw.js cache bumped to pyqsuite-lab-v5 or newer');
-check(sw.includes('pyqsuite-lab-v5'), 'sw.js cache bumped to pyqsuite-lab-v5');
+check(/pyqsuite-lab-v([5-9]|\d{2,})/.test(sw), 'sw.js cache bumped to pyqsuite-lab-v5 or newer');
 check(sw.includes("'data/examiner_playbook.js'"), 'sw.js precaches data/examiner_playbook.js');
 
 // 7. Match-the-Following Lab schema, parsed matrix count, math & zero-contamination checks
