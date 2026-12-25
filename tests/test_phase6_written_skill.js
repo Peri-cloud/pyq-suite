@@ -56,6 +56,12 @@ for (const q of wb.questions) {
   markTiers.add(q.marks);
 }
 for (const m of [1, 2, 5, 10]) check(markTiers.has(m), `mark tier ${m} covered`);
+check(wb.questions.length >= 15, `written_bank has >= 15 prompts (got ${wb.questions.length})`);
+const tierCounts = {};
+for (const q of wb.questions) tierCounts[q.marks] = (tierCounts[q.marks] || 0) + 1;
+check((tierCounts[2] || 0) >= 5, `>= 5 two-mark prompts (got ${tierCounts[2] || 0})`);
+check((tierCounts[5] || 0) >= 4, `>= 4 five-mark prompts (got ${tierCounts[5] || 0})`);
+check((tierCounts[10] || 0) >= 3, `>= 3 ten-mark prompts (got ${tierCounts[10] || 0})`);
 check(officialCount === 0, `0 unofficial written rubrics labelled official (got ${officialCount})`);
 
 // 3. data/skill_stations.json & .js (all 15 NIT stations)

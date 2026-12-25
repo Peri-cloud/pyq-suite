@@ -132,6 +132,46 @@
       "reference_sources": []
     },
     {
+      "written_question_id": "WR-2M-04",
+      "exam_profile_id": "nit_puducherry_2027",
+      "subject": "Pharmacy Law & Ethics",
+      "marks": 2,
+      "command_word": "Differentiate",
+      "question_original": "Differentiate between Schedule H, Schedule H1, and Schedule X drugs under the Drugs and Cosmetics Rules with respect to prescription control and record retention.",
+      "expected_components": ["Rx-only warning & supply rule for H", "Separate register with prescriber/patient details & 3-year retention for H1", "Lock-and-key storage, duplicate Rx & 2-year retention for X"],
+      "pharmacy_rubric": [
+        { "criterion": "Correctly distinguishes prescription/warning controls across Schedule H, H1, and X", "max_marks": 1 },
+        { "criterion": "States key storage/record rules (H1 separate register 3 yrs; X locked storage + duplicate Rx 2 yrs)", "max_marks": 1 }
+      ],
+      "english_rubric": [
+        { "criterion": "Compact 3-row/column comparison table or clearly labelled parallel points", "max_marks": 1 },
+        { "criterion": "Accurate legal schedule terminology and concise phrasing", "max_marks": 1 }
+      ],
+      "model_answer_structure": "Table comparing Schedule H (Rx-only, red caution box), Schedule H1 (stricter antibiotics/habit-forming list; separate register with patient, prescriber, drug, quantity retained 3 years), and Schedule X (psychotropic; kept under lock & key, dispensed against duplicate Rx retained 2 years). Verify latest gazette amendments.",
+      "rubric_status": "practice_only",
+      "reference_sources": []
+    },
+    {
+      "written_question_id": "WR-2M-05",
+      "exam_profile_id": "nit_puducherry_2027",
+      "subject": "Hospital & Clinical Pharmacy",
+      "marks": 2,
+      "command_word": "Describe",
+      "question_original": "Describe cold-chain vaccine storage temperature requirements at a hospital pharmacy/clinic level and name two monitoring/protection practices.",
+      "expected_components": ["+2°C to +8°C ILR/refrigerator range", "Avoid freezing freeze-sensitive vaccines (e.g., Hep B, DPT, IPV, pentavalent)", "Twice-daily temperature log / VVM / shake test / dedicated fridge"],
+      "pharmacy_rubric": [
+        { "criterion": "States standard +2°C to +8°C storage range and freezing risk for freeze-sensitive vaccines", "max_marks": 1 },
+        { "criterion": "Names two valid monitoring/safety practices (e.g., twice-daily log, VVM check, no door storage, backup power)", "max_marks": 1 }
+      ],
+      "english_rubric": [
+        { "criterion": "Clear units (°C) with structured short bullets", "max_marks": 1 },
+        { "criterion": "Concise, unambiguous technical wording", "max_marks": 1 }
+      ],
+      "model_answer_structure": "1. Core storage range: +2°C to +8°C in ILR/dedicated vaccine refrigerator (never in door shelves). 2. Sensitivity note: protect freeze-sensitive vaccines (e.g., DPT, Hep B, IPV) from freezing. 3. Monitoring practices: twice-daily min/max log, Vaccine Vial Monitor (VVM) inspection, power-backup/contingency plan.",
+      "rubric_status": "practice_only",
+      "reference_sources": []
+    },
+    {
       "written_question_id": "WR-5M-01",
       "exam_profile_id": "nit_puducherry_2027",
       "subject": "Hospital & Clinical Pharmacy",
@@ -191,6 +231,28 @@
         { "criterion": "Clear paragraph structure and exact clinical terms", "max_marks": 1 }
       ],
       "model_answer_structure": "Risk overview → Mechanism (ACEi ↓aldosterone + K+-sparing diuretic ↓secretion + CKD ↓GFR) → Clinical risk (hyperkalemia/arrhythmia) → Balanced recommendation (flag to prescriber; if specialist-approved, low dose + baseline/serial K+ and Cr monitoring).",
+      "rubric_status": "practice_only",
+      "reference_sources": []
+    },
+    {
+      "written_question_id": "WR-5M-04",
+      "exam_profile_id": "nit_puducherry_2027",
+      "subject": "Hospital & Clinical Pharmacy",
+      "marks": 5,
+      "command_word": "Explain",
+      "question_original": "Explain the workflow of Adverse Drug Reaction (ADR) and drug-interaction reporting under the Pharmacovigilance Programme of India (PvPI), including the pharmacist's role.",
+      "expected_components": ["PvPI structure (IPC as NCC, AMCs)", "Four minimum elements of a valid ADR report (patient, drug, reaction, reporter)", "Reporting channels (Suspected ADR Form, VigiFlow, helpline/app)", "Causality assessment concept (WHO-UMC) & dechallenge/rechallenge", "Pharmacist's proactive detection, interaction screening, and documentation role"],
+      "pharmacy_rubric": [
+        { "criterion": "Explains PvPI hierarchy accurately (IPC Ghaziabad as NCC coordinating AMCs/hospitals)", "max_marks": 1 },
+        { "criterion": "Lists minimum valid report elements and reporting tools/channels (Suspected ADR Reporting Form, VigiFlow, toll-free helpline)", "max_marks": 1.5 },
+        { "criterion": "Covers causality assessment (WHO-UMC scale: certain/probable/possible/unlikely) and serious ADR criteria", "max_marks": 1 },
+        { "criterion": "Highlights hospital pharmacist's role in screening drug interactions, detection, patient counselling, and non-punitive reporting", "max_marks": 1.5 }
+      ],
+      "english_rubric": [
+        { "criterion": "Clear step-by-step workflow headings or numbered sequence", "max_marks": 1 },
+        { "criterion": "Accurate pharmacovigilance terminology and formal clarity", "max_marks": 1 }
+      ],
+      "model_answer_structure": "1. PvPI overview (IPC as NCC → AMCs → WHO-UMC). 2. Identification & drug-interaction check (severity, onset, serious ADR criteria). 3. Valid report elements (identifiable patient, suspected drug, event, reporter). 4. Submission channels (Suspected ADR Form, VigiFlow, helpline/PvPI app) with patient confidentiality. 5. Causality assessment & pharmacist follow-up/prevention.",
       "rubric_status": "practice_only",
       "reference_sources": []
     },
