@@ -96,7 +96,7 @@ check(labSrc.includes('7. Formulas & Schedules') && labSrc.includes('renderFormu
 check(labSrc.includes('Drill Formula PYQs:') && labSrc.includes('Drill Schedule PYQs:'), 'Tab 7 wires drill buttons to launchCustomDrill');
 check(labSrc.includes('Quick Calculators'), 'Tab 7 includes Quick Calculators sub-view');
 const sw = fs.readFileSync('sw.js', 'utf8');
-check(sw.includes('pyqsuite-lab-v8'), 'sw.js cache bumped to pyqsuite-lab-v8');
+check(/pyqsuite-lab-v([89]|\d{2,})/.test(sw), 'sw.js cache bumped to pyqsuite-lab-v8 or newer');
 
 console.log('formula/schedule summary:', {
   formulas: fss.formulas.map(f => `${f.id}:${f.pyq_count}`).join(', '),

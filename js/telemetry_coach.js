@@ -33,6 +33,322 @@
   ];
   var STAGE_SET = { accuracy: true, controlled: true, exam_sim: true };
   var HOUR_MS = 3600 * 1000;
+  var PRACTICE_FOLDER_FALLBACK = "PHARMATEST.IN PRACTICE SETS";
+  var CORE_SUBJECTS = [
+    "Pharmacology",
+    "Pharmaceutics",
+    "Pharmaceutical Jurisprudence",
+    "Hospital & Community Pharmacy",
+    "Pharmacognosy",
+    "Pharmaceutical Chemistry",
+    "Biochemistry & Clinical Pathology",
+    "Microbiology & Communicable Diseases"
+  ];
+  var LAST_BACKUP_KEY = "pyq_last_backup_ts_v1";
+  var uiState = { targetCount: 30, shuffleNonce: 0, pbLoadState: "idle" };
+
+  function todaySeed() {
+    var d = new Date();
+    function p(v) { return v < 10 ? "0" + v : String(v); }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+
+  function hashSeed(seed) {
+    var str = String(seed === undefined || seed === null || seed === "" ? todaySeed() : seed);
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul ? Math.imul(h, 16777619) : ((h * 16777619) | 0);
+    }
+    return h >>> 0;
+  }
+
+  function makeRng(seedNum) {
+    var a = seedNum >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul ? Math.imul(a ^ (a >>> 15), 1 | a) : ((a ^ (a >>> 15)) * (1 | a)) | 0;
+      t = (t + (Math.imul ? Math.imul(t ^ (t >>> 7), 61 | t) : ((t ^ (t >>> 7)) * (61 | t)) | 0)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function shuffleRng(arr, rng) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function getPracticeFolders() {
+    var map = {};
+    map[PRACTICE_FOLDER_FALLBACK] = true;
+    var prov = (typeof window !== "undefined") ? window.PYQ_PROVENANCE : null;
+    if (prov && Array.isArray(prov.folders)) {
+      for (var i = 0; i < prov.folders.length; i++) {
+        if (prov.folders[i] && prov.folders[i].record_type === "practice_set") {
+          map[String(prov.folders[i].exam_folder || "")] = true;
+        }
+      }
+    }
+    return map;
+  }
+
+  function hasFlag(r, code) {
+    var fl = r && r.flags;
+    if (!Array.isArray(fl)) return false;
+    for (var i = 0; i < fl.length; i++) if (fl[i] === code) return true;
+    return false;
+  }
+
+  function isCleanHistorical(r, pracMap) {
+    if (!r || typeof r !== "object") return false;
+    if (r.record_type === "ai_generated_variant") return false;
+    var ef = String(r.exam_folder || "");
+    if (ef === PRACTICE_FOLDER_FALLBACK || pracMap[ef]) return false;
+    if (hasFlag(r, "KEY_MISMATCH") || hasFlag(r, "MISSING_DATA") || hasFlag(r, "ANSWER_KEY_NOT_IN_OPTIONS")) return false;
+    var ans = String(r.answer || "");
+    if (ans !== "A" && ans !== "B" && ans !== "C" && ans !== "D") return false;
+    if (!String(r.question || "").replace(/\s+/g, "").length) return false;
+    if (!String(r.A || "").replace(/\s+/g, "").length || !String(r.B || "").replace(/\s+/g, "").length ||
+        !String(r.C || "").replace(/\s+/g, "").length || !String(r.D || "").replace(/\s+/g, "").length) return false;
+    return true;
+  }
+
+  function collectPlaybookDrillIds(pb) {
+    var out = [];
+    var seen = {};
+    if (!pb || typeof pb !== "object") return out;
+    function addAll(arr) {
+      if (!Array.isArray(arr)) return;
+      for (var i = 0; i < arr.length; i++) {
+        var id = arr[i];
+        var k = String(id);
+        if (!seen[k]) { seen[k] = true; out.push(id); }
+      }
+    }
+    if (pb.match_the_following && Array.isArray(pb.match_the_following.trap_breakdown)) {
+      pb.match_the_following.trap_breakdown.forEach(function (t) { addAll(t && t.drill_ids); });
+    }
+    if (Array.isArray(pb.trap_words)) {
+      var priorityTraps = { NOT: 1, EXCEPT: 1, INCORRECT_FALSE: 1, CALC_UNIT: 1, SCHEDULE_ACT_LAW: 1, DOC_FIRST_LINE: 1, CONTRAINDICATED: 1 };
+      pb.trap_words.forEach(function (t) { if (t && priorityTraps[t.id]) addAll(t.drill_ids); });
+      pb.trap_words.forEach(function (t) { if (t && !priorityTraps[t.id]) addAll(t.drill_ids); });
+    }
+    if (Array.isArray(pb.inn_drug_stems)) {
+      pb.inn_drug_stems.forEach(function (s) { addAll(s && s.drill_ids); });
+    }
+    if (pb.formula_schedule_sheet) {
+      (pb.formula_schedule_sheet.formulas || []).forEach(function (f) { addAll(f && f.drill_ids); });
+      (pb.formula_schedule_sheet.schedules_and_acts || []).forEach(function (s) { addAll(s && s.drill_ids); });
+    }
+    return out;
+  }
+
+  /* Pure deterministic daily mix builder across 3 transparent buckets:
+   * 1. Due / Queued Retests (up to round(target/3))
+   * 2. Weak-Trap / MTF / Formula & Schedule Drill (up to round(target/3))
+   * 3. Unseen High-Yield Historical PYQs (fills remaining slots, subject-balanced)
+   */
+  function buildSmartSession(allQuestions, telemetryStore, playbook, opts) {
+    var options = (opts && typeof opts === "object") ? opts : {};
+    var targetCount = Number(options.targetCount);
+    if (!isFinite(targetCount) || targetCount <= 0) targetCount = 30;
+    targetCount = Math.floor(targetCount);
+    var seedStr = (options.seed !== undefined && options.seed !== null && options.seed !== "") ? String(options.seed) : todaySeed();
+    var nowTs = (typeof options.nowTs === "number" && isFinite(options.nowTs)) ? options.nowTs : Date.now();
+    var rng = makeRng(hashSeed(seedStr));
+    var pracMap = getPracticeFolders();
+    var tState = sanitizeTelemetry(telemetryStore);
+
+    var all = Array.isArray(allQuestions) ? allQuestions : [];
+    var byId = {};
+    var cleanPool = [];
+    for (var i = 0; i < all.length; i++) {
+      var r = all[i];
+      if (!r || typeof r !== "object") continue;
+      byId[String(r.id)] = r;
+      if (isCleanHistorical(r, pracMap)) cleanPool.push(r);
+    }
+
+    var seenAttempt = {};
+    var latestStatus = {};
+    for (var ai = 0; ai < tState.attempts.length; ai++) {
+      var att = tState.attempts[ai];
+      var ak = String(att.question_id);
+      seenAttempt[ak] = true;
+      latestStatus[ak] = att.mastery_status;
+    }
+    var masteredSet = {};
+    Object.keys(latestStatus).forEach(function (k) {
+      if (latestStatus[k] === "mastered" && !tState.retest_queue[k]) masteredSet[k] = true;
+    });
+
+    var picked = {};
+    var ids = [];
+    var capPerBucket = Math.round(targetCount / 3);
+
+    /* Bucket 1: Due / Queued Retests (due items first) */
+    var retestDue = [];
+    var retestLater = [];
+    Object.keys(tState.retest_queue).forEach(function (k) {
+      var qRec = byId[k];
+      if (!qRec || !isCleanHistorical(qRec, pracMap)) return;
+      var dueMs = Date.parse(tState.retest_queue[k].due_at);
+      var item = { id: qRec.id, dueMs: isNaN(dueMs) ? nowTs : dueMs };
+      if (!isNaN(dueMs) && dueMs <= nowTs) retestDue.push(item);
+      else retestLater.push(item);
+    });
+    retestDue.sort(function (a, b) { return a.dueMs - b.dueMs; });
+    retestLater.sort(function (a, b) { return a.dueMs - b.dueMs; });
+    var retestCand = retestDue.concat(retestLater);
+    var retestCount = 0;
+    for (var ri = 0; ri < retestCand.length && retestCount < capPerBucket && ids.length < targetCount; ri++) {
+      var rk = String(retestCand[ri].id);
+      if (picked[rk]) continue;
+      picked[rk] = true;
+      ids.push(retestCand[ri].id);
+      retestCount++;
+    }
+
+    /* Bucket 2: Weak-Trap / MTF / Formula & Schedule Drill (unseen/non-mastered first) */
+    var pbIds = collectPlaybookDrillIds(playbook);
+    var trapUnseen = [];
+    var trapNonMastered = [];
+    var trapMastered = [];
+    for (var pi = 0; pi < pbIds.length; pi++) {
+      var pk = String(pbIds[pi]);
+      if (picked[pk]) continue;
+      var pr = byId[pk];
+      if (!pr || !isCleanHistorical(pr, pracMap)) continue;
+      if (!seenAttempt[pk]) trapUnseen.push(pr.id);
+      else if (!masteredSet[pk]) trapNonMastered.push(pr.id);
+      else trapMastered.push(pr.id);
+    }
+    var trapOrdered = shuffleRng(trapUnseen, rng).concat(shuffleRng(trapNonMastered, rng), shuffleRng(trapMastered, rng));
+    var trapCount = 0;
+    for (var ti = 0; ti < trapOrdered.length && trapCount < capPerBucket && ids.length < targetCount; ti++) {
+      var tk = String(trapOrdered[ti]);
+      if (picked[tk]) continue;
+      picked[tk] = true;
+      ids.push(trapOrdered[ti]);
+      trapCount++;
+    }
+
+    /* Bucket 3: Unseen High-Yield Historical PYQs (round-robin balanced across core subjects) */
+    var coreSet = {};
+    CORE_SUBJECTS.forEach(function (s) { coreSet[s] = true; });
+    var bucketsUnseen = {};
+    var otherUnseen = [];
+    var fallbackNonMastered = [];
+    for (var ci = 0; ci < cleanPool.length; ci++) {
+      var cr = cleanPool[ci];
+      var ck = String(cr.id);
+      if (picked[ck] || masteredSet[ck]) continue;
+      if (!seenAttempt[ck]) {
+        if (coreSet[cr.subject]) {
+          if (!bucketsUnseen[cr.subject]) bucketsUnseen[cr.subject] = [];
+          bucketsUnseen[cr.subject].push(cr.id);
+        } else {
+          otherUnseen.push(cr.id);
+        }
+      } else {
+        fallbackNonMastered.push(cr.id);
+      }
+    }
+    var shuffledBuckets = CORE_SUBJECTS.map(function (s) { return shuffleRng(bucketsUnseen[s] || [], rng); });
+    var unseenCount = 0;
+    var progressed = true;
+    var round = 0;
+    while (ids.length < targetCount && progressed) {
+      progressed = false;
+      for (var bi = 0; bi < shuffledBuckets.length && ids.length < targetCount; bi++) {
+        var bArr = shuffledBuckets[bi];
+        if (round < bArr.length) {
+          progressed = true;
+          var uk = String(bArr[round]);
+          if (!picked[uk]) {
+            picked[uk] = true;
+            ids.push(bArr[round]);
+            unseenCount++;
+          }
+        }
+      }
+      round++;
+    }
+    if (ids.length < targetCount) {
+      var extraPool = shuffleRng(otherUnseen, rng).concat(shuffleRng(fallbackNonMastered, rng));
+      for (var xi = 0; xi < extraPool.length && ids.length < targetCount; xi++) {
+        var xk = String(extraPool[xi]);
+        if (picked[xk]) continue;
+        picked[xk] = true;
+        ids.push(extraPool[xi]);
+        unseenCount++;
+      }
+    }
+
+    return {
+      ids: ids,
+      breakdown: {
+        retest: retestCount,
+        trap_mtf_formula: trapCount,
+        unseen: unseenCount
+      },
+      targetCount: targetCount,
+      seed: seedStr
+    };
+  }
+
+  /* Pure backup-age safeguard helper for Android APK reinstall safety. */
+  function getBackupHealth(lastBackupTs, attemptCount, nowTs) {
+    var now = (typeof nowTs === "number" && isFinite(nowTs)) ? nowTs : Date.now();
+    var atts = Math.max(0, Number(attemptCount) || 0);
+    var ts = Number(lastBackupTs) || 0;
+    if (!isFinite(ts) || ts <= 0) {
+      if (atts === 0) {
+        return { status: "none_idle", daysAgo: null, message: "No progress recorded yet" };
+      }
+      return {
+        status: "missing_warn",
+        daysAgo: null,
+        message: "No backup exported yet \u2014 export pyq-backup-v2 before reinstalling the Android APK"
+      };
+    }
+    var daysAgo = Math.max(0, Math.floor((now - ts) / (24 * HOUR_MS)));
+    if (daysAgo <= 7) {
+      return {
+        status: "fresh",
+        daysAgo: daysAgo,
+        message: "Last backup: " + daysAgo + " day" + (daysAgo === 1 ? "" : "s") + " ago"
+      };
+    }
+    return {
+      status: "stale",
+      daysAgo: daysAgo,
+      message: "Last backup: " + daysAgo + " days ago \u2014 export a fresh pyq-backup-v2"
+    };
+  }
+
+  function ensurePlaybookLoaded(onReady) {
+    if (typeof window === "undefined" || typeof document === "undefined") { onReady(); return; }
+    if (window.PYQ_EXAMINER_PLAYBOOK && Array.isArray(window.PYQ_EXAMINER_PLAYBOOK.trap_words)) {
+      uiState.pbLoadState = "loaded";
+      return;
+    }
+    if (uiState.pbLoadState === "loading" || uiState.pbLoadState === "unavailable") return;
+    uiState.pbLoadState = "loading";
+    try {
+      var sc = document.createElement("script");
+      sc.src = "data/examiner_playbook.js";
+      sc.async = true;
+      sc.onload = function () { uiState.pbLoadState = window.PYQ_EXAMINER_PLAYBOOK ? "loaded" : "unavailable"; onReady(); };
+      sc.onerror = function () { uiState.pbLoadState = "unavailable"; };
+      document.head.appendChild(sc);
+    } catch (e) { uiState.pbLoadState = "unavailable"; }
+  }
 
   function normConf(c) {
     if (!c) return null;
@@ -229,6 +545,68 @@
     var sum = computeSummary(ctx.telemetry);
     container.innerHTML = "";
 
+    /* 1. Today's Smart Session Launcher */
+    var allQs = Array.isArray(ctx.allQuestions) ? ctx.allQuestions : ((typeof window !== "undefined" && Array.isArray(window.PYQ_DATA)) ? window.PYQ_DATA : []);
+    var pb = (typeof window !== "undefined" && window.PYQ_EXAMINER_PLAYBOOK) ? window.PYQ_EXAMINER_PLAYBOOK : null;
+    if (!pb && allQs.length) {
+      ensurePlaybookLoaded(function () {
+        if (container && container.isConnected !== false) renderProgressPanel(container, ctx);
+      });
+    }
+    var sessionSeed = todaySeed() + (uiState.shuffleNonce ? ("-s" + uiState.shuffleNonce) : "");
+    var smart = buildSmartSession(allQs, ctx.telemetry, pb, { targetCount: uiState.targetCount, seed: sessionSeed });
+
+    var smartCard = el("div", { "class": "ws-card", style: "margin:0 0 12px;border-left:4px solid var(--accent);" }, [
+      el("div", { "class": "ws-card-head" }, [
+        el("strong", { style: "font-size:.98rem;" }, ["Today\u2019s Smart Session"]),
+        el("span", { "class": "ex-badge" }, ["Seed: " + smart.seed + " \u00b7 clean historical PYQs only"])
+      ]),
+      el("p", { "class": "subtle", style: "margin:4px 0 8px;font-size:.8rem;" }, [
+        "Balanced daily mix: Retests (" + smart.breakdown.retest + ") + Trap/MTF/Formula (" + smart.breakdown.trap_mtf_formula + ") + Unseen Core (" + smart.breakdown.unseen + ") = " + smart.ids.length + " Qs" +
+        (pb ? "" : " (loading playbook traps\u2026)") + ". Excludes PHARMATEST.IN, AI variants, and KEY_MISMATCH."
+      ])
+    ]);
+    var szRow = el("div", { style: "display:flex;gap:6px;flex-wrap:wrap;align-items:center;" }, []);
+    [15, 30, 50].forEach(function (n) {
+      var sb = el("button", { "class": "btn sm" + (uiState.targetCount === n ? " primary" : ""), type: "button" }, [n + " Qs"]);
+      on(sb, "click", function () { uiState.targetCount = n; renderProgressPanel(container, ctx); });
+      szRow.appendChild(sb);
+    });
+    var launchBtn = el("button", { "class": "btn sm primary", type: "button", style: "font-weight:700;" }, ["Start Today\u2019s Smart Session (" + smart.ids.length + ")"]);
+    launchBtn.disabled = !smart.ids.length || typeof ctx.launchCustomFilter !== "function";
+    on(launchBtn, "click", function () { ctx.launchCustomFilter("Today\u2019s Smart Session (" + smart.ids.length + ")", smart.ids); });
+    var shufBtn = el("button", { "class": "btn sm", type: "button" }, ["Shuffle Mix"]);
+    on(shufBtn, "click", function () { uiState.shuffleNonce++; renderProgressPanel(container, ctx); });
+    szRow.appendChild(launchBtn);
+    szRow.appendChild(shufBtn);
+    smartCard.appendChild(szRow);
+    container.appendChild(smartCard);
+
+    /* 2. Android APK & Data Backup Safeguard */
+    var lastBkTs = 0;
+    try { lastBkTs = Number(window.localStorage.getItem(LAST_BACKUP_KEY)) || 0; } catch (e) {}
+    var activityCount = Math.max(sum.totalAttempts, Number(ctx.answeredCount) || 0);
+    var health = getBackupHealth(lastBkTs, activityCount, Date.now());
+    var bkBorder = (health.status === "missing_warn" || health.status === "stale")
+      ? "var(--warn)"
+      : (health.status === "fresh" ? "var(--ok,#16a34a)" : "var(--border)");
+    var bkBg = (health.status === "missing_warn" || health.status === "stale") ? "var(--warn-bg)" : "var(--bg-elev)";
+    var bkCard = el("div", { style: "display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:9px 12px;margin:0 0 12px;border-radius:var(--radius-sm);border:1px solid " + bkBorder + ";background:" + bkBg + ";font-size:.82rem;" }, [
+      el("span", { style: (health.status === "missing_warn" || health.status === "stale") ? "color:var(--warn);font-weight:700;" : "font-weight:600;" }, [
+        (health.status === "missing_warn" || health.status === "stale" ? "\u26A0\uFE0F " : "\uD83D\uDEE1\uFE0F ") + health.message
+      ])
+    ]);
+    var expBtn = el("button", { "class": "btn sm primary", type: "button" }, ["Export Backup Now (pyq-backup-v2)"]);
+    expBtn.disabled = typeof ctx.exportBackup !== "function";
+    on(expBtn, "click", function () {
+      if (ctx.exportBackup) {
+        ctx.exportBackup();
+        renderProgressPanel(container, ctx);
+      }
+    });
+    bkCard.appendChild(expBtn);
+    container.appendChild(bkCard);
+
     var kpis = [
       ["Logged attempts", String(sum.totalAttempts)],
       ["CDPM (correct/min)", sum.timedCount ? sum.cdpm.toFixed(2) : "—"],
@@ -297,6 +675,7 @@
 
   window.PYQ_TELEMETRY = {
     STORAGE_KEY: "pyq_telemetry_v1",
+    LAST_BACKUP_KEY: LAST_BACKUP_KEY,
     ERROR_CATEGORIES: ERROR_CATEGORIES,
     STAGES: STAGES,
     emptyState: emptyState,
@@ -305,6 +684,8 @@
     recordAttempt: recordAttempt,
     toggleErrorCategory: toggleErrorCategory,
     computeSummary: computeSummary,
+    buildSmartSession: buildSmartSession,
+    getBackupHealth: getBackupHealth,
     renderProgressPanel: renderProgressPanel
   };
 })();
