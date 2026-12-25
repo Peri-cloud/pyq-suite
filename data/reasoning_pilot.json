@@ -1,0 +1,1041 @@
+{
+  "schema": "pyq-reasoning-pilot-v1",
+  "note": "Reviewed 25-MCQ coaching pilot covering all 7 archetypes plus 3 TNMRB KEY_MISMATCH conflict items. No record is marked verification_status='verified' until bibliographic source metadata is attached.",
+  "archetypes": [
+    "direct_factual_recall",
+    "negative_stem",
+    "clinical_vignette",
+    "calculation",
+    "same_class_distractor",
+    "assertion_reason",
+    "statement_combination",
+    "conflict_review"
+  ],
+  "records": [
+    {
+      "question_id": 449,
+      "archetype": "direct_factual_recall",
+      "question_demand": "Identify the clinical condition where aspirin requires caution due to a classic adverse mechanism.",
+      "critical_clues": ["Aspirin", "used with caution"],
+      "governing_principle": "COX-1 inhibition by aspirin shunts arachidonic acid toward the 5-lipoxygenase pathway, increasing cysteinyl leukotrienes and provoking bronchospasm in susceptible asthmatics (aspirin-exacerbated respiratory disease).",
+      "options_audit": {
+        "A": {
+          "status": "conditionally_true",
+          "reason": "Fever is a standard indication for aspirin in adults, though caution applies in children/teens with viral illness (Reye syndrome risk).",
+          "distractor_misconception": "Confusing pediatric viral-fever caution (Reye syndrome) with the classic contraindication/caution in an unqualified adult stem.",
+          "minimal_change_to_correct": "Specify 'viral fever in children (Reye syndrome)'."
+        },
+        "B": {
+          "status": "supported",
+          "reason": "Aspirin can precipitate severe bronchospasm via leukotriene overproduction in aspirin-sensitive asthma.",
+          "distractor_misconception": "None — matches the classic pharmacological caution.",
+          "minimal_change_to_correct": "N/A (keyed answer)."
+        },
+        "C": {
+          "status": "contradicted",
+          "reason": "Headache is a primary therapeutic indication for aspirin, not a classic caution.",
+          "distractor_misconception": "Selecting a symptom aspirin treats rather than a condition it worsens.",
+          "minimal_change_to_correct": "Change stem to ask for a therapeutic indication."
+        },
+        "D": {
+          "status": "contradicted",
+          "reason": "Tachycardia is not a characteristic contraindication to aspirin.",
+          "distractor_misconception": "Guessing a cardiovascular symptom unrelated to COX-1 inhibition.",
+          "minimal_change_to_correct": "Replace with 'peptic ulcer disease' or 'bleeding disorder'."
+        }
+      },
+      "examiner_twist": "Frequently swaps 'Asthma' with 'Peptic ulcer' or 'Children with viral fever (Reye syndrome)'.",
+      "fast_safe_method": "Link 'Aspirin + caution' directly to the 3 classic hazards: GI bleed, bronchospasm (asthma), and Reye syndrome.",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "Aspirin blocks COX → AA spills to LOX → leukotrienes constrict airways (Asthma)."
+    },
+    {
+      "question_id": 544,
+      "archetype": "direct_factual_recall",
+      "question_demand": "Select the drug that produces pupil dilation (mydriasis) in the eye.",
+      "critical_clues": ["mydriatic action"],
+      "governing_principle": "Antimuscarinic (M3-blocking) agents relax the circular sphincter pupillae muscle, allowing unopposed radial muscle contraction and causing mydriasis and cycloplegia.",
+      "options_audit": {
+        "A": {
+          "status": "contradicted",
+          "reason": "Fluorouracil (5-FU) is an antimetabolite anticancer drug with no mydriatic action.",
+          "distractor_misconception": "Picking an unfamiliar drug name over classic autonomic pharmacology.",
+          "minimal_change_to_correct": "Replace with 'Tropicamide' or 'Homatropine'."
+        },
+        "B": {
+          "status": "supported",
+          "reason": "Atropine sulphate is a prototype muscarinic antagonist producing potent, long-acting mydriasis.",
+          "distractor_misconception": "None — matches the classic ophthalmic mydriatic.",
+          "minimal_change_to_correct": "N/A (keyed answer)."
+        },
+        "C": {
+          "status": "contradicted",
+          "reason": "Chlorambucil is an alkylating antineoplastic agent, not an ophthalmic mydriatic.",
+          "distractor_misconception": "Confusing unrelated cytotoxic drugs with autonomic agents.",
+          "minimal_change_to_correct": "Replace with 'Phenylephrine' (alpha-1 mydriatic)."
+        },
+        "D": {
+          "status": "contradicted",
+          "reason": "Procaine is an ester local anesthetic; it causes surface anesthesia rather than classic mydriasis.",
+          "distractor_misconception": "Confusing ophthalmic local anesthesia with pupil dilation.",
+          "minimal_change_to_correct": "Change stem to 'local anesthetic action on the cornea'."
+        }
+      },
+      "examiner_twist": "May test alpha-1 agonist mydriatics (phenylephrine, without cycloplegia) vs. antimuscarinic mydriatics (atropine, tropicamide, with cycloplegia).",
+      "fast_safe_method": "Translate 'mydriatic' → 'dilates pupil' → M3 blocker (atropine/tropicamide) or α1 agonist (phenylephrine).",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "Atropine = 'A'trocious wide pupils (M3 block → Mydriasis + cycloplegia)."
+    },
+    {
+      "question_id": 587,
+      "archetype": "direct_factual_recall",
+      "question_demand": "Identify the primary pharmacological action of emetine (alkaloid from ipecacuanha).",
+      "critical_clues": ["Emetin", "alkaloid of ipecacuanha"],
+      "governing_principle": "Ipecacuanha (Cephaelis ipecacuanha, Rubiaceae) contains emetine and cephaeline. Emetine is a potent tissue amoebicide (inhibits protein synthesis) and expectorant/emetic at appropriate doses.",
+      "options_audit": {
+        "A": {
+          "status": "contradicted",
+          "reason": "Quinine/artemisinin derivatives are antimalarials, not emetine.",
+          "distractor_misconception": "Mixing up Rubiaceae plant alkaloids (Cinchona vs. Ipecac).",
+          "minimal_change_to_correct": "Change alkaloid to 'quinine'."
+        },
+        "B": {
+          "status": "contradicted",
+          "reason": "Emetine is not an antidiarrheal; ipecac irritates the GI tract and causes emesis.",
+          "distractor_misconception": "Confusing amoebicidal therapy with symptomatic antidiarrheal agents.",
+          "minimal_change_to_correct": "Change stem to 'loperamide' or 'codeine'."
+        },
+        "C": {
+          "status": "contradicted",
+          "reason": "Emetine is not classified as a general topical antiseptic.",
+          "distractor_misconception": "Selecting a generic antimicrobial category.",
+          "minimal_change_to_correct": "Change stem to a phenol/chlorhexidine antiseptic."
+        },
+        "D": {
+          "status": "supported",
+          "reason": "Emetine is historically classified as a potent amoebicide effective against Entamoeba histolytica.",
+          "distractor_misconception": "None — matches classic pharmacognosy classification.",
+          "minimal_change_to_correct": "N/A (keyed answer)."
+        }
+      },
+      "examiner_twist": "Exam may contrast emetine (more amoebicidal/expectorant) vs. cephaeline (more emetic).",
+      "fast_safe_method": "Pair 'Ipecacuanha' immediately with its two alkaloids and uses: Emetine → Amoebicide/expectorant; Cephaeline → Emetic.",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "Ipecac's Emetine = 'E'ntamoeba killer (Amoebicide) + Emetic family."
+    },
+    {
+      "question_id": 640,
+      "archetype": "direct_factual_recall",
+      "question_demand": "Name the branch of pharmacology defined by 'what the drug does to the body'.",
+      "critical_clues": ["what the drug does to the body"],
+      "governing_principle": "Pharmacodynamics = Drug → Body (receptors, MoA, effects, ADRs). Pharmacokinetics = Body → Drug (ADME).",
+      "options_audit": {
+        "A": {
+          "status": "contradicted",
+          "reason": "Pharmacovigilance deals with detection, assessment, and prevention of adverse effects.",
+          "distractor_misconception": "Confusing drug-safety surveillance with mechanism/effect study.",
+          "minimal_change_to_correct": "Change stem to 'monitoring and prevention of adverse drug reactions'."
+        },
+        "B": {
+          "status": "contradicted",
+          "reason": "Pharmacotherapeutics applies pharmacology to clinical disease treatment.",
+          "distractor_misconception": "Selecting the clinical-use branch instead of the basic action definition.",
+          "minimal_change_to_correct": "Change stem to 'clinical use of drugs to prevent and treat disease'."
+        },
+        "C": {
+          "status": "supported",
+          "reason": "Pharmacodynamics literally describes drug power/action — what the drug does to the body.",
+          "distractor_misconception": "None — exact textbook definition.",
+          "minimal_change_to_correct": "N/A (keyed answer)."
+        },
+        "D": {
+          "status": "contradicted",
+          "reason": "Pharmacokinetics describes 'what the body does to the drug' (ADME).",
+          "distractor_misconception": "Reversing the classic Kinetics vs. Dynamics pair under time pressure.",
+          "minimal_change_to_correct": "Swap 'drug' and 'body' in the stem."
+        }
+      },
+      "examiner_twist": "Frequently swaps 'drug' and 'body' in consecutive exam shifts.",
+      "fast_safe_method": "Check which noun comes first: 'Drug does' → Dynamics (D-D). 'Body does' → Kinetics (ADME).",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "D-D = Drug Does → Dynamics. Body moves the drug → Kinetics."
+    },
+    {
+      "question_id": 1402,
+      "archetype": "negative_stem",
+      "question_demand": "Find the SINGLE FALSE statement about Nitrazepam.",
+      "critical_clues": ["NOT correct", "Nitrazepam"],
+      "governing_principle": "For negative stems, mark each option T/F explicitly against monograph facts; nitrazepam is a benzodiazepine hypnotic formulated as tablets and oral suspension.",
+      "options_audit": {
+        "A": {
+          "status": "contradicted",
+          "reason": "Nitrazepam IS a yellow crystalline powder (true statement, so NOT the answer to a 'NOT correct' question).",
+          "distractor_misconception": "Forgetting to invert for 'NOT correct' and picking a true statement.",
+          "minimal_change_to_correct": "Change 'NOT correct' to 'correct'."
+        },
+        "B": {
+          "status": "contradicted",
+          "reason": "5 to 10 mg orally at bedtime IS the usual adult dose (true statement).",
+          "distractor_misconception": "Second-guessing a correct dose without checking the negative stem.",
+          "minimal_change_to_correct": "Change dose to '500 mg daily'."
+        },
+        "C": {
+          "status": "contradicted",
+          "reason": "Somnite IS a recognized proprietary brand name for nitrazepam (true statement).",
+          "distractor_misconception": "Picking an unfamiliar brand name purely out of uncertainty.",
+          "minimal_change_to_correct": "Replace with an unrelated brand name."
+        },
+        "D": {
+          "status": "supported",
+          "reason": "Claiming oral suspension is NOT one of its preparations is FALSE — nitrazepam oral suspension exists in pharmacopoeial/commercial use.",
+          "distractor_misconception": "None — correctly catches the false absolute claim ('is not one of').",
+          "minimal_change_to_correct": "N/A (keyed answer to NOT correct)."
+        }
+      },
+      "examiner_twist": "Double negative ('NOT correct' + 'is not one of its preparations') traps candidates who read quickly.",
+      "fast_safe_method": "Strike the word 'not' in BOTH stem and option D mentally: 'Oral suspension IS a preparation' → true fact, so D's statement is false → select D.",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "Double negative alert: 'NOT correct' + 'not a preparation' → check dosage form list first."
+    },
+    {
+      "question_id": 1420,
+      "archetype": "negative_stem",
+      "question_demand": "Identify which property of thiopental sodium is a DISADVANTAGE (NOT an advantage).",
+      "critical_clues": ["NOT an advantage", "Thiopental Sodium"],
+      "governing_principle": "Thiopental sodium is an ultra-short-acting IV barbiturate providing rapid, smooth induction with minimal airway irritation, but causes dose-dependent cardiovascular/myocardial depression and hypotension.",
+      "options_audit": {
+        "A": {
+          "status": "contradicted",
+          "reason": "Quiet respiration is listed as a desirable induction feature (not a myocardial disadvantage).",
+          "distractor_misconception": "Forgetting the polarity word 'NOT'.",
+          "minimal_change_to_correct": "Change to 'severe laryngospasm/respiratory arrest' if asking for a disadvantage."
+        },
+        "B": {
+          "status": "contradicted",
+          "reason": "Being nonexplosive and nonirritant is a clear anesthetic advantage.",
+          "distractor_misconception": "Misreading the negative stem.",
+          "minimal_change_to_correct": "Change to 'extravasation tissue necrosis'."
+        },
+        "C": {
+          "status": "supported",
+          "reason": "Myocardial depression is a harmful adverse effect (disadvantage), NOT an advantage.",
+          "distractor_misconception": "None — polarity matches 'NOT an advantage'.",
+          "minimal_change_to_correct": "N/A (keyed answer)."
+        },
+        "D": {
+          "status": "contradicted",
+          "reason": "Very rapid, smooth induction (one arm-brain circulation time) is thiopental's defining advantage.",
+          "distractor_misconception": "Selecting the most familiar fact instead of the non-advantage.",
+          "minimal_change_to_correct": "Remove 'NOT' from the stem."
+        }
+      },
+      "examiner_twist": "Pairs a positive-sounding stem topic with a polarity flip ('NOT an advantage').",
+      "fast_safe_method": "Tag each option '+' (good) or '-' (harmful). Three '+' and one '-' immediately exposes C.",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "Thiopental polarity scan: Rapid/Smooth/Non-explosive (+) vs. Depresses myocardium (-)."
+    },
+    {
+      "question_id": 1804,
+      "archetype": "negative_stem",
+      "question_demand": "Exclude the analytical technique that is NOT a volumetric/titrimetric method.",
+      "critical_clues": ["NOT", "titrimetric method"],
+      "governing_principle": "Classical titrimetry measures volume of a standard titrant (acid-base, redox, precipitation, complexometric, non-aqueous). Fluorimetry is an instrumental spectroscopic method measuring emitted light intensity.",
+      "options_audit": {
+        "A": {
+          "status": "supported",
+          "reason": "Fluorimetry (spelled 'Flourimetry' in source) is an optical/spectroscopic technique, NOT a titrimetric method.",
+          "distractor_misconception": "None — cleanly separated by analytical family.",
+          "minimal_change_to_correct": "N/A (keyed answer)."
+        },
+        "B": {
+          "status": "contradicted",
+          "reason": "Precipitation titration (e.g., Mohr/Volhard/Fajans) IS a titrimetric method.",
+          "distractor_misconception": "Forgetting argentometry belongs to titrimetry.",
+          "minimal_change_to_correct": "Replace with 'Conductometry' or 'Polarography' if changing the answer."
+        },
+        "C": {
+          "status": "contradicted",
+          "reason": "Complexometry (e.g., EDTA titration) IS a titrimetric method.",
+          "distractor_misconception": "Ignoring the negative stem.",
+          "minimal_change_to_correct": "Change stem to remove 'NOT'."
+        },
+        "D": {
+          "status": "contradicted",
+          "reason": "Acid-base neutralization is the quintessential titrimetric method.",
+          "distractor_misconception": "Ignoring the negative stem.",
+          "minimal_change_to_correct": "Change stem to remove 'NOT'."
+        }
+      },
+      "examiner_twist": "Tests family classification (wet chemical titrimetry vs. instrumental spectroscopy).",
+      "fast_safe_method": "Ask 'Do I use a burette with a standard titrant?' B, C, D = Yes; A = No (cuvette + lamp).",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "Burette test: Acid-base, Precipitation, Complexometry = YES. Fluorimetry = Cuvette (NO)."
+    },
+    {
+      "question_id": 2164,
+      "archetype": "negative_stem",
+      "question_demand": "Pick the option that is NOT a classic characteristic side effect of organic nitrates/nitrites.",
+      "critical_clues": ["all EXCEPT", "nitrates and nitrite"],
+      "governing_principle": "Organic nitrates release NO → cGMP → venodilation/vasodilation causing throbbing headache, orthostatic hypotension with reflex tachycardia, and tachyphylaxis/tolerance.",
+      "options_audit": {
+        "A": {
+          "status": "contradicted",
+          "reason": "Orthostatic hypotension and reflex tachycardia are classic nitrate effects.",
+          "distractor_misconception": "Ignoring 'EXCEPT'.",
+          "minimal_change_to_correct": "Remove 'EXCEPT'."
+        },
+        "B": {
+          "status": "supported",
+          "reason": "GI disturbance is NOT one of the hallmark vascular/tolerance side effects tested for nitrates (though mild nausea can rarely occur, so A, C, D are far more classic).",
+          "distractor_misconception": "None — best-fit exclusion among the 4 options.",
+          "minimal_change_to_correct": "N/A (keyed answer; note rare nausea may occur clinically)."
+        },
+        "C": {
+          "status": "contradicted",
+          "reason": "Throbbing headache from meningeal vasodilation is the most common nitrate adverse effect.",
+          "distractor_misconception": "Missing 'EXCEPT'.",
+          "minimal_change_to_correct": "Change stem to 'most common adverse effect'."
+        },
+        "D": {
+          "status": "contradicted",
+          "reason": "Tolerance (requiring a daily nitrate-free interval) is a hallmark limitation of nitrates.",
+          "distractor_misconception": "Thinking tolerance is a kinetic issue rather than an adverse effect.",
+          "minimal_change_to_correct": "Replace with 'Methemoglobinemia' (which IS a nitrate toxicity)."
+        }
+      },
+      "examiner_twist": "Tests whether you group the three classic NO-vasodilation hallmarks (headache, orthostasis/tachycardia, tolerance).",
+      "fast_safe_method": "Circle 'EXCEPT'. Eliminate A, C, D instantly as the classic NO triad; B remains.",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "Nitrate 'HTT': Headache, Tachycardia/hypotension, Tolerance."
+    },
+    {
+      "question_id": 887,
+      "archetype": "clinical_vignette",
+      "question_demand": "Choose the progestational appetite stimulant indicated for cancer-associated cachexia.",
+      "critical_clues": ["weight loss due to cancer", "appetite stimulant", "progestational agent", "most appropriate"],
+      "governing_principle": "Megestrol acetate is a synthetic progestin used to stimulate appetite and promote weight gain in cancer or HIV/AIDS cachexia.",
+      "options_audit": {
+        "A": {
+          "status": "contradicted",
+          "reason": "Orlistat is a GI lipase inhibitor used for weight LOSS (opposite direction).",
+          "distractor_misconception": "Matching 'weight' keyword without checking gain vs. loss polarity.",
+          "minimal_change_to_correct": "Change stem to 'anti-obesity lipase inhibitor'."
+        },
+        "B": {
+          "status": "contradicted",
+          "reason": "Naltrexone is an opioid antagonist (combined with bupropion for weight LOSS, not gain).",
+          "distractor_misconception": "Confusing appetite-suppressant combinations with appetite stimulants.",
+          "minimal_change_to_correct": "Change stem to 'opioid antagonist'."
+        },
+        "C": {
+          "status": "supported",
+          "reason": "Megestrol acetate is a synthetic progestational agent specifically used as an appetite stimulant in cancer cachexia.",
+          "distractor_misconception": "None — satisfies all three clues (indication + direction + class).",
+          "minimal_change_to_correct": "N/A (keyed answer)."
+        },
+        "D": {
+          "status": "contradicted",
+          "reason": "Lorcaserin is a 5-HT2C agonist previously marketed for weight LOSS (withdrawn in several jurisdictions).",
+          "distractor_misconception": "Confusing weight-loss drugs with cachexia therapy.",
+          "minimal_change_to_correct": "Change stem to '5-HT2C agonist for obesity'."
+        }
+      },
+      "examiner_twist": "All 3 distractors target weight management in the OPPOSITE direction (weight loss vs. weight gain).",
+      "fast_safe_method": "Check clue polarity first: 'appetite stimulant' + 'progestational' uniquely locks onto Megestrol acetate.",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "Megestrol = 'Mega' appetite (Progestin for cachexia)."
+    },
+    {
+      "question_id": 2318,
+      "archetype": "clinical_vignette",
+      "question_demand": "Select the safest, most appropriate triple regimen for a patient with T2DM, hypertension, and peptic ulcer history.",
+      "critical_clues": ["type 2 diabetes", "hypertension", "history of peptic ulcers", "most appropriate"],
+      "governing_principle": "Match each comorbidity individually to its safest preferred drug class: Metformin (1st-line T2DM, low hypoglycemia risk), ARB/ACEi (hypertension + renoprotection in T2DM), PPI (strongest ulcer protection).",
+      "options_audit": {
+        "A": {
+          "status": "contradicted",
+          "reason": "Glibenclamide carries higher hypoglycemia risk than metformin; beta-blocker is non-preferred 1st-line HTN in T2DM; H2RA (ranitidine) is less effective than a PPI.",
+          "distractor_misconception": "Choosing older second-line drugs for all three indications.",
+          "minimal_change_to_correct": "Replace with metformin + ARB + PPI."
+        },
+        "B": {
+          "status": "supported",
+          "reason": "Metformin (1st-line T2DM) + losartan (ARB, avoids ACEi cough and gives renoprotection) + pantoprazole (PPI with fewer CYP2C19 interactions than omeprazole/esomeprazole).",
+          "distractor_misconception": "None — strongest overall safety/efficacy combination in the option set.",
+          "minimal_change_to_correct": "N/A (keyed answer)."
+        },
+        "C": {
+          "status": "contradicted",
+          "reason": "Sulfonylurea (glipizide) increases hypoglycemia risk and hydrochlorothiazide can worsen glycemic control.",
+          "distractor_misconception": "Ignoring thiazide hyperglycemia risk in T2DM.",
+          "minimal_change_to_correct": "Replace glipizide + HCTZ with metformin + ARB."
+        },
+        "D": {
+          "status": "conditionally_true",
+          "reason": "Metformin + enalapril + omeprazole is clinically reasonable too, though the source key favors B (losartan avoids ACEi cough and pantoprazole has fewer CYP interactions).",
+          "distractor_misconception": "Overlooking subtle intra-class safety distinctions (ARB vs. ACEi cough; pantoprazole vs. omeprazole CYP profile).",
+          "minimal_change_to_correct": "Verify exam-source rationale carefully; note source explanation mentions ulcer + cough link which warrants human review."
+        }
+      },
+      "examiner_twist": "Tests multi-drug regimen elimination — one weak link eliminates an entire triplet.",
+      "fast_safe_method": "Eliminate column-by-column: T2DM → keep B, D (Metformin). HTN/PPI → compare losartan + pantoprazole vs. enalapril + omeprazole → B.",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "Triple-drug MCQs: solve one comorbidity column at a time, never read whole rows blindly."
+    },
+    {
+      "question_id": 2320,
+      "archetype": "clinical_vignette",
+      "question_demand": "Pick the induction + maintenance anesthetic regimen best preserving blood pressure in a hypotensive trauma patient.",
+      "critical_clues": ["45-year-old trauma patient", "hypotension", "risk of cardiovascular depression"],
+      "governing_principle": "In hemodynamically unstable trauma patients, avoid induction agents causing strong vasodilation/myocardial depression (propofol, thiopental). Ketamine stimulates sympathetic tone and preserves BP/HR.",
+      "options_audit": {
+        "A": {
+          "status": "contradicted",
+          "reason": "Thiopental causes marked myocardial depression and hypotension in trauma patients.",
+          "distractor_misconception": "Ignoring the hypotension clue when picking a classic induction barbiturate.",
+          "minimal_change_to_correct": "Change induction agent to ketamine."
+        },
+        "B": {
+          "status": "supported",
+          "reason": "Ketamine maintains blood pressure, heart rate, and analgesia; isoflurane is a standard maintenance volatile agent with less myocardial depression than halothane.",
+          "distractor_misconception": "None — best hemodynamic match among the options.",
+          "minimal_change_to_correct": "N/A (keyed answer)."
+        },
+        "C": {
+          "status": "contradicted",
+          "reason": "Propofol produces significant vasodilation and hypotension during induction.",
+          "distractor_misconception": "Picking the most common modern outpatient induction drug regardless of shock status.",
+          "minimal_change_to_correct": "Change stem to 'day-care/outpatient surgery with stable BP'."
+        },
+        "D": {
+          "status": "conditionally_true",
+          "reason": "Etomidate is actually hemodynamically stable too, BUT halothane causes more myocardial depression and arrhythmia risk than isoflurane, making D worse overall.",
+          "distractor_misconception": "Stopping after evaluating only the first drug (etomidate) and ignoring the second (halothane).",
+          "minimal_change_to_correct": "Replace halothane with isoflurane/sevoflurane."
+        }
+      },
+      "examiner_twist": "Option D traps candidates who know etomidate is cardiac-stable but skip reading 'halothane'.",
+      "fast_safe_method": "Check BOTH drugs in every pair! Induction: eliminate A (thiopental), C (propofol). Maintenance: isoflurane > halothane → B.",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "Shock/trauma induction: Ketamine 'Keeps' BP up; Propofol 'Plummets' BP."
+    },
+    {
+      "question_id": 6427,
+      "archetype": "clinical_vignette",
+      "question_demand": "Identify the tetracycline that does NOT require dose adjustment in renal failure.",
+      "critical_clues": ["tetracyclines", "without dose adjustment", "renal failure"],
+      "governing_principle": "Most tetracyclines are renally cleared and accumulate in renal impairment (causing azotemia/catabolic load). Doxycycline is excreted largely via feces (biliary/GI tract) and is safe without renal dose reduction.",
+      "options_audit": {
+        "A": {
+          "status": "contradicted",
+          "reason": "Oxytetracycline is primarily renally excreted and requires adjustment/avoidance in renal failure.",
+          "distractor_misconception": "Treating all tetracyclines as sharing identical elimination routes.",
+          "minimal_change_to_correct": "Change to 'Doxycycline' or 'Minocycline' (with hepatic note)."
+        },
+        "B": {
+          "status": "supported",
+          "reason": "Doxycycline undergoes predominantly fecal/non-renal elimination, so no renal dose adjustment is required.",
+          "distractor_misconception": "None — classic renal-sparing drug pearl.",
+          "minimal_change_to_correct": "N/A (keyed answer)."
+        },
+        "C": {
+          "status": "contradicted",
+          "reason": "Demeclocycline is renally cleared and also associated with nephrogenic diabetes insipidus.",
+          "distractor_misconception": "Confusing a drug used for SIADH with a renal-safe antibiotic.",
+          "minimal_change_to_correct": "Change stem to 'tetracycline used in SIADH'."
+        },
+        "D": {
+          "status": "contradicted",
+          "reason": "Parent tetracycline is predominantly cleared by glomerular filtration and accumulates in renal failure.",
+          "distractor_misconception": "Assuming the prototype drug is the safest option.",
+          "minimal_change_to_correct": "Change to 'Doxycycline'."
+        }
+      },
+      "examiner_twist": "Parallel questions often test other renal-safe exceptions (e.g., ceftriaxone, azithromycin, clindamycin).",
+      "fast_safe_method": "Spot 'renal failure + safe' inside tetracyclines → immediately pick Doxycycline.",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "Doxycycline leaves via the 'D'ump (GI/feces), sparing the kidneys."
+    },
+    {
+      "question_id": 1617,
+      "archetype": "calculation",
+      "question_demand": "Calculate the pediatric dose from body surface area (BSA) and adult dose.",
+      "critical_clues": ["BSA = 0.57 m²", "adult dose = 100 mg", "approx"],
+      "governing_principle": "BSA-based pediatric dosing formula: Child Dose = (Child BSA / 1.73 m²) × Adult Dose.",
+      "options_audit": {
+        "A": {
+          "status": "supported",
+          "reason": "(0.57 / 1.73) × 100 mg = 32.95 mg ≈ 33 mg.",
+          "distractor_misconception": "None — exact formula match.",
+          "minimal_change_to_correct": "N/A (keyed answer)."
+        },
+        "B": {
+          "status": "contradicted",
+          "reason": "16 mg is roughly half the correct value (corresponds to BSA ≈ 0.28 m² or dividing by ~3.5).",
+          "distractor_misconception": "Arithmetic/denominator doubling error.",
+          "minimal_change_to_correct": "Use denominator 1.73 m², not ~3.5."
+        },
+        "C": {
+          "status": "contradicted",
+          "reason": "24 mg corresponds to BSA ≈ 0.41 m², under-dosing for 0.57 m².",
+          "distractor_misconception": "Rough mental guess dividing 0.57 by 2.4 instead of 1.73.",
+          "minimal_change_to_correct": "Divide 0.57 by 1.73 = 0.329."
+        },
+        "D": {
+          "status": "contradicted",
+          "reason": "40 mg would require BSA ≈ 0.69 m² (over-estimate).",
+          "distractor_misconception": "Rounding 0.57/1.73 too aggressively up to 0.4.",
+          "minimal_change_to_correct": "Notice 0.57 × 3 = 1.71 ≈ 1.73, so fraction is almost exactly 1/3 ≈ 33%."
+        }
+      },
+      "examiner_twist": "Notice 0.57 is deliberately chosen as ≈ 1/3 of 1.73 so you can solve it in 3 seconds mentally without a calculator.",
+      "fast_safe_method": "Check ratio: 0.57 × 3 = 1.71 ≈ 1.73 → 1/3 of 100 mg = 33.3 mg → A.",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "1.73 m² is standard adult BSA; 0.57 / 1.73 ≈ 1/3."
+    },
+    {
+      "question_id": 2072,
+      "archetype": "calculation",
+      "question_demand": "Convert 100 volumes of Indian proof spirit to percentage ethyl alcohol (% v/v).",
+      "critical_clues": ["ethyl alcohol", "% v/v", "100 volumes proof spirit"],
+      "governing_principle": "Under the Indian/British proof spirit standard, 100 volumes of proof spirit equals 57.1 volumes of ethyl alcohol (57.1% v/v absolute ethanol; factor = 1.753).",
+      "options_audit": {
+        "A": {
+          "status": "contradicted",
+          "reason": "30.5% v/v is roughly half of proof spirit strength.",
+          "distractor_misconception": "Halving incorrectly (or confusing with ~50% US proof rule).",
+          "minimal_change_to_correct": "Use Indian/British standard: 57.1% v/v."
+        },
+        "B": {
+          "status": "supported",
+          "reason": "100% proof spirit (India/UK excise convention) = 57.1% v/v ethyl alcohol (note: 100° US proof = 50% v/v).",
+          "distractor_misconception": "None — exact Indian excise standard.",
+          "minimal_change_to_correct": "N/A (keyed answer)."
+        },
+        "C": {
+          "status": "contradicted",
+          "reason": "20.4% v/v is far below proof spirit concentration.",
+          "distractor_misconception": "Random low-percentage distractor.",
+          "minimal_change_to_correct": "Recall 57.1% v/v = 100 proof."
+        },
+        "D": {
+          "status": "contradicted",
+          "reason": "41.7% v/v is an incorrect reversal/distractor number (57.1% v/v ≈ 100 proof; 41.7 is not 57.1).",
+          "distractor_misconception": "Confusing digit order or subtracting from 100 incorrectly (100 - 57.1 = 42.9).",
+          "minimal_change_to_correct": "Change stem to ask for 'amount of water difference' if referencing ~42.9%."
+        }
+      },
+      "examiner_twist": "Often follows up by asking how to convert % v/v to over-proof/under-proof using factor 1.753.",
+      "fast_safe_method": "Anchor: 57.1% v/v = 100 proof; 100% alcohol = 175.3 proof (75.3° OP).",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "India/UK Proof = 57.1% v/v (×1.753 = proof; 100% ethanol = 75.3° OP)."
+    },
+    {
+      "question_id": 2351,
+      "archetype": "calculation",
+      "question_demand": "Calculate the mass of solid (in grams) needed to prepare 250 mL of a 1% w/v solution.",
+      "critical_clues": ["1% w/v", "solid required", "250 ml"],
+      "governing_principle": "% w/v = grams of solute per 100 mL of solution. Mass = (% w/v / 100) × Volume (mL).",
+      "options_audit": {
+        "A": {
+          "status": "contradicted",
+          "reason": "10 g in 250 mL makes a 4% w/v solution, not 1%.",
+          "distractor_misconception": "Multiplying by 10 instead of 2.5.",
+          "minimal_change_to_correct": "Change strength to 4% w/v."
+        },
+        "B": {
+          "status": "supported",
+          "reason": "1 g / 100 mL × 250 mL = 2.5 g.",
+          "distractor_misconception": "None — exact metric unit conversion.",
+          "minimal_change_to_correct": "N/A (keyed answer)."
+        },
+        "C": {
+          "status": "contradicted",
+          "reason": "5 g in 250 mL makes a 2% w/v solution (not 1%).",
+          "distractor_misconception": "Scaling for 500 mL instead of 250 mL.",
+          "minimal_change_to_correct": "Change volume to 500 mL or strength to 2% w/v."
+        },
+        "D": {
+          "status": "contradicted",
+          "reason": "1 g prepares only 100 mL of 1% w/v solution, failing to scale to 250 mL.",
+          "distractor_misconception": "Stopping at the definition (1 g per 100 mL) and forgetting volume scaling.",
+          "minimal_change_to_correct": "Change volume to 100 mL."
+        }
+      },
+      "examiner_twist": "Classic unit/scaling trap where D (1 g) catches hasty readers who skip multiplying by 2.5.",
+      "fast_safe_method": "Always write units: 1 g / 100 mL × 250 mL = 2.5 g (sanity check: 250 mL is 2.5×100 mL).",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "1% w/v = 1 g per 100 mL → 250 mL is 2.5 batches → 2.5 g."
+    },
+    {
+      "question_id": 1566,
+      "archetype": "same_class_distractor",
+      "question_demand": "Identify which diuretic/vasodilator combination with an ACE inhibitor carries the highest risk of life-threatening hyperkalemia.",
+      "critical_clues": ["ACE inhibitors", "should not be given with"],
+      "governing_principle": "ACE inhibitors decrease angiotensin II → decrease aldosterone → retain K+. Adding a K+-sparing diuretic (spironolactone, amiloride, triamterene) compounds hyperkalemia risk.",
+      "options_audit": {
+        "A": {
+          "status": "contradicted",
+          "reason": "Furosemide (loop diuretic) wastes K+, partially offsetting ACEi potassium retention and is frequently co-prescribed in heart failure.",
+          "distractor_misconception": "Confusing K+-wasting diuretics with K+-sparing diuretics.",
+          "minimal_change_to_correct": "Specify 'risk of hypokalemia' if asking about furosemide alone."
+        },
+        "B": {
+          "status": "contradicted",
+          "reason": "Thiazide diuretics also cause K+ loss and are commonly combined with ACE inhibitors for hypertension.",
+          "distractor_misconception": "Grouping all diuretics as contraindicated with ACE inhibitors.",
+          "minimal_change_to_correct": "Change stem to ask for a synergistic antihypertensive combination."
+        },
+        "C": {
+          "status": "conditionally_true",
+          "reason": "Both ACEi and spironolactone retain K+ (dangerous hyperkalemia risk; keyed as the exam answer). Clinically they can be co-administered in HFrEF only with low doses and strict serum K+/renal monitoring.",
+          "distractor_misconception": "None — best answer for the exam's interaction cue.",
+          "minimal_change_to_correct": "Stem phrasing 'should generally be avoided / high hyperkalemia risk' is more precise than absolute 'should not'."
+        },
+        "D": {
+          "status": "contradicted",
+          "reason": "Nicorandil is a potassium-channel opener / nitrate-like antianginal, not a K+-sparing aldosterone antagonist.",
+          "distractor_misconception": "Seeing 'potassium' channel drug and confusing it with K+-sparing diuretics.",
+          "minimal_change_to_correct": "Replace with 'Amiloride' or 'Triamterene'."
+        }
+      },
+      "examiner_twist": "Tests intra-diuretic discrimination: loop & thiazide (lose K+) vs. aldosterone antagonist (saves K+).",
+      "fast_safe_method": "Tag every diuretic K+ sign: Furosemide (−), Thiazide (−), Spironolactone (+). ACEi is (+). Never stack (+) with (+) casually.",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "ACEi (+K+) + Spironolactone (+K+) = Double K+ retention → Hyperkalemia alert."
+    },
+    {
+      "question_id": 2137,
+      "archetype": "same_class_distractor",
+      "question_demand": "Choose the drug used in the maintenance treatment of myasthenia gravis.",
+      "critical_clues": ["useful in the treatment of", "myasthenia gravis"],
+      "governing_principle": "Myasthenia gravis is an autoimmune reduction of nicotinic (NM) receptors at the neuromuscular junction. Quaternary anticholinesterases (neostigmine, pyridostigmine) increase synaptic ACh WITHOUT crossing the BBB.",
+      "options_audit": {
+        "A": {
+          "status": "contradicted",
+          "reason": "Physostigmine is a tertiary amine that crosses the BBB causing CNS effects (used for atropine toxicity, NOT MG).",
+          "distractor_misconception": "Picking the wrong carbamate anticholinesterase (tertiary vs. quaternary).",
+          "minimal_change_to_correct": "Change stem to 'antidote for central anticholinergic (atropine) poisoning'."
+        },
+        "B": {
+          "status": "contradicted",
+          "reason": "Propranolol is a beta-blocker (can worsen muscle fatigue/weakness in MG).",
+          "distractor_misconception": "Confusing autonomic drug classes.",
+          "minimal_change_to_correct": "Replace with 'Pyridostigmine'."
+        },
+        "C": {
+          "status": "contradicted",
+          "reason": "Phenoxybenzamine is an irreversible alpha-blocker (pheochromocytoma), unrelated to NMJ transmission.",
+          "distractor_misconception": "Word-shape guessing.",
+          "minimal_change_to_correct": "Replace with 'Edrophonium' (diagnostic)."
+        },
+        "D": {
+          "status": "supported",
+          "reason": "Neostigmine is a quaternary reversible AChE inhibitor with direct NM nicotinic action that stays peripheral and treats MG.",
+          "distractor_misconception": "None — exact classic drug discrimination.",
+          "minimal_change_to_correct": "N/A (keyed answer)."
+        }
+      },
+      "examiner_twist": "Classic exam pair: Physostigmine (tertiary, crosses BBB) vs. Neostigmine (quaternary, 'No' CNS entry).",
+      "fast_safe_method": "Check BBB rule: 'Myasthenia' is peripheral NMJ → pick quaternary 'Neo'/'Pyrido', eliminate tertiary 'Physo'.",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "Neostigmine = 'N'o CNS entry (NMJ/MG). Physostigmine = 'P'asses BBB (poisoning)."
+    },
+    {
+      "question_id": 2494,
+      "archetype": "same_class_distractor",
+      "question_demand": "Select the first-line antibiotic class/agent for pertussis (Bordetella pertussis) and respiratory infections.",
+      "critical_clues": ["pertussis", "respiratory infections"],
+      "governing_principle": "Macrolides (erythromycin, azithromycin, clarithromycin) are drugs of choice for Bordetella pertussis (whooping cough).",
+      "options_audit": {
+        "A": {
+          "status": "contradicted",
+          "reason": "Rifampicin is primarily an antimycobacterial (TB/leprosy) and meningococcal prophylaxis drug, not first-line for pertussis.",
+          "distractor_misconception": "Confusing respiratory TB drugs with pertussis.",
+          "minimal_change_to_correct": "Change stem to 'tuberculosis / meningococcal prophylaxis'."
+        },
+        "B": {
+          "status": "supported",
+          "reason": "Erythromycin (macrolide) is classically taught as a drug of choice for pertussis and atypical respiratory infections.",
+          "distractor_misconception": "None — textbook choice.",
+          "minimal_change_to_correct": "N/A (keyed answer)."
+        },
+        "C": {
+          "status": "contradicted",
+          "reason": "Ciprofloxacin is a fluoroquinolone used for gram-negative/UTI/enteric infections, not first-line pertussis.",
+          "distractor_misconception": "Selecting a broad-spectrum respiratory-adjacent antibiotic.",
+          "minimal_change_to_correct": "Replace with 'Azithromycin'."
+        },
+        "D": {
+          "status": "contradicted",
+          "reason": "Vancomycin covers gram-positive organisms (e.g., MRSA); Bordetella pertussis is gram-negative.",
+          "distractor_misconception": "Ignoring Gram stain spectrum.",
+          "minimal_change_to_correct": "Change stem to 'MRSA infection'."
+        }
+      },
+      "examiner_twist": "Modern guidelines often prefer azithromycin/clarithromycin for better GI tolerability, so recognize the entire macrolide class.",
+      "fast_safe_method": "Pertussis = Whooping cough = Macrolide (Erythromycin / Azithromycin / Clarithromycin).",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "Pertussis → Macrolide ('Erythromycin / Azithromycin' stop the whoop)."
+    },
+    {
+      "question_id": 16262,
+      "archetype": "assertion_reason",
+      "question_demand": "Evaluate truth of Assertion [As] and Reason [R] independently, then test whether [R] causally explains [As].",
+      "critical_clues": ["Assertion [As]", "Reason [R]", "correct explanation"],
+      "governing_principle": "Always test A alone (T/F), R alone (T/F), then insert 'BECAUSE' between A and R to verify true causal linkage.",
+      "options_audit": {
+        "A": {
+          "status": "supported",
+          "reason": "[As] is TRUE (methadone is used for opioid substitution/maintenance). [R] is TRUE (long half-life keeps plasma levels steady, preventing withdrawal). [R] directly explains [As].",
+          "distractor_misconception": "None — causal link holds.",
+          "minimal_change_to_correct": "N/A (keyed answer)."
+        },
+        "B": {
+          "status": "contradicted",
+          "reason": "Incorrect because the long half-life and withdrawal prevention IS the exact pharmacological reason methadone works for substitution therapy.",
+          "distractor_misconception": "Over-skeptically rejecting a direct causal explanation.",
+          "minimal_change_to_correct": "Replace [R] with an unrelated true fact (e.g., 'Methadone is a synthetic diphenylpropylamine')."
+        },
+        "C": {
+          "status": "contradicted",
+          "reason": "[R] is TRUE (methadone has a long, variable elimination half-life of roughly 24–36 h or more).",
+          "distractor_misconception": "Confusing methadone's long t1/2 with short-acting morphine/heroin.",
+          "minimal_change_to_correct": "Change [R] to 'very short half-life of 20 minutes'."
+        },
+        "D": {
+          "status": "contradicted",
+          "reason": "[As] is TRUE — methadone maintenance is a cornerstone of opioid substitution therapy.",
+          "distractor_misconception": "Confusing maintenance therapy (methadone/buprenorphine) with overdose reversal (naloxone).",
+          "minimal_change_to_correct": "Change [As] to 'Methadone is used for acute overdose reversal'."
+        }
+      },
+      "examiner_twist": "In other shifts, option letters A and B swap positions — always read the exact option text, never memorize letter A!",
+      "fast_safe_method": "Three-step AR gate: (1) [As]=T? Yes. (2) [R]=T? Yes. (3) '[As] BECAUSE [R]' makes sense? Yes → match text 'both true AND correct explanation'.",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "Methadone maintenance = 'M'aintains smooth level via long t1/2 (read A/B text carefully!)."
+    },
+    {
+      "question_id": 16300,
+      "archetype": "assertion_reason",
+      "question_demand": "Evaluate truth of [As] and [R] for Hydrophilic ointment and test causal linkage.",
+      "critical_clues": ["Assertion [As]", "Reason [R]", "Hydrophilic ointment", "sodium lauryl sulphate"],
+      "governing_principle": "Hydrophilic ointment (USP) is an oil-in-water (o/w) emulsion base containing sodium lauryl sulphate (SLS) as an anionic surfactant/emulsifier, rendering it water-washable.",
+      "options_audit": {
+        "A": {
+          "status": "supported",
+          "reason": "[As] is TRUE (water-washable o/w base; ignore minor typo 'waters' in source). [R] is TRUE (contains SLS as emulsifier). Because o/w emulsification by SLS lets water wash the base away, [R] explains [As].",
+          "distractor_misconception": "None — direct formulation cause-and-effect.",
+          "minimal_change_to_correct": "N/A (keyed answer)."
+        },
+        "B": {
+          "status": "contradicted",
+          "reason": "The presence of SLS (forming an o/w emulsion) directly explains why hydrophilic ointment is water-washable.",
+          "distractor_misconception": "Treating composition and washability as unrelated facts.",
+          "minimal_change_to_correct": "Change [R] to an unrelated true property (e.g., 'It contains methylparaben as preservative')."
+        },
+        "C": {
+          "status": "contradicted",
+          "reason": "[R] is TRUE — SLS is the classic anionic emulsifier in USP hydrophilic ointment.",
+          "distractor_misconception": "Confusing hydrophilic ointment (SLS, o/w) with white ointment/petrolatum (hydrocarbon base).",
+          "minimal_change_to_correct": "Change [R] to 'It contains only white petrolatum'."
+        },
+        "D": {
+          "status": "contradicted",
+          "reason": "[As] is TRUE — hydrophilic ointment is specifically classified as water-removable/washable.",
+          "distractor_misconception": "Confusing 'hydrophilic petrolatum' (absorption w/o base, not water-washable) with 'hydrophilic ointment' (o/w, water-washable).",
+          "minimal_change_to_correct": "Change [As] to 'Hydrophilic petrolatum is water-washable'."
+        }
+      },
+      "examiner_twist": "Classic pharmaceutics trap: 'Hydrophilic OINTMENT' (o/w, SLS, washable) vs. 'Hydrophilic PETROLATUM' (w/o, cholesterol, non-washable).",
+      "fast_safe_method": "Test '[As]=T, [R]=T, BECAUSE link=T' → match exact wording for both true + correct explanation.",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "Hydrophilic Ointment = SLS (o/w = Out/Washable)."
+    },
+    {
+      "question_id": 13258,
+      "archetype": "statement_combination",
+      "question_demand": "Verify two independent statements about physical sterilization mechanisms and select the matching combination.",
+      "critical_clues": ["Statement I", "Hot air sterilization", "Oxidation", "Autoclaving", "Protein denaturation"],
+      "governing_principle": "Dry heat (hot air oven) kills microbes primarily by oxidation of cellular constituents; moist heat (autoclaving/steam under pressure) kills primarily by coagulation/denaturation of proteins.",
+      "options_audit": {
+        "A": {
+          "status": "contradicted",
+          "reason": "Marks Statement II false, though autoclaving truly kills via protein denaturation/coagulation.",
+          "distractor_misconception": "Overlooking moist-heat protein denaturation.",
+          "minimal_change_to_correct": "Swap II to 'Oxidation'."
+        },
+        "B": {
+          "status": "contradicted",
+          "reason": "Marks Statement I false, though dry-heat sterilization truly acts via oxidation.",
+          "distractor_misconception": "Swapping dry-heat and moist-heat mechanisms.",
+          "minimal_change_to_correct": "Swap I to 'Protein denaturation'."
+        },
+        "C": {
+          "status": "supported",
+          "reason": "Both Statement I (hot air = oxidation) and Statement II (autoclave = protein denaturation) are TRUE.",
+          "distractor_misconception": "None — exact standard microbiology pairing.",
+          "minimal_change_to_correct": "N/A (keyed answer)."
+        },
+        "D": {
+          "status": "contradicted",
+          "reason": "Both statements are true, not false.",
+          "distractor_misconception": "Reversing both pairs mentally.",
+          "minimal_change_to_correct": "Swap the mechanisms in BOTH statements."
+        }
+      },
+      "examiner_twist": "Frequently swaps the two mechanisms in one statement so candidates miss the subtle swap.",
+      "fast_safe_method": "Write T/F independently beside I and II: I=T (dry/O2=Oxidation), II=T (wet=Denaturation) → Both.",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "Dry air = Oxidation (DO). Wet steam = Denaturation/coagulation (like boiling an egg)."
+    },
+    {
+      "question_id": 17689,
+      "archetype": "statement_combination",
+      "question_demand": "Verify Statement I and Statement II about types of angina independently.",
+      "critical_clues": ["Statement I", "vasospastic angina", "Statement II", "Prinzmetal's angina", "coronary vasospasm"],
+      "governing_principle": "Vasospastic angina and Prinzmetal's (variant) angina are synonyms for the SAME condition: reversible coronary artery spasm reducing oxygen delivery (often at rest), NOT classic exertional fixed-stenosis (stable) angina.",
+      "options_audit": {
+        "A": {
+          "status": "contradicted",
+          "reason": "Statement I actually describes classic stable/exertional angina, NOT vasospastic angina.",
+          "distractor_misconception": "Reading 'myocardial oxygen imbalance' as vaguely true without noticing the swapped angina label.",
+          "minimal_change_to_correct": "Replace 'vasospastic angina' in Statement I with 'classic stable (exertional) angina'."
+        },
+        "B": {
+          "status": "contradicted",
+          "reason": "Statement II accurately defines Prinzmetal's angina as decreased oxygen delivery from reversible coronary vasospasm.",
+          "distractor_misconception": "Failing to recognize Prinzmetal's = vasospastic angina.",
+          "minimal_change_to_correct": "Change Statement II to say 'fixed atherosclerotic plaque with exercise'."
+        },
+        "C": {
+          "status": "contradicted",
+          "reason": "Both truth values are inverted.",
+          "distractor_misconception": "Confusing stable angina and variant/Prinzmetal's angina definitions.",
+          "minimal_change_to_correct": "Swap the definitions of I and II."
+        },
+        "D": {
+          "status": "supported",
+          "reason": "Statement I is INCORRECT (describes stable exertional angina, not vasospastic) and Statement II is CORRECT (Prinzmetal's = reversible coronary vasospasm).",
+          "distractor_misconception": "None — catches the internal contradiction immediately.",
+          "minimal_change_to_correct": "N/A (keyed answer)."
+        }
+      },
+      "examiner_twist": "Notice I and II contradict each other — if you know vasospastic = Prinzmetal's, both CANNOT be correct with opposite mechanisms!",
+      "fast_safe_method": "Spot synonym trap: vasospastic == Prinzmetal's → I describes demand/exercise (F), II describes spasm/delivery (T) → D.",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "needs_human_review",
+        "verification_sources": []
+      },
+      "memory_hook": "Prinzmetal's = Vasospasm = ↓ Supply at rest (NOT ↑ demand on exercise)."
+    },
+    {
+      "question_id": 15724,
+      "archetype": "conflict_review",
+      "question_demand": "Identify the B-complex vitamin deficiency classically linked with burning feet syndrome (Gopalan syndrome). [CONFLICT: source key vs. source explanation disagree!]",
+      "critical_clues": ["Burning feet syndrome", "deficiency", "KEY_MISMATCH"],
+      "governing_principle": "NEVER memorize a flagged conflicting key blindly. Separate official/scraped key (D: Vitamin B12) from source explanation (C: Pantothenic acid / Vitamin B5) and verify against a primary nutrition/pharmacology textbook.",
+      "options_audit": {
+        "A": {
+          "status": "contradicted",
+          "reason": "Riboflavin (B2) deficiency classically causes cheilosis, glossitis, angular stomatitis, and corneal vascularization.",
+          "distractor_misconception": "Mixing up B-vitamin deficiency syndromes.",
+          "minimal_change_to_correct": "Change stem to 'cheilosis and angular stomatitis'."
+        },
+        "B": {
+          "status": "contradicted",
+          "reason": "Pyridoxine (B6) deficiency causes peripheral neuropathy (e.g., with isoniazid), sideroblastic anemia, and seizures — distinct from classical pantothenic-acid burning feet syndrome.",
+          "distractor_misconception": "Confusing general peripheral neuropathy (B6) with classic named 'burning feet syndrome' (B5).",
+          "minimal_change_to_correct": "Change stem to 'isoniazid-induced peripheral neuropathy'."
+        },
+        "C": {
+          "status": "ambiguous",
+          "reason": "Source explanation explicitly identifies Pantothenic acid (Vitamin B5) — linked by Dr. C. Gopalan — as the cause of burning feet syndrome, directly contradicting the scraped key (D).",
+          "distractor_misconception": "Source conflict: explanation points to C while marked key is D.",
+          "minimal_change_to_correct": "Verify against standard pharmacology/biochemistry reference and record official board key before resolving."
+        },
+        "D": {
+          "status": "ambiguous",
+          "reason": "Marked as the scraped key ('D: Vitamin B12'), yet B12 deficiency causes megaloblastic anemia and subacute combined degeneration — NOT classically burning feet syndrome (explanation conflicts).",
+          "distractor_misconception": "Trusting an unverified scraped answer key without checking the explanation.",
+          "minimal_change_to_correct": "Confirm against official TNMRB 2023 Batch-2 final answer key PDF."
+        }
+      },
+      "examiner_twist": "Source bank has KEY_MISMATCH (TNMRB_FLAGGED_REVIEW #2). Do NOT trust marked key D without checking the official TNMRB key and standard texts.",
+      "fast_safe_method": "When a KEY_MISMATCH badge appears, pause, verify the underlying biochemistry (B5 = Gopalan's burning feet), and cross-check before adding a local fix.",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "conflict",
+        "verification_sources": []
+      },
+      "memory_hook": "CONFLICT ITEM — TNMRB Q14: Key says D (B12), Explanation says C (B5 Pantothenic acid). Verify primary source!"
+    },
+    {
+      "question_id": 15758,
+      "archetype": "conflict_review",
+      "question_demand": "Identify the classic serious adverse effect of prolonged hydralazine therapy. [CONFLICT: source key vs. source explanation disagree!]",
+      "critical_clues": ["Prolonged use", "hydralazine", "KEY_MISMATCH"],
+      "governing_principle": "NEVER force a single key on a flagged conflict item. Keep scraped key (B: Haemolytic anemia) strictly separated from source explanation (D: Lupus erythematosus / drug-induced lupus).",
+      "options_audit": {
+        "A": {
+          "status": "contradicted",
+          "reason": "Thrombocytopenia is not the signature prolonged hydralazine syndrome.",
+          "distractor_misconception": "Confusing unrelated hematologic ADRs.",
+          "minimal_change_to_correct": "Change stem to 'heparin-induced' if testing thrombocytopenia."
+        },
+        "B": {
+          "status": "ambiguous",
+          "reason": "Marked as the scraped key ('B: Haemolytic anemia'), which conflicts with the attached explanation. Autoimmune hemolytic anemia is classically associated with methyldopa, not hydralazine.",
+          "distractor_misconception": "Confusing methyldopa (hemolytic anemia) with hydralazine (drug-induced lupus).",
+          "minimal_change_to_correct": "Verify against official TNMRB 2023 Batch-2 answer key PDF."
+        },
+        "C": {
+          "status": "contradicted",
+          "reason": "Gynecomastia is classically associated with spironolactone, digoxin, cimetidine, or ketoconazole — not hydralazine.",
+          "distractor_misconception": "Mixing up unrelated drug-class ADR triads.",
+          "minimal_change_to_correct": "Change stem to 'spironolactone'."
+        },
+        "D": {
+          "status": "ambiguous",
+          "reason": "Source explanation explicitly identifies drug-induced lupus erythematosus (SLE-like syndrome) as the key prolonged hydralazine ADR, directly contradicting scraped key B.",
+          "distractor_misconception": "Source conflict: explanation points to D while marked key is B.",
+          "minimal_change_to_correct": "Verify against official TNMRB 2023 key and standard pharmacology textbook."
+        }
+      },
+      "examiner_twist": "Classic antihypertensive ADR swap: Methyldopa → hemolytic anemia; Hydralazine (slow acetylators) → lupus-like syndrome. Source key B is flagged KEY_MISMATCH (TNMRB_FLAGGED_REVIEW #4).",
+      "fast_safe_method": "Always read conflict banners separately — never let a scraped key overwrite classic slow-acetylator ADR pharmacology (SHIPP: Sulfonamides, Hydralazine, Isoniazid, Procainamide, Phenytoin).",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "conflict",
+        "verification_sources": []
+      },
+      "memory_hook": "CONFLICT ITEM — TNMRB Q48: Key says B (Haemolytic anemia — that's methyldopa!), Explanation says D (Lupus)."
+    },
+    {
+      "question_id": 15865,
+      "archetype": "conflict_review",
+      "question_demand": "Identify the chemical class of the principal constituent of autumn crocus (Colchicum). [CONFLICT: source key vs. source explanation disagree!]",
+      "critical_clues": ["autumn crocus", "principal constituent", "KEY_MISMATCH"],
+      "governing_principle": "NEVER hide conflicts between scraped keys and source explanations. Keep marked key (A: Quinoline alkaloid) strictly separate from explanation (B: alkylamine / colchicine protoalkaloid).",
+      "options_audit": {
+        "A": {
+          "status": "ambiguous",
+          "reason": "Marked as the scraped key ('A: Quinoline alkaloid'), yet quinoline alkaloids are found in Cinchona/Camptotheca, whereas autumn crocus (Colchicum) yields colchicine — conflicting with the attached explanation.",
+          "distractor_misconception": "Trusting an unverified scraped key that misclassifies colchicine as quinoline.",
+          "minimal_change_to_correct": "Check official TNMRB 2023 Batch-3 answer key PDF."
+        },
+        "B": {
+          "status": "ambiguous",
+          "reason": "Source explanation explicitly says 'Alkylamine - Colchicine is the main constituent' (note: pharmacognosy textbooks classify colchicine as a protoalkaloid / amino alkaloid / tropolone derivative with exocyclic nitrogen), contradicting marked key A.",
+          "distractor_misconception": "Source conflict: explanation matches B while marked key is A.",
+          "minimal_change_to_correct": "Verify exact textbook classification (protoalkaloid/amino alkaloid) and official TNMRB key."
+        },
+        "C": {
+          "status": "contradicted",
+          "reason": "Indole alkaloids include ergot, rauwolfia, vinca, and nux vomica — not Colchicum.",
+          "distractor_misconception": "Guessing the most common alkaloid subclass.",
+          "minimal_change_to_correct": "Change stem to 'vinca/rauwolfia/ergot'."
+        },
+        "D": {
+          "status": "contradicted",
+          "reason": "Imidazole alkaloids include pilocarpine (Pilocarpus jaborandi) — not Colchicum.",
+          "distractor_misconception": "Confusing jaborandi with colchicum.",
+          "minimal_change_to_correct": "Change stem to 'jaborandi leaves'."
+        }
+      },
+      "examiner_twist": "Source bank has KEY_MISMATCH (TNMRB_FLAGGED_REVIEW #15). Marked key A contradicts explanation B.",
+      "fast_safe_method": "Separate alkaloid class from plant synonym first: Autumn crocus = Colchicum = Colchicine (amino alkaloid / protoalkaloid, Liliaceae).",
+      "fact_check": {
+        "independently_verified_answer": null,
+        "verification_status": "conflict",
+        "verification_sources": []
+      },
+      "memory_hook": "CONFLICT ITEM — TNMRB Q55: Key says A (Quinoline), Explanation says B (Alkylamine / Colchicine). Verify primary source!"
+    }
+  ]
+}
