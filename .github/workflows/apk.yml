@@ -25,6 +25,7 @@ jobs:
           mkdir www
           cp ../index.html ../manifest.webmanifest ../sw.js ../icon-192.png ../icon-512.png www/
           cp -r ../js www/js
+          cp -r ../css www/css
           cp -r ../data www/data
           # NOTE: images/ (5,467 files, large binary footprint) is intentionally optional
           # to keep the debug APK size within practical download/install budgets.

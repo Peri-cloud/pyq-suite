@@ -1,4 +1,4 @@
-const C = 'pyqsuite-lab-v9';
+const C = 'pyqsuite-lab-v10';
 
 // Fast core precache: app shell + image map + js modules + lightweight data sidecars.
 // Heavy sidecars (data/audit_ledger.js ~6.1 MB, data/examiner_index.js ~1.0 MB) are lazy-cached on fetch.
@@ -9,6 +9,8 @@ const PRECACHE = [
   'icon-192.png',
   'icon-512.png',
   'images/map.js',
+  'css/enterprise_ui.css',
+  'js/ux_controls.js',
   'js/search_index.js',
   'js/analytics_lab.js',
   'js/reasoning_coach.js',
