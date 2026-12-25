@@ -6,14 +6,16 @@
     D = JSON.parse(document.getElementById("pyq-syllabus-json").textContent);
     SYL = D.syllabus;
   } catch (e) { return; }
-  var TOPICS = D.tags.topics, TAGS = D.tags.tags;
+  var TOPICS = D.tags.topics, TAGS = D.tags.tags, EXTRA = D.tags.extra || {};
   var topicInfo = {}, subjTopics = {};
   TOPICS.forEach(function (t) { topicInfo[t[0]] = t; (subjTopics[t[1]] = subjTopics[t[1]] || []).push(t); });
   var DONE_KEY = "pyq_syllabus_v1";
   var done = Store.get(DONE_KEY, {});
   if (!done || typeof done !== "object" || Array.isArray(done)) done = {};
+  var activeView = "tracker"; // tracker | analytics
   var activeExam = "tnmrb";
   var activeFilter = null; // {label, test:function(id)}
+  var analyticsLoadState = "idle"; // idle | loading | loaded | unavailable
 
   function saveDone() { Store.set(DONE_KEY, done); }
   function tagOf(id) { var s = TAGS[id]; return s ? s.split(":")[0] : null; }
@@ -61,6 +63,26 @@
   function practiceSubjects(label, subs) {
     var set = {}; subs.forEach(function (s) { set[s] = 1; });
     practice(label, function (id) { return set[subjectOfId(id)]; });
+  }
+
+  /* lazy loader for PYQ Analytics Lab */
+  function loadAnalyticsLab(cb) {
+    if (analyticsLoadState === "loaded" && window.PYQ_ANALYTICS_LAB) { cb(true); return; }
+    if (analyticsLoadState === "unavailable") { cb(false); return; }
+    if (window.PYQ_ANALYTICS_LAB) { analyticsLoadState = "loaded"; cb(true); return; }
+    if (analyticsLoadState === "loading") return;
+    analyticsLoadState = "loading";
+    try {
+      var sc = document.createElement("script");
+      sc.src = "js/analytics_lab.js";
+      sc.async = true;
+      sc.onload = function () {
+        analyticsLoadState = window.PYQ_ANALYTICS_LAB ? "loaded" : "unavailable";
+        cb(analyticsLoadState === "loaded");
+      };
+      sc.onerror = function () { analyticsLoadState = "unavailable"; cb(false); };
+      document.head.appendChild(sc);
+    } catch (e) { analyticsLoadState = "unavailable"; cb(false); }
   }
 
   /* wrap showPage + backup */
@@ -121,7 +143,7 @@
   }
   function renderSummary() {
     var box = document.getElementById("syl-summary"); if (!box) return;
-    var ex = SYL.exams[activeExam], st = stats(), rows = [];
+    var ex = SYL.exams[activeExam], st = stats();
     var subs = activeExam === "tnmrb" ? ex.subjects : null;
     box.innerHTML = "";
     if (subs) {
@@ -151,8 +173,50 @@
   }
   function render() {
     var root = document.getElementById("syl-root"); if (!root) return;
-    var ex = SYL.exams[activeExam], st = stats();
     root.innerHTML = "";
+
+    /* Sub-view tabs: Syllabus Tracker | PYQ Analytics */
+    var viewTabs = el("div", { "class": "syl-tabs", role: "tablist" }, []);
+    [["tracker", "Syllabus Tracker"], ["analytics", "PYQ Analytics"]].forEach(function (vt) {
+      var vb = el("button", {
+        "class": "btn" + (vt[0] === activeView ? " primary" : ""),
+        type: "button", role: "tab", "aria-selected": vt[0] === activeView ? "true" : "false"
+      }, [vt[1]]);
+      on(vb, "click", function () { activeView = vt[0]; render(); });
+      viewTabs.appendChild(vb);
+    });
+    root.appendChild(viewTabs);
+
+    if (activeView === "analytics") {
+      var mountBox = el("div", { id: "an-root" }, [el("p", { "class": "subtle" }, ["Loading PYQ Analytics Lab\u2026"])]);
+      root.appendChild(mountBox);
+      loadAnalyticsLab(function (ok) {
+        if (activeView !== "analytics") return;
+        var box = document.getElementById("an-root");
+        if (!box) return;
+        if (!ok || !window.PYQ_ANALYTICS_LAB) {
+          box.innerHTML = "";
+          box.appendChild(el("div", { "class": "an-warn" }, [
+            "Could not load js/analytics_lab.js (standalone mode). Syllabus Tracker continues to work normally."
+          ]));
+          return;
+        }
+        window.PYQ_ANALYTICS_LAB.mount(box, {
+          data: PYQ_DATA,
+          topics: TOPICS,
+          tags: TAGS,
+          extra: EXTRA,
+          topicInfo: topicInfo,
+          el: el,
+          on: on,
+          practiceTopics: practiceTopics,
+          practiceSubjects: practiceSubjects
+        });
+      });
+      return;
+    }
+
+    var ex = SYL.exams[activeExam], st = stats();
     var tabs = el("div", { "class": "syl-tabs", role: "tablist" }, []);
     Object.keys(SYL.exams).forEach(function (k) {
       var b = el("button", { "class": "btn" + (k === activeExam ? " primary" : ""), type: "button", role: "tab", "aria-selected": k === activeExam ? "true" : "false" }, [SYL.exams[k].name.split(" (")[0]]);
