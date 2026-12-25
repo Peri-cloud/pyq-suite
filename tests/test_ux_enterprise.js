@@ -32,11 +32,12 @@ const css = fs.readFileSync(cssPath, 'utf8');
 check(css.includes('data-theme="light"'), 'CSS defines light theme tokens');
 check(css.includes('data-theme="dark"'), 'CSS defines dark theme tokens');
 check(css.includes('data-theme="sepia"'), 'CSS defines sepia theme tokens');
-check(css.includes('#f6f1e7') && css.includes('#fcf9f2') && css.includes('#2c241b') && css.includes('#0f766e'), 'CSS uses Warm Sepia palette');
+check(css.includes('#ebe2d0') && css.includes('#fdfaf3') && css.includes('#2c241b') && css.includes('#0f766e'), 'CSS uses Warm Sepia palette');
 check(css.includes('data-font="sm"') && css.includes('data-font="md"') && css.includes('data-font="lg"'), 'CSS defines S/M/L reading font scales');
 check(css.includes('tabular-nums'), 'CSS enforces tabular-nums');
 check(css.includes('content-visibility: auto'), 'CSS enables 60fps content-visibility: auto virtualization');
 check(css.includes('prefers-reduced-motion: reduce'), 'CSS respects prefers-reduced-motion');
+check(css.includes('--q-bg') && css.includes('--expl-bg') && css.includes('.opt-btn.correct') && css.includes('.answerkey-row') && css.includes('.solution-label'), 'CSS defines 4-zone Question/Options/Answer/Solution hierarchy');
 check(!/https?:\/\/fonts\.googleapis|https?:\/\/cdn\./i.test(css), 'CSS has zero external font/CDN URLs');
 
 // 3. js/ux_controls.js unit tests in Node VM sandbox
