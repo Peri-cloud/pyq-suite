@@ -15,7 +15,11 @@
 
   function getCardState(id) {
     if (!cardState[id]) {
-      cardState[id] = { unlocked: false, eliminated: {}, confidence: null, hintStep: 0 };
+      cardState[id] = {
+        unlocked: false, eliminated: {}, confidence: null, hintStep: 0,
+        stemStartTs: Date.now(), solveStartTs: null, readingMs: 0, solvingMs: 0,
+        logged: false, selectedErrors: {}
+      };
     }
     return cardState[id];
   }
@@ -210,13 +214,42 @@
     var optsWrap = card.querySelector(".options");
     var toolbar = el("div", { "class": "rc-toolbar" }, []);
 
+    /* Phase 5: Progressive Timed Reading Stage selector */
+    if (window.PYQ_TELEMETRY && ctx.getStage && ctx.setStage) {
+      var curStage = ctx.getStage();
+      var stRow = el("div", { "class": "rc-conf-bar" }, [
+        el("span", { "class": "subtle", style: "font-weight:700;" }, ["Stage:"])
+      ]);
+      window.PYQ_TELEMETRY.STAGES.forEach(function (stg) {
+        var sb = el("button", {
+          "class": "btn sm" + (curStage === stg.id ? " primary" : ""),
+          type: "button",
+          title: stg.desc
+        }, [stg.label]);
+        on(sb, "click", function () { ctx.setStage(stg.id); ctx.refreshCard(id); });
+        stRow.appendChild(sb);
+      });
+      if (st.readingMs > 0 || st.solvingMs > 0) {
+        stRow.appendChild(el("span", { "class": "rc-badge" }, [
+          "Read: " + (st.readingMs / 1000).toFixed(1) + "s · Solve: " + (st.solvingMs / 1000).toFixed(1) + "s"
+        ]));
+      }
+      toolbar.appendChild(stRow);
+    }
+
     if (!p.answered && !st.unlocked && optsWrap) {
       optsWrap.classList.add("rc-locked");
       var unlockRow = el("div", { "class": "rc-lock-banner" }, [
         el("span", {}, ["Step 1\u20132 Stem Lock: Read the stem and highlighted clues first before viewing options."]),
         (function () {
           var ub = el("button", { "class": "btn sm primary", type: "button" }, ["Unlock options (Step 3)"]);
-          on(ub, "click", function () { st.unlocked = true; ctx.refreshCard(id); });
+          on(ub, "click", function () {
+            if (st.stemStartTs) st.readingMs += Math.max(0, Date.now() - st.stemStartTs);
+            st.stemStartTs = null;
+            st.solveStartTs = Date.now();
+            st.unlocked = true;
+            ctx.refreshCard(id);
+          });
           return ub;
         })()
       ]);
@@ -320,13 +353,32 @@
       card.appendChild(toolbar);
     }
 
-    /* Post-answer or Step 4: Separated Truth Display + Full 9-Part Breakdown */
+    /* Post-answer or Step 4: Separated Truth Display + Full 9-Part Breakdown + Error Taxonomy */
     if (p.answered && st.confidence) {
       var tagNote = (p.correct && st.confidence === "Low")
-        ? "Confidence: Low on a correct answer — treat as fragile guess and retest later."
+        ? "FRAGILE GUESS (Low confidence on right answer) \u2014 NOT mastered; scheduled +24h retest."
         : ("Confidence recorded: " + st.confidence);
       var fb = card.querySelector(".feedback");
-      if (fb) fb.appendChild(el("span", { "class": "rc-badge", style: "margin-left:8px;" }, [tagNote]));
+      if (fb) fb.appendChild(el("span", { "class": "rc-badge" + ((p.correct && st.confidence === "Low") ? " conflict" : ""), style: "margin-left:8px;" }, [tagNote]));
+    }
+
+    if (p.answered && window.PYQ_TELEMETRY && ctx.toggleError) {
+      var errDetails = el("details", { "class": "rc-breakdown" }, [
+        el("summary", { style: "cursor:pointer;font-weight:700;" }, ["Tag error cause(s) for Micro-Drills (16 canonical categories)"])
+      ]);
+      var errGrid = el("div", { "class": "tel-err-chips" }, []);
+      window.PYQ_TELEMETRY.ERROR_CATEGORIES.forEach(function (cat) {
+        var onFlag = !!st.selectedErrors[cat.id];
+        var eb = el("button", { "class": "btn sm" + (onFlag ? " primary" : ""), type: "button" }, [cat.label]);
+        on(eb, "click", function () {
+          st.selectedErrors[cat.id] = !st.selectedErrors[cat.id];
+          ctx.toggleError(id, cat.id);
+          ctx.refreshCard(id);
+        });
+        errGrid.appendChild(eb);
+      });
+      errDetails.appendChild(errGrid);
+      card.appendChild(errDetails);
     }
 
     if (pilot && (p.answered || st.hintStep >= 4)) {
@@ -343,6 +395,23 @@
     hasPilot: function (id) { return !!pilotById[id]; },
     isLoaded: function () { return pilotLoadState === "loaded"; },
     ensurePilotLoaded: ensurePilotLoaded,
+    getTimingAndMeta: function (id) {
+      var st = getCardState(id);
+      if (st.solveStartTs) {
+        st.solvingMs += Math.max(0, Date.now() - st.solveStartTs);
+        st.solveStartTs = null;
+      } else if (st.stemStartTs && !st.unlocked) {
+        st.readingMs += Math.max(0, Date.now() - st.stemStartTs);
+        st.stemStartTs = null;
+      }
+      var elim = Object.keys(st.eliminated).filter(function (k) { return !!st.eliminated[k]; });
+      return {
+        reading_ms: Math.round(st.readingMs),
+        solving_ms: Math.round(st.solvingMs),
+        confidence: st.confidence ? st.confidence.toLowerCase() : null,
+        eliminated_options: elim
+      };
+    },
     decorateCard: decorateCard
   };
 })();
