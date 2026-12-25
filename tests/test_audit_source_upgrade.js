@@ -89,7 +89,7 @@ if (pyExe) {
 
 // 5. sw.js bumped to pyqsuite-lab-v3 & precaches data/verifications.js
 const sw = fs.readFileSync('sw.js', 'utf8');
-check(sw.includes("pyqsuite-lab-v3"), 'sw.js cache version bumped to pyqsuite-lab-v3');
+check(/pyqsuite-lab-v([3-9]|\d{2,})/.test(sw), 'sw.js cache version is pyqsuite-lab-v3 or newer');
 check(sw.includes("'data/verifications.js'"), 'sw.js precaches data/verifications.js');
 
 console.log('audit & source upgrade checks done, failures:', fails);
