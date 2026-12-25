@@ -24,6 +24,11 @@ jobs:
           npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           mkdir www
           cp ../index.html ../manifest.webmanifest ../sw.js ../icon-192.png ../icon-512.png www/
+          cp -r ../js www/js
+          cp -r ../data www/data
+          # NOTE: images/ (5,467 files, large binary footprint) is intentionally optional
+          # to keep the debug APK size within practical download/install budgets.
+          # Add `cp -r ../images www/images` only if full offline image bundling is required.
           npx cap init "Pharmacist PYQ" com.perikaran.pyqsuite --web-dir www
           npx cap add android
           for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
