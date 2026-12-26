@@ -29,6 +29,7 @@ const steps = [
   ['tests/test_ux_dock_palette.js', [path.join('tests', 'test_ux_dock_palette.js')]],
   ['tests/test_pharmatest_overlay.js', [path.join('tests', 'test_pharmatest_overlay.js')]],
   ['tests/test_booster_pack.js', [path.join('tests', 'test_booster_pack.js')]],
+  ['tests/test_clean_study_mode.js', [path.join('tests', 'test_clean_study_mode.js')]],
 ];
 
 let failed = 0;
