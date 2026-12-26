@@ -138,6 +138,10 @@ check(html.includes('pyq_last_backup_ts_v1'), 'index.html declares pyq_last_back
 check(html.includes('nit_sim: loadNitSimBackup()'), 'buildBackupPayload includes nit_sim');
 check(html.includes('obj.nit_sim !== undefined && !Array.isArray(obj.nit_sim)'), 'validateBackupShape validates nit_sim optionally');
 check(html.includes('if (Array.isArray(obj.nit_sim)) saveNitSimBackup(obj.nit_sim);'), 'importBackup restores nit_sim backward-compatibly');
+check(html.includes('pyq_booster_prog_v1'), 'index.html declares pyq_booster_prog_v1');
+check(html.includes('booster_prog: loadBoosterProgBackup()'), 'buildBackupPayload includes booster_prog');
+check(html.includes('obj.booster_prog !== undefined && !isPlainObject(obj.booster_prog)'), 'validateBackupShape validates booster_prog optionally');
+check(html.includes('if (isPlainObject(obj.booster_prog)) saveBoosterProgBackup(obj.booster_prog);'), 'importBackup restores booster_prog backward-compatibly');
 check(html.includes('allQuestions: PYQ_DATA') && html.includes('exportBackup: exportBackupNow'), 'renderProgressPanel receives allQuestions & exportBackup');
 check(telSrc.includes('Today\\u2019s Smart Session') && telSrc.includes('Export Backup Now (pyq-backup-v2)'), 'telemetry_coach.js renders Smart Session & Backup Safeguard');
 
