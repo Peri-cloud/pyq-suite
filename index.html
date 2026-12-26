@@ -550,6 +550,8 @@ html, body{max-width:100%; overflow-x:hidden;}
     <button id="p-random15" class="btn primary">&#127922; Try 15 random</button>
     <button id="p-coach-toggle" class="btn" type="button" aria-pressed="false">&#129504; Guided Coach: Off</button>
     <button id="p-pilot25" class="btn" type="button" title="Filter to the 25 reviewed Guided Coach pilot MCQs">&#127919; Guided Pilot (25)</button>
+    <button id="p-noexp-btn" class="btn" type="button" aria-pressed="false" title="Filter questions with no built-in or overlay explanation">&#128221; No Explanation</button>
+    <button id="p-booster-btn" class="btn" type="button" title="Open isolated PharmaTest Booster &amp; Chemistry Pack (~10.2k MCQs)">&#129514; Booster &amp; Chemistry (10.2k)</button>
     <button id="p-reset" class="btn">Reset filters</button>
   </div>
 
@@ -746,6 +748,8 @@ html, body{max-width:100%; overflow-x:hidden;}
 <script src="js/search_index.js" onerror="void 0"></script>
 <script src="data/verifications.js" onerror="void 0"></script>
 <script src="data/explanation_overlay.js" onerror="void 0"></script>
+<script src="data/booster/manifest.js" onerror="void 0"></script>
+<script src="js/booster_lab.js" onerror="void 0"></script>
 
 <script>
 
@@ -1331,6 +1335,7 @@ function readPracticeFilters() {
   };
 }
 var coachFilterActive = false;
+var noExpFilterActive = false;
 var customDrillFilter = null; // { label, idSet }
 function launchCustomDrill(label, idList) {
   var set = {};
@@ -1394,6 +1399,7 @@ function matchesFilters(id, f) {
   if (!q) return false;
   if (customDrillFilter && !customDrillFilter.idSet[id]) return false;
   if (coachFilterActive && window.PYQ_REASONING_COACH && !window.PYQ_REASONING_COACH.hasPilot(id)) return false;
+  if (noExpFilterActive && (String(q.explanation || "").replace(/^\s+|\s+$/g, "") || (typeof getExplanationOverlay === "function" && getExplanationOverlay(id)))) return false;
   if (f.examFolder && q.exam_folder !== f.examFolder) return false;
   if (f.test && q.test !== f.test) return false;
   if (f.subject && q.subject !== f.subject) return false;
@@ -1439,8 +1445,21 @@ function applyPracticeFilters() {
   on($(sel), "change", applyPracticeFilters);
 });
 on($("#p-search"), "input", debounce(applyPracticeFilters, 250));
+on($("#p-noexp-btn"), "click", function () {
+  noExpFilterActive = !noExpFilterActive;
+  var nb = $("#p-noexp-btn");
+  if (nb) { nb.classList.toggle("primary", noExpFilterActive); nb.setAttribute("aria-pressed", noExpFilterActive ? "true" : "false"); }
+  applyPracticeFilters();
+});
+on($("#p-booster-btn"), "click", function () {
+  if (window.PYQ_BOOSTER_LAB && typeof window.PYQ_BOOSTER_LAB.openDrawer === "function") window.PYQ_BOOSTER_LAB.openDrawer();
+  else toast("Booster pack module not loaded (standalone mode).");
+});
 on($("#p-reset"), "click", function () {
   coachFilterActive = false;
+  noExpFilterActive = false;
+  var nbR = $("#p-noexp-btn");
+  if (nbR) { nbR.classList.remove("primary"); nbR.setAttribute("aria-pressed", "false"); }
   customDrillFilter = null;
   ["#p-exam", "#p-test", "#p-subject", "#p-year"].forEach(function (s) { if ($(s)) $(s).value = ""; });
   if ($("#p-status")) $("#p-status").value = "all";
