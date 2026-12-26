@@ -1,0 +1,2071 @@
+{
+  "schema": "pyq-explanation-overlay-v1",
+  "generated_at": "2026-12-26T09:22:58Z",
+  "source_sha256": "216e4cbc75c822a1cd8301257cd07cc3992dccc91b54e5ac8fcb6ae0bb5c379a",
+  "source_note": "Secondary unverified explanations from local_sources/pharmatest_mcqs.json. Fills ONLY empty built-in explanations; never overwrites #pyq-data-json or existing explanations.",
+  "stats": {
+    "historical_total": 20812,
+    "historical_missing_exp": 1821,
+    "overlay_filled": 228,
+    "overlay_key_agrees": 211,
+    "overlay_key_differs": 17,
+    "km_matched": 20,
+    "tnmrb_matched": 1,
+    "substantive_conflicts": 53,
+    "pt_skipped_junk_or_empty": 51
+  },
+  "records": {
+    "38": {
+      "explanation": "The Indian Patents Act was originally enacted in 1970. It was subsequently amended in 1999, 2002, and 2005 to comply with the World Trade Organization's TRIPS agreement.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000032",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "1970",
+      "key_agrees": true
+    },
+    "102": {
+      "explanation": "The duodenum is the first and shortest part of the small intestine, connecting the stomach to the jejunum. It receives digestive juices from the pancreas and liver.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000034",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "at the uppermost part of the small intestine",
+      "key_agrees": true
+    },
+    "103": {
+      "explanation": "The pericardium is a double-layered sac enclosing and protecting the heart. The outer layer is fibrous, and the inner layer is serous, reducing friction during heartbeats.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000034",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Pericardium",
+      "key_agrees": true
+    },
+    "112": {
+      "explanation": "The radius is a bone located in the forearm (upper limb), not the leg. Leg bones include the femur (thigh), tibia, and fibula (lower leg).",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000034",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Radius",
+      "key_agrees": true
+    },
+    "121": {
+      "explanation": "Bile juice is produced by the liver cells. It is then stored and concentrated in the gallbladder. Bile aids in the emulsification and digestion of fats.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000034",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Liver",
+      "key_agrees": true
+    },
+    "409": {
+      "explanation": "The Modified Borntrager test is specific for anthracene glycosides in aloes. It involves oxidation with ferric chloride followed by acid hydrolysis, producing a red or pink color with ammonia.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000035",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Modified Borntrager test",
+      "key_agrees": true
+    },
+    "410": {
+      "explanation": "The code is consistent with reversing the word and then shifting each letter forward by three: APPLE becomes ELPPA, then HOSSD; this does not yield SDSHO. The supplied key is RGXWE, but the coding rule cannot be established reliably from the example.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000035",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "RGXWE",
+      "key_agrees": true
+    },
+    "411": {
+      "explanation": "The traditional dry-gum ratio for fixed oils, including cod liver oil, is four parts oil, two parts water and one part acacia.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000049",
+      "pt_folder": "Full Mock Tests > PharmaTest Booster 50 SETs",
+      "pt_answer_text": "4 : 2 : 1",
+      "key_agrees": false
+    },
+    "414": {
+      "explanation": "A hammer mill reduces particle size mainly through impact from rapidly rotating hammers. The particles fracture on collision with the hammers and the mill surface.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000049",
+      "pt_folder": "Full Mock Tests > PharmaTest Booster 50 SETs",
+      "pt_answer_text": "Impact",
+      "key_agrees": true
+    },
+    "419": {
+      "explanation": "CP = 6785 × 100/115 = 5900. SP at 25% profit = 5900 × 125/100 = 7375.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000035",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "7375",
+      "key_agrees": true
+    },
+    "452": {
+      "explanation": "Spectrophotometry is a technique used to measure the absorption of radiation (light) by a sample. It measures the intensity of light transmitted through the sample as a function of wavelength.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000035",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Spectrophotometry",
+      "key_agrees": true
+    },
+    "458": {
+      "explanation": "Tartar emetic is the historical name for antimony potassium tartrate, an antimony containing compound. Its former therapeutic applications are limited by significant toxicity and safer alternatives.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000057",
+      "pt_folder": "Full Mock Tests > PharmaTest Booster 50 SETs",
+      "pt_answer_text": "Tartar emetic",
+      "key_agrees": true
+    },
+    "465": {
+      "explanation": "The Axis (C2) is the second cervical vertebra of the vertebral column (spine). It forms a pivot joint with the Atlas (C1) and allows rotation of the head. The spinal cord is nervous tissue, not a bone.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000035",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Vertebral column-Spine",
+      "key_agrees": false
+    },
+    "474": {
+      "explanation": "Insulin preparations must be stored in a refrigerator at 2 to 8°C to maintain their stability and potency. This temperature range prevents degradation and ensures the biological activity of insulin.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000035",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "2 to 8°C",
+      "key_agrees": false
+    },
+    "475": {
+      "explanation": "Type-III Drug Master File (DMF) contains information about packaging materials, including container closure systems, their composition, and compatibility with the drug product.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000035",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Packaging materials",
+      "key_agrees": true
+    },
+    "477": {
+      "explanation": "According to the Biopharmaceutics Classification System (BCS), Class III drugs have high solubility but low permeability. They dissolve well but are poorly absorbed across biological membranes.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000035",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Class III drugs",
+      "key_agrees": true
+    },
+    "511": {
+      "explanation": "Pattern: ×2+1=9, ×2+2=20, ×2+3=43, ×2+4=90. Next: 90×2+5=185.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000036",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "185",
+      "key_agrees": true
+    },
+    "515": {
+      "explanation": "LCM of 86 and 48. 86=2×43, 48=2^4×3. LCM=2^4×3×43=16×3×43=2064 seconds.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000036",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "2064",
+      "key_agrees": true
+    },
+    "517": {
+      "explanation": "Total = 1650+1100=2750. Boys failed=1650×0.58=957. Girls failed=1100×0.64=704. Total failed=1661. % = (1661/2750)×100=60.4%.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000036",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "60.4",
+      "key_agrees": true
+    },
+    "518": {
+      "explanation": "Length of train = 29 × 32 = 928 m. Total distance in 48 sec = 29 × 48 = 1392 m. Platform = 1392 - 928 = 464 m.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000036",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "464",
+      "key_agrees": true
+    },
+    "519": {
+      "explanation": "CP = 6095 × 100/115 = 5300. SP at 25% profit = 5300 × 125/100 = 6625.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000036",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "6625",
+      "key_agrees": true
+    },
+    "534": {
+      "explanation": "An extraction ratio of zero indicates that the organ does not eliminate the drug. The drug passes through the organ without being metabolized or excreted, meaning no elimination occurs at that site.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000036",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Elimination",
+      "key_agrees": true
+    },
+    "552": {
+      "explanation": "Tartrazine is a synthetic lemon-yellow azo dye used as a colouring agent in foods and pharmaceuticals. Indigocarmine gives blue colour, erythrosin gives red, and amaranth gives red-brown.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000036",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Tartrazine",
+      "key_agrees": true
+    },
+    "558": {
+      "explanation": "Large Unilamellar Vesicles (LUVs) have a diameter range of 100 to 400 nm. They consist of a single lipid bilayer enclosing an aqueous core, used in drug delivery systems.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000036",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "100 to 400 nm",
+      "key_agrees": true
+    },
+    "566": {
+      "explanation": "Lyophilization, also known as freeze-drying, involves freezing the product followed by sublimation of ice under vacuum. It is used to dry heat-sensitive materials like vaccines, proteins, and antibiotics.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000036",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Freeze dryer",
+      "key_agrees": true
+    },
+    "567": {
+      "explanation": "The hammer mill works on the principle of impact. Rotating hammers strike the material at high speed, breaking it into smaller particles through repeated high-velocity impacts.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000036",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Impact",
+      "key_agrees": true
+    },
+    "568": {
+      "explanation": "Spray dryers are pneumatic dryers where liquid feed is atomized into a hot gas stream. Flash drying occurs due to the large surface area of droplets, making it suitable for heat-sensitive materials.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000036",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Spray dryer",
+      "key_agrees": true
+    },
+    "576": {
+      "explanation": "Autoclaving is moist heat sterilization using saturated steam under pressure at 121°C (15 psi) for 15-20 minutes. It effectively kills all microorganisms including bacterial spores.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000036",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Moist Heat Sterilization",
+      "key_agrees": true
+    },
+    "585": {
+      "explanation": "Ethylene oxide is a sterilizing gas used for heat-labile medical devices and plastics. It penetrates packaging materials and effectively kills all microorganisms, but requires aeration to remove toxic residues.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000036",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Ethylene oxide",
+      "key_agrees": true
+    },
+    "592": {
+      "explanation": "The cryoscopic method determines the freezing point depression to adjust the tonicity of parenteral preparations. It helps calculate the amount of tonicity adjuster (e.g., sodium chloride) required.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000036",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Isotonicity",
+      "key_agrees": true
+    },
+    "635": {
+      "explanation": "Acetazolamide is a carbonic anhydrase inhibitor used in glaucoma, altitude sickness, and epilepsy. It reduces aqueous humor production and increases bicarbonate excretion, lowering intraocular pressure.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000037",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Acetazolamide",
+      "key_agrees": true
+    },
+    "637": {
+      "explanation": "The State Pharmacy Council consists of elected registered pharmacists and government nominees. This ensures professional representation while maintaining regulatory oversight through government-appointed members.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000037",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Elected pharmacists and government nominees",
+      "key_agrees": true
+    },
+    "641": {
+      "explanation": "Quaternary ammonium compounds (QACs) are cationic surfactants with antimicrobial properties. They disrupt microbial cell membranes and are used as disinfectants and antiseptics in healthcare.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000037",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Cationic surfactants",
+      "key_agrees": true
+    },
+    "644": {
+      "explanation": "Aspirin and paracetamol exhibit additive analgesic effects when combined, producing pain relief that is the sum of their individual effects. They act through different mechanisms without synergism.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000037",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Additive drug combinations",
+      "key_agrees": true
+    },
+    "646": {
+      "explanation": "The volume capacity of a size 1 hard gelatin capsule is approximately 0.5 mL (about 0.48 mL). This is a standard size used for filling powders and granules in pharmaceutical formulations.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000037",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "0.5 mL",
+      "key_agrees": true
+    },
+    "647": {
+      "explanation": "Meiosis produces four haploid daughter cells from one diploid parent cell through two successive divisions. These cells contain half the chromosome number and are genetically different from the parent.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000037",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "4",
+      "key_agrees": true
+    },
+    "654": {
+      "explanation": "A tablet is a solid dosage form, not a liquid. Enemas, ear drops, and nasal drops are all liquid dosage forms used for topical or local administration.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000037",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Tablet",
+      "key_agrees": true
+    },
+    "661": {
+      "explanation": "Combining SSRIs with MAOIs leads to excessive serotonin accumulation, causing serotonin syndrome with symptoms like agitation, confusion, hyperthermia, and muscle rigidity due to overstimulation of serotonin receptors.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000037",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Monoamine oxidase inhibitors",
+      "key_agrees": true
+    },
+    "662": {
+      "explanation": "Human albumin is a plasma volume expander used in hypovolemic shock and burns. It maintains oncotic pressure and expands blood volume by drawing fluid from interstitial spaces into the circulation.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000037",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Human Albumin",
+      "key_agrees": true
+    },
+    "674": {
+      "explanation": "Recombinant interferon-α is used for chronic hepatitis C treatment. It modulates the immune response by enhancing antiviral activity and inhibiting viral replication in hepatocytes.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000037",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Chronic hepatitis C",
+      "key_agrees": true
+    },
+    "678": {
+      "explanation": "In ICH quality guidelines, Q2 signifies \"Validation of Analytical Procedures,\" providing guidance on the parameters required for analytical method validation in pharmaceutical quality control.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000037",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "analytical validation",
+      "key_agrees": true
+    },
+    "680": {
+      "explanation": "Cidofovir is a nucleotide analog antiviral used primarily for the treatment of cytomegalovirus (CMV) retinitis in immunocompromised patients, particularly those with HIV/AIDS.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000037",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Cytomegalovirus (CMV) retinitis",
+      "key_agrees": true
+    },
+    "683": {
+      "explanation": "Sympathetic stimulation of the bladder causes detrusor muscle relaxation and internal sphincter contraction, promoting urine storage. This is mediated by beta-3 receptors on the detrusor.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000037",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Detrusor relaxation and internal sphincter contraction",
+      "key_agrees": true
+    },
+    "693": {
+      "explanation": "Calcium oxalate stones are the most common type of kidney stones, accounting for about 80% of cases. They form when calcium combines with oxalate in the urine under conditions of supersaturation.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000037",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Calcium oxalate",
+      "key_agrees": true
+    },
+    "697": {
+      "explanation": "Dry heat sterilization is used for glassware and metalware as it does not corrode instruments and effectively kills microorganisms through oxidation at high temperatures (160-180°C).",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000037",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "dry heat sterilisation",
+      "key_agrees": true
+    },
+    "727": {
+      "explanation": "Growth hormone is secreted by the anterior lobe of the pituitary gland. It regulates growth, metabolism, and cell division in the human body.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000038",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Pituitary gland",
+      "key_agrees": true
+    },
+    "730": {
+      "explanation": "Steam distillation is used to extract volatile oils from plant materials. The steam carries the volatile oil vapors, which are then condensed and separated from water.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000038",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Volatile oils from plant materials",
+      "key_agrees": true
+    },
+    "740": {
+      "explanation": "Fluconazole is a triazole antifungal agent that inhibits fungal cytochrome P450-dependent enzyme lanosterol 14α-demethylase, blocking ergosterol synthesis and fungal cell membrane formation.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000038",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Fluconazole",
+      "key_agrees": true
+    },
+    "742": {
+      "explanation": "Anaphylaxis is a type I hypersensitivity reaction mediated by IgE antibodies. It involves mast cell degranulation and release of histamine, leading to severe systemic reactions.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000038",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "type I hypersensitivity",
+      "key_agrees": true
+    },
+    "743": {
+      "explanation": "Selegiline is a selective MAO-B inhibitor used in Parkinson's disease. It prevents dopamine breakdown in the brain, prolonging the action of dopamine and reducing motor symptoms.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000038",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Selegiline",
+      "key_agrees": true
+    },
+    "760": {
+      "explanation": "Minoxidil is a direct-acting vasodilator that relaxes arteriolar smooth muscle by opening potassium channels. It is used in resistant hypertension and promotes hair growth topically.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000038",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Minoxidil",
+      "key_agrees": true
+    },
+    "763": {
+      "explanation": "Relative bioavailability compares the bioavailability of two different formulations of the same drug (e.g., generic vs. brand). Absolute bioavailability compares different routes of administration.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000038",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Two oral formulations of the same drug",
+      "key_agrees": true
+    },
+    "777": {
+      "explanation": "LMWHs are administered parenterally due to their poor oral bioavailability. They have predictable pharmacokinetics and are widely used in hospitalized patients for anticoagulation.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000038",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Low molecular weight heparins",
+      "key_agrees": true
+    },
+    "787": {
+      "explanation": "Distillation separates liquid mixtures based on differences in boiling points. It is widely used in pharmaceutical manufacturing for solvent recovery and purification of volatile substances.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000038",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Distillation",
+      "key_agrees": true
+    },
+    "788": {
+      "explanation": "Alphabetical classification arranges crude drugs in alphabetical order by their Latin or English names. This system is simple and widely used in pharmacopoeias and reference books.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000038",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Alphabetical classification",
+      "key_agrees": true
+    },
+    "803": {
+      "explanation": "The maximum number of electrons in a shell is given by 2n². For the third shell, n = 3; therefore, the maximum capacity is 2 × 3² = 18 electrons.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000039",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "18",
+      "key_agrees": true
+    },
+    "805": {
+      "explanation": "Inorganic chemistry primarily deals with elements and their compounds, including metals, minerals, salts and many compounds without carbon–hydrogen bonds. The presence or absence of a C–H bond is not an absolute classification rule for every compound.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000039",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Inorganic chemistry",
+      "key_agrees": true
+    },
+    "809": {
+      "explanation": "Wave speed is calculated using the formula v = fλ, where f is frequency and λ is wavelength. Therefore, v = 200 × 0.5 = 100 m/s.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000039",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "100 m/s",
+      "key_agrees": true
+    },
+    "817": {
+      "explanation": "Assamese, Bengali and Odia are Indo-Aryan languages predominantly associated with eastern and northeastern India.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000039",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Assamese, Bengali, Odia",
+      "key_agrees": true
+    },
+    "819": {
+      "explanation": "When pregnancy does not occur, ovarian hormone levels fall, causing the functional layer of the endometrium to break down and be shed during menstruation.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000039",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "It is shed during menstruation",
+      "key_agrees": false
+    },
+    "823": {
+      "explanation": "Alia Bhatt is the answer marked in the supplied PDF answer key for this question.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000039",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Alia Bhatt",
+      "key_agrees": true
+    },
+    "827": {
+      "explanation": "In the equation g = GM/R², G is the universal gravitational constant, M is the mass of the Earth and R is the Earth's radius.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000039",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Earth",
+      "key_agrees": true
+    },
+    "842": {
+      "explanation": "According to the code of pharmaceutical ethics, unreliable information is NOT allowed in advertising for medicines. Advertisements must be truthful, accurate, and not misleading. They should provide balanced information about the product.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000039",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Unreliable information",
+      "key_agrees": false
+    },
+    "873": {
+      "explanation": "An advantage of biphasic systems over monophasic systems is that they can deliver insoluble drugs. Biphasic systems like suspensions and emulsions allow insoluble drugs to be dispersed in a liquid medium, whereas monophasic systems require drugs to be fully dissolved.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000039",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Can deliver insoluble drugs",
+      "key_agrees": true
+    },
+    "876": {
+      "explanation": "Aminoglycosides are generally not effective against anaerobic bacteria because they require oxygen-dependent transport to enter bacterial cells. In anaerobic conditions, the electron transport chain is not active, so aminoglycosides cannot be transported into the cell.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000039",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Aminoglycosides require oxygen-dependent transport to enter cells",
+      "key_agrees": true
+    },
+    "881": {
+      "explanation": "The correct sequence of equipment qualification as per ICH and US FDA guidelines is Design, Installation, Operational, and Performance. This sequence ensures that equipment is designed properly, installed correctly, operates as intended, and performs reliably during manufacturing.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000039",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Design, installation, operational & performance",
+      "key_agrees": true
+    },
+    "930": {
+      "explanation": "Hypochlorites (e.g., sodium hypochlorite, calcium hypochlorite) are most commonly used for disinfecting water supplies and swimming pools. They release chlorine, which kills bacteria, viruses, and other microorganisms.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Hypochlorites",
+      "key_agrees": true
+    },
+    "933": {
+      "explanation": "Ticlopidine is a thienopyridine antiplatelet drug. It irreversibly blocks P2Y12 ADP receptors on platelets, preventing ADP-induced activation of GPIIb/IIIa receptors and subsequent platelet aggregation. It is a prodrug requiring hepatic activation.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "It blocks P2Y12 type purinergic receptors on platelets and inhibits ADP-induced aggregation.",
+      "key_agrees": true
+    },
+    "935": {
+      "explanation": "If an emulsion separates into two layers that cannot be redispersed by shaking, it has undergone cracking (irreversible phase separation). Creaming is reversible, phase inversion changes emulsion type, and homogenization is a process to reduce droplet size.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Cracking",
+      "key_agrees": true
+    },
+    "937": {
+      "explanation": "The inversion of sucrose (hydrolysis to glucose and fructose) catalyzed by dilute hydrochloric acid is a pseudo-first-order reaction. Although the overall reaction involves sucrose and water, the water concentration is essentially constant, making the rate dependent only on sucrose concentration.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "First order",
+      "key_agrees": true
+    },
+    "938": {
+      "explanation": "Insulin is commonly produced using recombinant DNA (rDNA) technology. Human insulin is produced by inserting the human insulin gene into bacteria (E. coli) or yeast, which then synthesize insulin. Aspirin, ibuprofen, and vitamin C are chemically synthesized.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Insulin",
+      "key_agrees": true
+    },
+    "943": {
+      "explanation": "The main process involved in the preparation of Asavas and Aristas is fermentation. Asavas are prepared by fermenting raw vegetable juices with sugar or jaggery, while Aristas are prepared by fermenting decoctions. Both yield self-generated alcohol.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Fermentation",
+      "key_agrees": true
+    },
+    "945": {
+      "explanation": "Acids are classically characterized by a sour taste. For example, citric acid (lemon) and acetic acid (vinegar) taste sour. This is due to the presence of hydrogen ions (H+) which stimulate sour taste receptors on the tongue.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Sour",
+      "key_agrees": true
+    },
+    "946": {
+      "explanation": "Emulsifying agents stabilize emulsions by reducing the interfacial tension between the oil and water phases. This prevents the droplets from coalescing and helps maintain a stable emulsion. Sweetness, color, and odor are irrelevant to emulsification.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Ability to reduce interfacial tension",
+      "key_agrees": true
+    },
+    "949": {
+      "explanation": "Ethylene oxide gas sterilization is most suitable for heat-sensitive plastic syringes. It is a low-temperature sterilization method that is effective against bacteria, viruses, and fungi. Direct flaming, moist heat, and autoclaving would damage the plastic.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Ethylene oxide gas sterilization",
+      "key_agrees": true
+    },
+    "950": {
+      "explanation": "Oligomycin inhibits ATP synthesis by binding to the F0 subunit of ATP synthase, blocking the proton channel. This prevents proton re-entry into the mitochondrial matrix, which is essential for driving ATP synthesis by the F1 subunit.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "It binds to ATP synthase and blocks proton channels, preventing proton re-entry into the matrix",
+      "key_agrees": true
+    },
+    "951": {
+      "explanation": "Fehling's solution reacts with aldehydes but not with ketones. Therefore, if a compound with a carbonyl group does not react with Fehling's solution, it is most likely a ketone. Carboxylic acids and alcohols do not have a carbonyl group in the same sense.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "The compound is a ketone",
+      "key_agrees": true
+    },
+    "952": {
+      "explanation": "To ensure long-term stability of an emulsion, a disperse phase concentration of about 40%, storage in a cool place, and an adequate emulsifying agent should be prioritized. These factors prevent creaming, cracking, and phase inversion.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Disperse phase concentration of 40%, storage in cool place, adequate emulsifying agent",
+      "key_agrees": true
+    },
+    "954": {
+      "explanation": "According to the Bronsted-Lowry concept, an acid is a proton (H+) donor. Hydrochloric acid (HCl) donates a proton to water to form H3O+ and Cl-. Ammonia is a proton acceptor (base), water is amphoteric, and sodium chloride is a salt.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Hydrochloric acid",
+      "key_agrees": true
+    },
+    "955": {
+      "explanation": "Dietary fibers in plants are parts like leaves, stems, fruits, and seeds that cannot be digested or absorbed by the body. They pass through the digestive system relatively intact, providing bulk and aiding in digestion.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "They are parts like leaves, stems, fruits, and seeds that cannot be digested or absorbed by the body.",
+      "key_agrees": true
+    },
+    "956": {
+      "explanation": "Phenolphthalein is selected for titrating a weak acid with a strong base because its endpoint pH (8.2-10.0) matches the equivalence point of the titration (pH > 7). Methyl orange is used for strong acid-weak base titrations.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Phenolphthalein, because its endpoint pH matches the equivalence point of the titration.",
+      "key_agrees": true
+    },
+    "957": {
+      "explanation": "Performance Qualification (PQ) focuses on ensuring that equipment performs consistently within defined limits during actual process runs. It is the final phase of qualification, demonstrating that the equipment works as intended in the actual production environment.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Performance Qualification",
+      "key_agrees": true
+    },
+    "958": {
+      "explanation": "In an acid-base catalyzed reaction, the main function of the acid or base is to increase the rate of the chemical reaction. It does this by providing an alternative reaction pathway with lower activation energy, without being consumed in the reaction.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "To increase the rate of the chemical reaction",
+      "key_agrees": true
+    },
+    "959": {
+      "explanation": "Aminoglycoside antibiotics are produced by Actinomycetes, particularly Streptomyces species. Examples include streptomycin from Streptomyces griseus, gentamicin from Micromonospora purpurea, and neomycin from Streptomyces fradiae.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Actinomycetes",
+      "key_agrees": true
+    },
+    "962": {
+      "explanation": "Aminoglycoside antibiotics contain a highly substituted 1,3-diaminocyclohexane central ring (streptidine or 2-deoxystreptamine) linked to amino sugars by glycosidic bonds. This structure is responsible for their antibacterial activity.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "They contain a highly substituted 1,3-diaminocyclohexane central ring",
+      "key_agrees": true
+    },
+    "965": {
+      "explanation": "The main focus of pharmacology as a discipline is the study of the effects of drugs on living systems. It encompasses pharmacodynamics (what drugs do to the body) and pharmacokinetics (what the body does to drugs).",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Study of the effects of drugs on living systems",
+      "key_agrees": true
+    },
+    "968": {
+      "explanation": "A common advantage of suspensions as biphasic liquid dosage forms is that they can mask the taste of unpleasant drugs. The drug particles are dispersed in a liquid vehicle, and the taste is masked by the suspension medium and flavoring agents.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Can mask the taste of unpleasant drugs",
+      "key_agrees": true
+    },
+    "969": {
+      "explanation": "Cyanide blocks electron transfer to oxygen by inhibiting cytochrome c oxidase (Complex IV) in the respiratory chain. This prevents oxidative phosphorylation and ATP production, leading to cellular hypoxia and death.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Cyanide blocks electron transfer to oxygen, preventing ATP production.",
+      "key_agrees": true
+    },
+    "971": {
+      "explanation": "Pancreatin provides exogenous pancreatic enzymes (amylase, trypsin, lipase) to replace deficient endogenous enzymes in exocrine pancreatic deficiency. This aids in digestion of carbohydrates, proteins, and fats. It does not suppress acid, stimulate appetite, or affect insulin.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "It provides enzymes (amylase, trypsin, lipase) needed for digestion.",
+      "key_agrees": true
+    },
+    "973": {
+      "explanation": "A strong acid completely ionizes (dissociates) in water, releasing all its hydrogen ions (H+). This results in a high concentration of H+ and a low pH. Weak acids partially ionize. The conjugate base of a strong acid is very weak.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Completely ionizes in water",
+      "key_agrees": true
+    },
+    "975": {
+      "explanation": "Glutaraldehyde is a high-level disinfectant/sterilant effective against bacterial spores, but requires special handling due to its toxic, irritant, and sensitizing properties. It is used for heat-sensitive medical equipment. Chlorhexidine, cresol, and isopropyl alcohol are not sporicidal.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Glutaraldehyde",
+      "key_agrees": true
+    },
+    "976": {
+      "explanation": "Ticagrelor is a reversible P2Y12 receptor inhibitor, while clopidogrel is an irreversible P2Y12 inhibitor. Ticagrelor is not a prodrug and has a faster onset and offset of action compared to clopidogrel. Both are antiplatelet drugs.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Ticagrelor is a reversible P2Y12 inhibitor, while clopidogrel is irreversible",
+      "key_agrees": true
+    },
+    "980": {
+      "explanation": "A disadvantage of suspensions compared to solutions is that suspensions require shaking before use to ensure uniformity of dose. If not shaken, the dispersed particles may settle, leading to inaccurate dosing.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Suspensions require shaking before use to ensure uniformity of dose",
+      "key_agrees": true
+    },
+    "982": {
+      "explanation": "In the preparation of Arista, the fermentation container is kept in a special room, underground cellar, or heap of paddy to maintain a constant temperature during fermentation. This stable temperature is crucial for optimal fermentation and alcohol production.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "To maintain a constant temperature during fermentation",
+      "key_agrees": true
+    },
+    "983": {
+      "explanation": "Phentermine decreases appetite by increasing norepinephrine and dopamine levels in the brain. It is a sympathomimetic amine that stimulates the central nervous system, reducing appetite and increasing energy expenditure.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "By increasing norepinephrine and dopamine levels in the brain",
+      "key_agrees": true
+    },
+    "985": {
+      "explanation": "In molecular cloning, a vector is a DNA molecule used to carry a foreign DNA fragment into a host cell, where it can be replicated and expressed. Plasmids, bacteriophages, and artificial chromosomes are common vectors.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "To replicate inserted DNA in a host cell",
+      "key_agrees": true
+    },
+    "988": {
+      "explanation": "Water-insoluble fibre (e.g., cellulose, lignin) is primarily responsible for bulking stool and facilitating quick passage of waste through the elementary canal. It adds bulk to the stool, stimulates peristalsis, and reduces transit time.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Water-insoluble fibre",
+      "key_agrees": true
+    },
+    "992": {
+      "explanation": "Under ICH guidelines, clinical efficacy evaluation must include evidence from well-designed human clinical trials. Animal studies, stability testing, and labeling information are supportive but do not replace human efficacy data for demonstrating therapeutic benefit.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Evidence from well-designed human trials",
+      "key_agrees": true
+    },
+    "993": {
+      "explanation": "According to the Code of Pharmaceutical Ethics, using the word 'Cure' in reference to an ailment is NOT permitted in advertising display materials for medicines by pharmacists. It is considered misleading and unethical.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Using the word 'Cure' in reference to an ailment",
+      "key_agrees": true
+    },
+    "994": {
+      "explanation": "The primary function of dietary fiber in the human digestive system is to promote healthy bowel movements. It adds bulk to the stool, stimulates peristalsis, and prevents constipation. It also helps lower cholesterol and regulate blood sugar.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "It promotes healthy bowel movements.",
+      "key_agrees": true
+    },
+    "995": {
+      "explanation": "Amphiprotic substances can both donate and accept a proton in acid-base titrations. Water is a common example. Protophilic substances accept protons, protogenic substances donate protons, and aprotic substances neither donate nor accept protons.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Amphiprotic substances",
+      "key_agrees": true
+    },
+    "996": {
+      "explanation": "Age is a non-modifiable risk factor for myocardial infarction. Risk increases with age. Obesity, smoking, and poor oral hygiene are modifiable risk factors that can be addressed through lifestyle changes and medical interventions.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Age",
+      "key_agrees": true
+    },
+    "997": {
+      "explanation": "Sunset yellow is a commonly used colorant to impart a yellow color to oral liquid preparations. It is a synthetic food dye that is water-soluble and stable. Erythrosine is red, brilliant blue is blue, and carmoisine is red.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Sunset yellow",
+      "key_agrees": true
+    },
+    "998": {
+      "explanation": "The most common cause of acute myocardial infarction is atherosclerosis. Atherosclerotic plaques in coronary arteries can rupture, leading to thrombus formation and occlusion of the artery, causing ischemia and necrosis of the myocardium.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Atherosclerosis",
+      "key_agrees": true
+    },
+    "999": {
+      "explanation": "The British Pharmacopoeia (BP) commonly uses alphabetical classification for easy reference to drug monographs. Drugs are listed alphabetically by their official names. Other classifications like botanical, therapeutic, and pharmacodynamic are used for specific purposes.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000040",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Alphabetical classification",
+      "key_agrees": true
+    },
+    "1008": {
+      "explanation": "Mannitol is frequently used as a bulking agent in lyophilized low-dose products. It provides sufficient solid mass to form a mechanically acceptable cake and facilitates handling and reconstitution.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000048",
+      "pt_folder": "Previous Year Papers > GPAT",
+      "pt_answer_text": "Mannitol",
+      "key_agrees": true
+    },
+    "1050": {
+      "explanation": "Humectants such as glycerol, sorbitol and propylene glycol contain hydroxyl groups that associate with water through hydrogen bonding. These interactions help retain moisture and reduce drying of cosmetic formulations.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000048",
+      "pt_folder": "Previous Year Papers > GPAT",
+      "pt_answer_text": "Hydrogen bond formation",
+      "key_agrees": true
+    },
+    "1076": {
+      "explanation": "The Noyes-Whitney equation describes the rate of dissolution as dependent on surface area, diffusion, boundary-layer thickness and the difference between saturation concentration and bulk solution concentration.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000048",
+      "pt_folder": "Previous Year Papers > GPAT",
+      "pt_answer_text": "Dissolution rate",
+      "key_agrees": true
+    },
+    "1097": {
+      "explanation": "Menthol and thymol form a eutectic mixture whose melting point is lower than that of either component. Liquefaction during mixing is a physical incompatibility because no chemical reaction is required.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000048",
+      "pt_folder": "Previous Year Papers > GPAT",
+      "pt_answer_text": "Physical incompatibility",
+      "key_agrees": true
+    },
+    "1122": {
+      "explanation": "Insulin acts through a receptor with intrinsic tyrosine kinase activity. Epinephrine, dopamine and thyroid-stimulating hormone act through G protein-coupled receptors, which signal using heterotrimeric G proteins.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000048",
+      "pt_folder": "Previous Year Papers > GPAT",
+      "pt_answer_text": "Insulin",
+      "key_agrees": true
+    },
+    "1140": {
+      "explanation": "Thiamine (vitamin B1) is a fundamental component of many plant tissue culture media, including Murashige and Skoog medium. Its coenzyme form, thiamine pyrophosphate, supports carbohydrate metabolism and cellular growth.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000048",
+      "pt_folder": "Previous Year Papers > GPAT",
+      "pt_answer_text": "Thiamine",
+      "key_agrees": true
+    },
+    "1618": {
+      "explanation": "Moist heat sterilization uses saturated steam under pressure and is commonly employed for heat stable aqueous injectable preparations. Heat sensitive products may instead require sterile filtration and aseptic processing. The appropriate method depends on formulation stability and validation.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000033",
+      "pt_folder": "Previous Year Papers > MP Pharmacist [ESB]",
+      "pt_answer_text": "Moist heat sterilization",
+      "key_agrees": true
+    },
+    "1621": {
+      "explanation": "A weak acid and its conjugate base form an acidic buffer system that resists changes in pH when small amounts of acid or base are added. Buffers may also consist of a weak base and its conjugate acid.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000033",
+      "pt_folder": "Previous Year Papers > MP Pharmacist [ESB]",
+      "pt_answer_text": "Weak acid and its conjugate base",
+      "key_agrees": true
+    },
+    "1623": {
+      "explanation": "In a single blind trial, one category of participants involved in the study is unaware of treatment allocation. In the scenario described, the study participants are blinded, which helps reduce bias arising from expectations about the intervention.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000033",
+      "pt_folder": "Previous Year Papers > MP Pharmacist [ESB]",
+      "pt_answer_text": "Single blind trial",
+      "key_agrees": true
+    },
+    "1629": {
+      "explanation": "William Withering systematically investigated the medicinal use of foxglove and published his findings in 1785. His observations on digitalis in dropsy contributed to the development of cardiac glycoside therapy and emphasized the importance of careful dosage.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000033",
+      "pt_folder": "Previous Year Papers > MP Pharmacist [ESB]",
+      "pt_answer_text": "William Withering",
+      "key_agrees": true
+    },
+    "1636": {
+      "explanation": "Liniments are preparations intended for application to the skin, often with rubbing, and are not designed for ocular administration. Sterile ophthalmic solutions, suspensions and ointments can be used in the eye when formulated to appropriate standards.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000033",
+      "pt_folder": "Previous Year Papers > MP Pharmacist [ESB]",
+      "pt_answer_text": "Liniment",
+      "key_agrees": true
+    },
+    "1639": {
+      "explanation": "Digestion is a modified maceration technique in which gentle heat is applied to improve extraction of soluble constituents from crude drugs. Heating increases solvent penetration and dissolution, provided the constituents are sufficiently stable at the chosen temperature.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000033",
+      "pt_folder": "Previous Year Papers > MP Pharmacist [ESB]",
+      "pt_answer_text": "Digestion",
+      "key_agrees": true
+    },
+    "1642": {
+      "explanation": "Streptokinase forms a complex with plasminogen that promotes conversion of other plasminogen molecules to plasmin. Plasmin breaks down fibrin within clots. Tranexamic acid and aminocaproic acid instead inhibit fibrinolysis and help reduce bleeding.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000033",
+      "pt_folder": "Previous Year Papers > MP Pharmacist [ESB]",
+      "pt_answer_text": "Streptokinase",
+      "key_agrees": true
+    },
+    "1645": {
+      "explanation": "Plaster of Paris is calcium sulfate hemihydrate, represented by CaSO4·½H2O. When mixed with water, it forms calcium sulfate dihydrate and hardens into a rigid mass. This setting property enables its use in temporary orthopedic casts.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000033",
+      "pt_folder": "Previous Year Papers > MP Pharmacist [ESB]",
+      "pt_answer_text": "CaSO4·½H2O",
+      "key_agrees": false
+    },
+    "1811": {
+      "explanation": "Nitrous oxide is commonly called laughing gas because inhalation can produce euphoria and altered perception; it also has analgesic properties and limited potency as a sole anesthetic.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000123",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Nitrous oxide",
+      "key_agrees": true
+    },
+    "1833": {
+      "explanation": "Silver nitrate reacts with chloride ions to form a poorly soluble silver chloride precipitate. Comparing the resulting turbidity against a standard permits assessment of chloride contamination.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000111",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Silver nitrate",
+      "key_agrees": true
+    },
+    "1852": {
+      "explanation": "Isoniazid is a first line antitubercular drug activated by the mycobacterial catalase peroxidase enzyme KatG. Its active products inhibit synthesis of essential mycolic acids in susceptible organisms.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000113",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "anti tubercular",
+      "key_agrees": false
+    },
+    "1861": {
+      "explanation": "Salmonella enterica serovar Typhi causes typhoid fever. Transmission typically occurs through contaminated food or water, followed by intestinal invasion and dissemination through the bloodstream.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000113",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "salmonella typhi",
+      "key_agrees": true
+    },
+    "1875": {
+      "explanation": "Schedule P of the Drugs and Cosmetics Rules specifies life periods and storage conditions for listed drugs. Schedule P1 separately addresses pack sizes for specified products.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000113",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "life period of drugs",
+      "key_agrees": true
+    },
+    "1877": {
+      "explanation": "Vibrio cholerae is a curved, Gram negative rod that often resembles a comma. Its polar flagellum provides motility, and toxigenic strains cause secretory diarrhea.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000113",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "comma shape",
+      "key_agrees": true
+    },
+    "1878": {
+      "explanation": "The Central Drugs Laboratory in Kolkata is a statutory drug testing laboratory under India's Drugs and Cosmetics Act. It performs analytical functions assigned under the applicable rules.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000113",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Kolkata",
+      "key_agrees": true
+    },
+    "1885": {
+      "explanation": "Aspirin is a synthetic compound produced by acetylating salicylic acid. Although salicylate related substances occur naturally in plants, pharmaceutical acetylsalicylic acid is manufactured through chemical synthesis.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000113",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "synthetic",
+      "key_agrees": true
+    },
+    "1904": {
+      "explanation": "Cocaine is a naturally occurring tropane alkaloid from Erythroxylum species with local anesthetic activity. Procaine, lidocaine and benzocaine are synthetic agents that also block sodium channels.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000113",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Cocaine",
+      "key_agrees": true
+    },
+    "1905": {
+      "explanation": "Vitamin A supplies retinal, the light sensitive chromophore required for rhodopsin function in rod cells. Deficiency impairs dark adaptation and may initially manifest as night blindness.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000113",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "A",
+      "key_agrees": true
+    },
+    "1908": {
+      "explanation": "Thiamine is vitamin B1 and forms thiamine pyrophosphate, a coenzyme involved in oxidative decarboxylation and transketolase reactions. Deficiency impairs carbohydrate metabolism and can cause beriberi.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000113",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "B 1",
+      "key_agrees": false
+    },
+    "1912": {
+      "explanation": "Creatinine clearance provides an approximate measure of glomerular filtration rate. Comparing renal drug clearance with filtration of unbound drug helps assess contributions of tubular secretion or reabsorption.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000113",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "creatinine",
+      "key_agrees": true
+    },
+    "2099": {
+      "explanation": "Schedule G of the Drugs Rules requires a cautionary statement concerning the danger of using specified medicines without medical supervision. This differs from Schedule H labeling.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000134",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Schedule G drugs",
+      "key_agrees": true
+    },
+    "2308": {
+      "explanation": "Silver nitrate reacts with chloride ions to form a poorly soluble silver chloride precipitate. Comparing the resulting turbidity against a standard permits assessment of chloride contamination.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000111",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Silver nitrate",
+      "key_agrees": true
+    },
+    "2420": {
+      "explanation": "Quinidine is a class IA antiarrhythmic historically used for selected atrial arrhythmias. Its potential to prolong QT and provoke ventricular arrhythmias limits contemporary clinical use.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000113",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "atrial fibrillation",
+      "key_agrees": true
+    },
+    "2425": {
+      "explanation": "Quinidine is a class IA antiarrhythmic historically used for selected atrial arrhythmias. Its potential to prolong QT and provoke ventricular arrhythmias limits contemporary clinical use.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000113",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "atrial fibrillation",
+      "key_agrees": true
+    },
+    "2511": {
+      "explanation": "Hydroxypropyl methylcellulose forms flexible water soluble films and is widely used in tablet coating to improve appearance, handling and protection without necessarily delaying intestinal drug release.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000123",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Hydroxypropyl methyl cellulose",
+      "key_agrees": true
+    },
+    "2532": {
+      "explanation": "Sample quantity alone does not measure chemical purity. Physical constants such as melting point, boiling point and specific gravity can reveal deviations from expected material characteristics.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000113",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "quantity of sample",
+      "key_agrees": true
+    },
+    "2535": {
+      "explanation": "Cyclic AMP is an intracellular second messenger generated from ATP by adenylyl cyclase. It transmits signals from many G protein coupled receptors to downstream effector proteins.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000113",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "cAMP",
+      "key_agrees": true
+    },
+    "2901": {
+      "explanation": "Diltiazem blocks L type calcium channels and slows atrioventricular nodal conduction, making this nondihydropyridine calcium channel blocker useful in selected supraventricular arrhythmias.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000118",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Diltiazem",
+      "key_agrees": true
+    },
+    "3043": {
+      "explanation": "Pyridoxine is a form of vitamin B6, converted in the body to active pyridoxal phosphate, which participates in amino acid metabolism and neurotransmitter biosynthesis.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000129",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Vitamin B6",
+      "key_agrees": true
+    },
+    "3047": {
+      "explanation": "Molisch's test detects carbohydrates through acid mediated production of furfural derivatives, which react with alpha naphthol to form a characteristic violet ring at the liquid interface.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000123",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Molisch test",
+      "key_agrees": false
+    },
+    "3072": {
+      "explanation": "Human anatomical waste is segregated into the yellow biomedical waste category. Permitted treatment includes incineration or other authorized methods specified by applicable biomedical waste rules.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000129",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Incineration",
+      "key_agrees": true
+    },
+    "3116": {
+      "explanation": "Phenobarbital is a long-acting barbiturate with sedative and anticonvulsant properties. It enhances GABA-mediated chloride conductance, thereby reducing neuronal excitability within the central nervous system.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000129",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Sedative",
+      "key_agrees": false
+    },
+    "3289": {
+      "explanation": "Ciprofloxacin belongs to the fluoroquinolone class of antibiotics and inhibits bacterial DNA gyrase and topoisomerase IV, interfering with DNA replication and chromosome separation.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000127",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Quinolone",
+      "key_agrees": false
+    },
+    "3290": {
+      "explanation": "Phenobarbital is a long-acting barbiturate with sedative and anticonvulsant properties. It enhances GABA-mediated chloride conductance, thereby reducing neuronal excitability within the central nervous system.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000129",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Sedative",
+      "key_agrees": true
+    },
+    "3306": {
+      "explanation": "Ranitidine blocks histamine H2 receptors on gastric parietal cells, reducing acid secretion. Its regulatory status has changed in various jurisdictions because of nitrosamine impurity concerns.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000129",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "H2 antagonist",
+      "key_agrees": true
+    },
+    "3327": {
+      "explanation": "Asafoetida is an oleo-gum-resin obtained from Ferula species, traditionally used as a carminative. Its characteristic odor arises largely from sulfur-containing constituents in the volatile fraction.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000130",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Asafoetida",
+      "key_agrees": true
+    },
+    "3333": {
+      "explanation": "Dapsone inhibits bacterial folate synthesis by competing with para aminobenzoic acid at dihydropteroate synthase. It is a component of multidrug therapy for leprosy.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000110",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Leprosy",
+      "key_agrees": true
+    },
+    "3338": {
+      "explanation": "The Vitali-Morin test produces a violet coloration with certain tropane alkaloids after nitration and alkaline treatment. It is traditionally used for identifying atropine-type ester alkaloids.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000134",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Vitali test",
+      "key_agrees": true
+    },
+    "3372": {
+      "explanation": "Schedule M of the Drugs and Cosmetics Rules specifies good manufacturing practice requirements for pharmaceutical manufacturing. It addresses manufacturing premises, equipment, documentation, quality systems and other controls needed to ensure consistent product quality.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000048",
+      "pt_folder": "Previous Year Papers > GPAT",
+      "pt_answer_text": "Schedule M",
+      "key_agrees": true
+    },
+    "3373": {
+      "explanation": "Urea is used in hand creams as a humectant and skin-conditioning agent. It improves hydration of the stratum corneum and, at appropriate concentrations, helps soften rough or thickened skin.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000048",
+      "pt_folder": "Previous Year Papers > GPAT",
+      "pt_answer_text": "Urea",
+      "key_agrees": true
+    },
+    "3376": {
+      "explanation": "Tocolytic agents suppress uterine contractions to delay selected cases of preterm labor. Their clinical use depends on gestational age, contraindications, and the underlying obstetric circumstances.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000130",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Uterine relaxant",
+      "key_agrees": true
+    },
+    "3422": {
+      "explanation": "Section 3 of the Pharmacy Act, 1948 lists the Director General of Health Services, Drugs Controller, India and Director of the Central Drugs Laboratory as ex-officio members. The Director of Pharmacopoeia Laboratory is not listed in that capacity.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000048",
+      "pt_folder": "Previous Year Papers > GPAT",
+      "pt_answer_text": "The Director of Pharmacopoeia Laboratory",
+      "key_agrees": true
+    },
+    "3438": {
+      "explanation": "Electrical conductivity measures the ability of water to carry current through dissolved ions. Low conductivity indicates a low ionic impurity content, although it cannot establish the absence of every nonionic or microbial contaminant.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000048",
+      "pt_folder": "Previous Year Papers > GPAT",
+      "pt_answer_text": "Conductivity",
+      "key_agrees": true
+    },
+    "3443": {
+      "explanation": "Pharmacovigilance encompasses detection, assessment, understanding, and prevention of adverse effects and other medicine-related problems. It supports continued evaluation of drug safety throughout the product lifecycle.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000130",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "To monitor drug toxicity",
+      "key_agrees": true
+    },
+    "3457": {
+      "explanation": "Tulsi (Ocimum tenuiflorum) contains volatile oil in which eugenol is an important phenolic constituent. Eugenol contributes to the characteristic aroma and is also abundant in clove oil.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000048",
+      "pt_folder": "Previous Year Papers > GPAT",
+      "pt_answer_text": "Tulsi",
+      "key_agrees": true
+    },
+    "3497": {
+      "explanation": "Borax reacts with free fatty acids present in beeswax to generate soap in situ. The soap functions as an emulsifying agent and helps stabilize the traditional cold cream emulsion.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000048",
+      "pt_folder": "Previous Year Papers > GPAT",
+      "pt_answer_text": "In-situ emulsifier",
+      "key_agrees": true
+    },
+    "3505": {
+      "explanation": "Section 3 of the Pharmacy Act, 1948 lists the Director General of Health Services, Drugs Controller, India and Director of the Central Drugs Laboratory as ex-officio members. The Director of Pharmacopoeia Laboratory is not listed in that capacity.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000048",
+      "pt_folder": "Previous Year Papers > GPAT",
+      "pt_answer_text": "The Director of Pharmacopoeia Laboratory",
+      "key_agrees": true
+    },
+    "3518": {
+      "explanation": "Fluoxetine is a selective serotonin reuptake inhibitor (SSRI) that blocks the serotonin transporter and increases serotonergic neurotransmission. Imipramine is a tricyclic antidepressant, whereas iproniazid inhibits monoamine oxidase.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000048",
+      "pt_folder": "Previous Year Papers > GPAT",
+      "pt_answer_text": "Fluoxetine",
+      "key_agrees": true
+    },
+    "3519": {
+      "explanation": "Brahmi (Bacopa monnieri) contains triterpenoid saponins collectively known as bacosides. These constituents are important chemical markers of the drug and are studied in relation to its traditional cognitive uses.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000048",
+      "pt_folder": "Previous Year Papers > GPAT",
+      "pt_answer_text": "Brahmi",
+      "key_agrees": true
+    },
+    "3523": {
+      "explanation": "Alzheimer's disease is associated with impaired central cholinergic neurotransmission. Acetylcholinesterase inhibitors such as donepezil increase synaptic acetylcholine and can produce modest symptomatic improvements in cognition.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000048",
+      "pt_folder": "Previous Year Papers > GPAT",
+      "pt_answer_text": "Cholinergic receptors",
+      "key_agrees": true
+    },
+    "3556": {
+      "explanation": "Tacrolimus binds FKBP12, and the resulting complex inhibits calcineurin. This prevents activation of NFAT and reduces interleukin-2 transcription and T-cell activation. Sirolimus instead primarily inhibits mTOR.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000048",
+      "pt_folder": "Previous Year Papers > GPAT",
+      "pt_answer_text": "Tacrolimus",
+      "key_agrees": true
+    },
+    "3573": {
+      "explanation": "Vancomycin infusion reaction is a rate-related histamine-mediated response that can cause flushing, itching, and hypotension. Slower infusion and appropriate management can reduce its occurrence.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000130",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Vancomycin",
+      "key_agrees": false
+    },
+    "3643": {
+      "explanation": "Niemann-Pick disease is a lysosomal storage disorder caused by sphingomyelinase deficiency. This leads to sphingomyelin accumulation in cells, particularly in the brain and spleen.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000034",
+      "pt_folder": "Previous Year Papers > RRB Pharmacist",
+      "pt_answer_text": "Niemann-Pick disease",
+      "key_agrees": true
+    },
+    "3710": {
+      "explanation": "Asava is an Ayurvedic fermented preparation in which alcohol is produced by fermentation of sugars during manufacture. The generated alcohol aids extraction of soluble constituents from the medicinal ingredients.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000050",
+      "pt_folder": "Full Mock Tests > PharmaTest Booster 50 SETs",
+      "pt_answer_text": "Asava",
+      "key_agrees": true
+    },
+    "3871": {
+      "explanation": "Oral iron preparations commonly cause gastrointestinal adverse effects, including constipation, nausea, abdominal discomfort, and dark stools. Tolerability varies according to iron formulation, dose, and individual factors.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000132",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Constipation",
+      "key_agrees": true
+    },
+    "3908": {
+      "explanation": "Streptomycin binds the bacterial 30S ribosomal subunit and disrupts initiation and accurate translation of messenger RNA. The resulting abnormal protein synthesis contributes to its bactericidal activity.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000057",
+      "pt_folder": "Full Mock Tests > PharmaTest Booster 50 SETs",
+      "pt_answer_text": "Protein synthesis",
+      "key_agrees": true
+    },
+    "3911": {
+      "explanation": "Iodoquinol is a luminal amoebicide historically used to eradicate intestinal Entamoeba histolytica organisms. Invasive amoebiasis requires a tissue-active agent followed by appropriate luminal treatment.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000130",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Iodoquinol",
+      "key_agrees": true
+    },
+    "4399": {
+      "explanation": "Avaleha is an Ayurvedic semisolid preparation.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000020",
+      "pt_folder": "Subject Wise Practice > Pharmaceutics",
+      "pt_answer_text": "Avaleha",
+      "key_agrees": true
+    },
+    "4812": {
+      "explanation": "Idiosyncrasy refers to an unusual, often unpredictable, reaction to a drug that is genetically determined. It is a type of qualitative adverse drug reaction distinct from pharmacological toxicity or allergy.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000026",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "A genetically determined abnormal reaction to drugs",
+      "key_agrees": false
+    },
+    "6350": {
+      "explanation": "Barium sulfate is a highly insoluble radiopaque compound that absorbs X rays. It provides gastrointestinal contrast in appropriate examinations without substantial systemic absorption through an intact intestinal tract.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000116",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "barium sulphate",
+      "key_agrees": true
+    },
+    "11033": {
+      "explanation": "A carcinoma is a malignant neoplasm arising from epithelial tissue. Sarcomas originate from mesenchymal tissues, while leukemias primarily involve blood-forming cells and their precursors.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000129",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Carcinoma",
+      "key_agrees": true
+    },
+    "11054": {
+      "explanation": "Penicillins inhibit penicillin binding proteins responsible for crosslinking peptidoglycan chains, weakening bacterial cell walls and producing bactericidal effects in susceptible actively growing microorganisms during treatment.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000119",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "By interference with cell wall synthesis",
+      "key_agrees": true
+    },
+    "12661": {
+      "explanation": "Drug metabolism generally converts lipophilic drugs into more polar products, facilitating their excretion.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Convert lipophilic drugs into more polar, excretable products",
+      "key_agrees": true
+    },
+    "12662": {
+      "explanation": "Centrifugation separates components of a mixture based on density differences. The centrifugal force causes denser particles to move outward and settle faster than less dense particles.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Separation based on density differences",
+      "key_agrees": true
+    },
+    "12663": {
+      "explanation": "Centrifugation separates components based on density and/or particle size. The centrifugal force causes denser and larger particles to settle faster.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "density and/or particle size",
+      "key_agrees": true
+    },
+    "12665": {
+      "explanation": "The main function of ribosomes is protein synthesis. They translate mRNA into polypeptide chains. Ribosomes are found in both prokaryotes and eukaryotes.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Protein synthesis",
+      "key_agrees": true
+    },
+    "12666": {
+      "explanation": "Catgut is prepared from the submucosal layer of the small intestine of animals like sheep or cattle. It is an absorbable surgical suture.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "small intestine",
+      "key_agrees": true
+    },
+    "12669": {
+      "explanation": "Lysosomes contain powerful digestive enzymes (hydrolytic enzymes) that break down various biomolecules. They are known as the \"suicide bags\" of the cell.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Lysosome",
+      "key_agrees": true
+    },
+    "12676": {
+      "explanation": "During docking studies, hydrogen bonding, van der Waals, and Coulombic (electrostatic) energies are generally considered. These energies determine the binding affinity between a ligand and a receptor.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Hydrogen bonding, van der Waals, and Coulombic energies",
+      "key_agrees": true
+    },
+    "12679": {
+      "explanation": "Sodium nitroprusside is metabolized to cyanide, which is then converted to thiocyanate by the enzyme rhodanese. Thiocyanate is excreted by the kidneys, and its accumulation can cause thiocyanate toxicity, especially in patients with renal impairment.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "sodium nitroprusside",
+      "key_agrees": true
+    },
+    "12681": {
+      "explanation": "Chain pharmacies have greater product selection due to their large facilities and buying power. They can buy in bulk and offer a wider range of products than independent pharmacies.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Greater product selection due to large facilities and buying power",
+      "key_agrees": true
+    },
+    "12682": {
+      "explanation": "Allylamines (e.g., terbinafine) inhibit the enzyme squalene epoxidase, which is involved in ergosterol synthesis. This leads to accumulation of squalene and deficiency of ergosterol, disrupting fungal cell membrane.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Squalene epoxidase",
+      "key_agrees": true
+    },
+    "12685": {
+      "explanation": "The kidney is the primary route for the excretion of most drugs. It filters drugs and their metabolites from the blood and excretes them in urine.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Kidney",
+      "key_agrees": true
+    },
+    "12686": {
+      "explanation": "As per IP standards, a sieve diameter of 710μm (sieve number 22) corresponds to moderately coarse powder. Coarse powder has a sieve diameter of 1700μm, fine is 180μm, and moderately fine is 250μm.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "moderately coarse",
+      "key_agrees": true
+    },
+    "12687": {
+      "explanation": "Parenteral preparations can contain vehicles and additives like preservatives, antioxidants, and buffers. It is INCORRECT to say they should be free of vehicles or additives. They must be free from pyrogens, microorganisms, and visible particulates.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "It should be free of vehicles or any other additives.",
+      "key_agrees": true
+    },
+    "12688": {
+      "explanation": "Laboratory centrifuges typically operate at speeds ranging from 1,000 to 100,000 rpm. Low-speed centrifuges (1,000-10,000 rpm) are used for routine separations, while ultracentrifuges (up to 100,000 rpm) are used for separating small particles like proteins and viruses.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "1,000-100,000 rpm",
+      "key_agrees": false
+    },
+    "12690": {
+      "explanation": "Solidifying agent is NOT a function of surfactants. Surfactants act as emulsifying agents, detergents, wetting agents, and antifoaming agents, but they do not solidify.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Solidifying agent",
+      "key_agrees": true
+    },
+    "12692": {
+      "explanation": "As per Indian Pharmacopoeia (I.P.), medicinal oxygen must have a purity of not less than 99% v/v. It is used for oxygen therapy and in respiratory care.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "99% v/v",
+      "key_agrees": true
+    },
+    "12694": {
+      "explanation": "Hard gelatin capsules in standard sizes No. 5 to No. 000 can encapsulate approximately 65 mg to 1 g of powdered material. Size No. 5 holds about 65 mg, and size No. 000 holds about 1 g.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "65 mg - 1 g",
+      "key_agrees": true
+    },
+    "12697": {
+      "explanation": "Form No. 21B is the license to sell, stock, or offer for sale or distribute by wholesale drugs specified in Schedule C and C1. It is issued for wholesale of biological and special products.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "wholesale drugs specified in Schedule C and C1",
+      "key_agrees": true
+    },
+    "12698": {
+      "explanation": "Depth filtration involves trapping particles inside the medium, even if they are smaller than the pore size. The particles are retained throughout the depth of the filter medium by adsorption and entrapment.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Depth filtration",
+      "key_agrees": true
+    },
+    "12699": {
+      "explanation": "The consensus sequence at the -10 position (Pribnow box) in prokaryotic promoters is TATAAT. The -35 sequence is TTGACA. The TATAAT sequence is recognized by RNA polymerase.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "TATAAT",
+      "key_agrees": false
+    },
+    "12700": {
+      "explanation": "A minimum area of 10 square metres is required for a retail pharmacy as per the Drugs and Cosmetics Rules.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "10",
+      "key_agrees": true
+    },
+    "12701": {
+      "explanation": "Insufflations are powders applied using an applicator into body cavities such as the ear, nose, or vagina. They are used for local effects.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Powders applied using an applicator into body cavities",
+      "key_agrees": true
+    },
+    "12702": {
+      "explanation": "Pastes are applied only to the skin because they are stiff and contain a high proportion of powdered solids, which can be irritating to mucous membranes. Ointments, being greasy and less stiff, can be applied to both skin and mucous membranes.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Pastes are applied only to the skin, while ointments can be applied to both skin and mucous membrane",
+      "key_agrees": true
+    },
+    "12707": {
+      "explanation": "RNA polymerase III is responsible for the transcription of tRNA, 5S rRNA, and other small RNAs. RNA polymerase I transcribes rRNA, and RNA polymerase II transcribes mRNA.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "RNA polymerase III",
+      "key_agrees": true
+    },
+    "12713": {
+      "explanation": "The difference in bulk density of light and heavy magnesium carbonate is due to the difference in particle size. Light magnesium carbonate has finer particles and lower bulk density, while heavy magnesium carbonate has coarser particles and higher bulk density.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Difference in particle size",
+      "key_agrees": true
+    },
+    "12714": {
+      "explanation": "Catgut is sterilized using gamma radiation from cobalt-60. Gamma radiation is a cold sterilization method that effectively kills microorganisms without damaging the heat-sensitive catgut material.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "cobalt 60",
+      "key_agrees": true
+    },
+    "12715": {
+      "explanation": "'Sig' or signa on a prescription indicates directions for taking the medication. It includes instructions like dosage, frequency, and route of administration for the patient.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Directions for taking the medication",
+      "key_agrees": true
+    },
+    "12716": {
+      "explanation": "Physostigmine is the antidote for atropine (belladonna) poisoning. It is a cholinesterase inhibitor that reverses the anticholinergic effects of atropine by increasing acetylcholine levels.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Physostigmine",
+      "key_agrees": true
+    },
+    "12721": {
+      "explanation": "The symbol ~ (tilde) represents a high-energy bond. It is commonly used to denote high-energy phosphate bonds in molecules like ATP.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "~",
+      "key_agrees": true
+    },
+    "12723": {
+      "explanation": "Diazoxide is a des sulfamoyl analogue of benzothiazine derivative. It is a potassium channel opener used as an antihypertensive and to treat hypoglycemia. The answer key indicates Diazoxide.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "diazoxide",
+      "key_agrees": true
+    },
+    "12728": {
+      "explanation": "Tablets are unit solid dosage forms intended for internal use. They are the most common dosage form and are taken orally. Tooth powders and dusting powders are external, and snuffs are nasal.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Tablets",
+      "key_agrees": true
+    },
+    "12729": {
+      "explanation": "The decomposition of nitrogen pentoxide (N2O5) in carbon tetrachloride is an example of a first-order reaction. The rate depends on the concentration of N2O5.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "first order",
+      "key_agrees": true
+    },
+    "12730": {
+      "explanation": "An outpatient pharmacy should be located on the ground floor near the hospital entrance for easy accessibility and convenience for outpatients who may be elderly or disabled. This location also helps in efficient crowd management.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "On the ground floor near the hospital entrance",
+      "key_agrees": true
+    },
+    "12731": {
+      "explanation": "Minoxidil is a direct-acting vasodilator. It opens potassium channels and causes relaxation of arteriolar smooth muscle. Terazosin is an alpha-blocker, valsartan is an ARB, and ramipril is an ACE inhibitor.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Minoxidil",
+      "key_agrees": true
+    },
+    "12732": {
+      "explanation": "The Therapeutic Goods Administration (TGA) is the regulatory authority of Australia for regulation of medicines, medical devices, and diagnostic tests. USFDA is for USA, ASTM is for standards, and BIS is for India.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "TGA",
+      "key_agrees": true
+    },
+    "12734": {
+      "explanation": "Protamine sulphate is used to reverse heparin overdose. It binds to heparin and neutralizes its anticoagulant effect. Vitamin K is for warfarin overdose.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Protamine sulphate",
+      "key_agrees": true
+    },
+    "12735": {
+      "explanation": "Weight variation test is for tablets and capsules, not for semisolid dosage forms. Semisolid dosage forms are evaluated by penetration test, rate release test, and consistency test.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Weight variation test",
+      "key_agrees": true
+    },
+    "12736": {
+      "explanation": "Cyclone separators have no moving components, which makes them simple and low-maintenance. They are widely used for dust collection and particle separation in industries.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "No moving components",
+      "key_agrees": true
+    },
+    "12738": {
+      "explanation": "A cyclone separator uses centrifugal force for particle separation. The particles are separated based on their mass as they rotate in a cylindrical chamber. Larger particles move to the wall and settle.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Centrifugal force",
+      "key_agrees": true
+    },
+    "12740": {
+      "explanation": "Silver nitrate is a mineral-derived drug. It is used as an antiseptic and cauterizing agent. Digoxin is plant-derived, morphine is opium-derived, and sulfonamide is synthetic.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Silver nitrate",
+      "key_agrees": true
+    },
+    "12742": {
+      "explanation": "Morphine is derived from the opium poppy (Papaver somniferum). It is a potent analgesic used for severe pain. Epoetin alfa is recombinant, digoxin is from foxglove, and sulfonamide is synthetic.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Morphine",
+      "key_agrees": true
+    },
+    "12743": {
+      "explanation": "Granulation is commonly used to improve the flow properties of powders. It involves forming granules from fine powder particles, which improves flowability, compressibility, and uniformity.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Granulation",
+      "key_agrees": true
+    },
+    "12744": {
+      "explanation": "In the HLB system, a higher number indicates that the surfactant is more hydrophilic. HLB values range from 0 to 20, with higher values indicating greater water solubility.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "more hydrophilic",
+      "key_agrees": true
+    },
+    "12745": {
+      "explanation": "Form 19 is an application for a retail drug store license. One copy is for biological drugs (Schedule C and C1) and the other is for non-biological drugs. The answer key indicates nonbiologicals.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "nonbiologicals",
+      "key_agrees": true
+    },
+    "12746": {
+      "explanation": "A pharmacist should ensure accuracy by using appropriate scales and measures for accurate weighing and measuring. This ensures the correct dose and quality of the dispensed medication.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "By using appropriate scales and measures for accurate weighing and measuring",
+      "key_agrees": true
+    },
+    "12749": {
+      "explanation": "Aerosol powder is intended for inhalation and usually treats asthma or bronchial disorders. It is delivered as a fine mist into the respiratory tract.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Aerosol powder",
+      "key_agrees": true
+    },
+    "12750": {
+      "explanation": "The profession of pharmacy is transitioning from product-oriented to patient-oriented concept. Pharmacists now focus on patient care, medication therapy management, and counseling rather than just dispensing.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "patient",
+      "key_agrees": true
+    },
+    "12752": {
+      "explanation": "The brand name of a drug is also known as the trade name or proprietary name. It is given by the manufacturer and is protected by trademark.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Trade name",
+      "key_agrees": true
+    },
+    "12753": {
+      "explanation": "Sulphuric acid is NOT commonly used as a buffer in pharmaceutical preparations. It is a strong acid and can cause irritation and toxicity. Sodium bicarbonate, tartaric acid, and lactic acid are used as buffers.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000042",
+      "pt_folder": "Previous Year Papers > Other Pharmacist Exams",
+      "pt_answer_text": "Sulphuric acid",
+      "key_agrees": true
+    },
+    "13630": {
+      "explanation": "Phenobarbital is a long acting barbiturate that enhances inhibitory GABAergic neurotransmission. Its relatively prolonged elimination half life supports sustained anticonvulsant effects but can cause sedation.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000110",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Long acting",
+      "key_agrees": false
+    },
+    "13795": {
+      "explanation": "Fluconazole belongs to the triazole subclass of azole antifungals, inhibiting fungal ergosterol synthesis by blocking lanosterol demethylase and providing activity against susceptible fungal species.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000123",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Azoles",
+      "key_agrees": true
+    },
+    "15165": {
+      "explanation": "Collodions are external liquid preparations containing pyroxylin dissolved in volatile solvents. Evaporation of the solvent leaves an adherent protective film on the application surface.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000052",
+      "pt_folder": "Full Mock Tests > PharmaTest Booster 50 SETs",
+      "pt_answer_text": "Liquid preparations for external use containing pyroxylin",
+      "key_agrees": true
+    },
+    "15281": {
+      "explanation": "Catgut is an absorbable collagen-based surgical suture degraded by enzymatic processes in tissue. Nylon, polypropylene, and silk are conventionally classified as nonabsorbable suture materials.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000134",
+      "pt_folder": "Subject Wise Practice > PharmaTest Booster",
+      "pt_answer_text": "Catgut",
+      "key_agrees": true
+    },
+    "15868": {
+      "explanation": "Tulsi (Ocimum tenuiflorum) contains volatile oil in which eugenol is an important phenolic constituent. Eugenol contributes to the characteristic aroma and is also abundant in clove oil.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000048",
+      "pt_folder": "Previous Year Papers > GPAT",
+      "pt_answer_text": "Tulsi",
+      "key_agrees": false
+    },
+    "17372": {
+      "explanation": "Flash distillation is also called equilibrium distillation because the liquid and vapour phases reach equilibrium.",
+      "source": "pharmatest_secondary_unverified",
+      "status": "unverified",
+      "pt_code": "PT-000020",
+      "pt_folder": "Subject Wise Practice > Pharmaceutics",
+      "pt_answer_text": "Flash distillation",
+      "key_agrees": true
+    }
+  }
+}

@@ -745,6 +745,7 @@ html, body{max-width:100%; overflow-x:hidden;}
 <script src="js/telemetry_coach.js" onerror="void 0"></script>
 <script src="js/search_index.js" onerror="void 0"></script>
 <script src="data/verifications.js" onerror="void 0"></script>
+<script src="data/explanation_overlay.js" onerror="void 0"></script>
 
 <script>
 
@@ -1547,6 +1548,31 @@ function buildQuestionImages(q) {
   return wrap;
 }
 
+function getExplanationOverlay(id) {
+  var ov = (typeof window !== "undefined" && window.PYQ_EXPLANATION_OVERLAY && window.PYQ_EXPLANATION_OVERLAY.records) ? window.PYQ_EXPLANATION_OVERLAY.records : null;
+  return ov ? (ov[String(id)] || null) : null;
+}
+function appendExplanationContent(explEl, q, fallbackMsg) {
+  var builtIn = String(q.explanation || "").replace(/^\s+|\s+$/g, "");
+  if (builtIn) {
+    explEl.appendChild(el("div", { class: "solution-label" }, ["Solution:"]));
+    explEl.appendChild(el("div", {}, [q.explanation]));
+    return;
+  }
+  var ov = getExplanationOverlay(q.id);
+  if (ov && ov.explanation) {
+    explEl.appendChild(el("div", { class: "solution-label" }, ["Solution · Secondary (Unverified · PharmaTest)"]));
+    if (ov.key_agrees === false) {
+      explEl.appendChild(el("div", { class: "audit-callout", style: "margin:4px 0 6px;padding:6px 8px;font-size:.78rem;" }, [
+        "⚠️ Key difference: PharmaTest marks '" + (ov.pt_answer_text || "?") + "' — verify from a primary textbook before trusting either key."
+      ]));
+    }
+    explEl.appendChild(el("div", {}, [ov.explanation]));
+    return;
+  }
+  explEl.appendChild(el("div", { class: "solution-label" }, ["Solution:"]));
+  explEl.appendChild(el("div", {}, [fallbackMsg]));
+}
 function renderQuestionCard(id, opts) {
   opts = opts || {};
   var q = getQ(id);
@@ -1607,8 +1633,7 @@ function renderQuestionCard(id, opts) {
     if (imgsNode) card.appendChild(imgsNode);
     card.appendChild(el("div", { class: "answerkey-row" }, ["Official answer key: ", el("b", {}, [q.answer || "\u2014"])]));
     var expl = el("div", { class: "explanation" });
-    expl.appendChild(el("div", { class: "solution-label" }, ["Solution:"]));
-    expl.appendChild(el("div", {}, [q.explanation || "(No explanation provided for this question.)"]));
+    appendExplanationContent(expl, q, "(No explanation provided for this question.)");
     card.appendChild(expl);
     if (q.audit_note) card.appendChild(el("div", { class: "audit-callout" }, ["\u26A0\uFE0F Audit note: " + q.audit_note]));
   }
@@ -2181,8 +2206,7 @@ function renderExamReview(container) {
     if (imgsNode2) card.appendChild(imgsNode2);
     card.appendChild(el("div", { class: "answerkey-row" }, ["Official answer key: ", el("b", {}, [q.answer || "\u2014"])]));
     var expl = el("div", { class: "explanation" });
-    expl.appendChild(el("div", { class: "solution-label" }, ["Solution:"]));
-    expl.appendChild(el("div", {}, [q.explanation || "(No explanation provided.)"]));
+    appendExplanationContent(expl, q, "(No explanation provided.)");
     card.appendChild(expl);
     if (q.audit_note) card.appendChild(el("div", { class: "audit-callout" }, ["\u26A0\uFE0F Audit note: " + q.audit_note]));
     container.appendChild(card);
