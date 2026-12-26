@@ -550,6 +550,7 @@ html, body{max-width:100%; overflow-x:hidden;}
     <button id="p-random15" class="btn primary">&#127922; Try 15 random</button>
     <button id="p-coach-toggle" class="btn" type="button" aria-pressed="false">&#129504; Guided Coach: Off</button>
     <button id="p-pilot25" class="btn" type="button" title="Filter to the 25 reviewed Guided Coach pilot MCQs">&#127919; Guided Pilot (25)</button>
+    <button id="p-clean-btn" class="btn sm primary" type="button" aria-pressed="true" title="Hide broken, conflicting, ambiguous, and unexplained questions (defaults ON)">&#10024; Clean Only (ON)</button>
     <button id="p-noexp-btn" class="btn" type="button" aria-pressed="false" title="Filter questions with no built-in or overlay explanation">&#128221; No Explanation</button>
     <button id="p-booster-btn" class="btn" type="button" title="Open isolated PharmaTest Booster &amp; Chemistry Pack (~10.2k MCQs)">&#129514; Booster &amp; Chemistry (10.2k)</button>
     <button id="p-reset" class="btn">Reset filters</button>
@@ -748,6 +749,7 @@ html, body{max-width:100%; overflow-x:hidden;}
 <script src="js/search_index.js" onerror="void 0"></script>
 <script src="data/verifications.js" onerror="void 0"></script>
 <script src="data/explanation_overlay.js" onerror="void 0"></script>
+<script src="data/clean_filter.js" onerror="void 0"></script>
 <script src="data/booster/manifest.js" onerror="void 0"></script>
 <script src="js/booster_lab.js" onerror="void 0"></script>
 
@@ -943,7 +945,7 @@ function toCSV(rows, headers) {
 var LS = {
   progress: "pyq_progress_v2", fixes: "pyq_fixes_v2", history: "pyq_history_v2",
   prefs: "pyq_prefs_v2", notes: "pyq_notes_v2", userFlags: "pyq_userflags_v2", streaks: "pyq_streaks_v2",
-  auditTriage: "pyq_audit_triage_v1", telemetry: "pyq_telemetry_v1", written: "pyq_written_v1", nitSim: "pyq_nit_sim_v1", boosterProg: "pyq_booster_prog_v1", lastBackupTs: "pyq_last_backup_ts_v1"
+  auditTriage: "pyq_audit_triage_v1", telemetry: "pyq_telemetry_v1", written: "pyq_written_v1", nitSim: "pyq_nit_sim_v1", boosterProg: "pyq_booster_prog_v1", cleanMode: "pyq_clean_mode_v1", lastBackupTs: "pyq_last_backup_ts_v1"
 };
 
 function isPlainObject(v) { return v !== null && typeof v === "object" && !Array.isArray(v); }
@@ -1349,6 +1351,19 @@ function readPracticeFilters() {
 }
 var coachFilterActive = false;
 var noExpFilterActive = false;
+var cleanStudyMode = (function () {
+  try { var v = localStorage.getItem("pyq_clean_mode_v1"); return (v === "0" || v === "false") ? false : true; } catch (e) { return true; }
+})();
+function isHiddenByCleanMode(id) {
+  return !!(typeof window !== "undefined" && window.PYQ_HIDDEN_IDS && window.PYQ_HIDDEN_IDS[String(id)]);
+}
+function syncCleanModeBtn() {
+  var cb = $("#p-clean-btn");
+  if (!cb) return;
+  cb.textContent = cleanStudyMode ? "✨ Clean Only (ON)" : "All incl. Flagged";
+  cb.classList.toggle("primary", cleanStudyMode);
+  cb.setAttribute("aria-pressed", cleanStudyMode ? "true" : "false");
+}
 var customDrillFilter = null; // { label, idSet }
 function launchCustomDrill(label, idList) {
   var set = {};
@@ -1413,6 +1428,8 @@ function matchesFilters(id, f) {
   if (customDrillFilter && !customDrillFilter.idSet[id]) return false;
   if (coachFilterActive && window.PYQ_REASONING_COACH && !window.PYQ_REASONING_COACH.hasPilot(id)) return false;
   if (noExpFilterActive && (String(q.explanation || "").replace(/^\s+|\s+$/g, "") || (typeof getExplanationOverlay === "function" && getExplanationOverlay(id)))) return false;
+  var _bypassClean = noExpFilterActive || f.status === "flagged" || (customDrillFilter && customDrillFilter.bypassClean);
+  if ((f.forceClean || (cleanStudyMode && !_bypassClean)) && isHiddenByCleanMode(id)) return false;
   if (f.examFolder && q.exam_folder !== f.examFolder) return false;
   if (f.test && q.test !== f.test) return false;
   if (f.subject && q.subject !== f.subject) return false;
@@ -1458,6 +1475,16 @@ function applyPracticeFilters() {
   on($(sel), "change", applyPracticeFilters);
 });
 on($("#p-search"), "input", debounce(applyPracticeFilters, 250));
+syncCleanModeBtn();
+on($("#p-clean-btn"), "click", function () {
+  cleanStudyMode = !cleanStudyMode;
+  try { localStorage.setItem(LS.cleanMode, cleanStudyMode ? "1" : "0"); } catch (e) {}
+  syncCleanModeBtn();
+  applyPracticeFilters();
+  if (typeof updatePoolNote === "function") updatePoolNote();
+  var _cm = cleanStudyMode ? "Clean Study Mode ON — hiding flagged & unexplained questions." : "Showing all questions (including flagged/unexplained).";
+  if (window.PYQ_UX && typeof window.PYQ_UX.toast === "function") window.PYQ_UX.toast(_cm, "info"); else toast(_cm);
+});
 on($("#p-noexp-btn"), "click", function () {
   noExpFilterActive = !noExpFilterActive;
   var nb = $("#p-noexp-btn");
@@ -1667,7 +1694,7 @@ function renderQuestionCard(id, opts) {
     var expl = el("div", { class: "explanation" });
     appendExplanationContent(expl, q, "(No explanation provided for this question.)");
     card.appendChild(expl);
-    if (q.audit_note) card.appendChild(el("div", { class: "audit-callout" }, ["\u26A0\uFE0F Audit note: " + q.audit_note]));
+    if (q.audit_note && (!cleanStudyMode || opts.isAudit)) card.appendChild(el("div", { class: "audit-callout" }, ["\u26A0\uFE0F Audit note: " + q.audit_note]));
   }
 
   var actions = el("div", { class: "card-actions" });
@@ -1892,6 +1919,7 @@ function updatePoolNote() {
     examFolder: ($("#e-exam") && $("#e-exam").value) || "", test: ($("#e-test") && $("#e-test").value) || "",
     subject: ($("#e-subject") && $("#e-subject").value) || "", year: ($("#e-year") && $("#e-year").value) || "", status: "all", keyword: ""
   };
+  f.forceClean = cleanStudyMode;
   var pool = computeFilteredIds(f);
   var note = $("#e-pool-note");
   if (note) note.textContent = pool.length + " question" + (pool.length === 1 ? "" : "s") + " available with these filters.";
@@ -1904,6 +1932,7 @@ on($("#e-start"), "click", function () {
     examFolder: ($("#e-exam") && $("#e-exam").value) || "", test: ($("#e-test") && $("#e-test").value) || "",
     subject: ($("#e-subject") && $("#e-subject").value) || "", year: ($("#e-year") && $("#e-year").value) || "", status: "all", keyword: ""
   };
+  f.forceClean = cleanStudyMode;
   var pool = shuffleArr(computeFilteredIds(f));
   var count = Math.max(1, Math.min(pool.length, parseInt(($("#e-count") && $("#e-count").value) || "25", 10) || 25));
   if (!pool.length) { toast("No questions match these filters."); return; }
